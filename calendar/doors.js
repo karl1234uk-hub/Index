@@ -1,0 +1,175 @@
+// CHANGE ME
+// The password is the assignment below. Change the word, and only that word.
+(function (root, factory) {
+  var PASSWORD = "2712Ljubav2808@!";
+  var api = factory(PASSWORD);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.CALENDAR = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function (PASSWORD) {
+  "use strict";
+
+  // Edit the doors here. Each one needs a title, a message, and an image.
+  // Leave image as "" when there is no photo, or use "img/your-file.jpg".
+  // See img/README.md. A blank line in the message starts a new paragraph:
+  //   message: "First paragraph.\n\nSecond paragraph.",
+  //
+  // A door opens at midnight Europe/London on that day of December,
+  // in the current year. It stays open for the rest of December.
+  //
+  // To look at every door before its day, add ?preview=1 to the address
+  // and enter the password. Nothing on the page mentions that.
+  //
+  // Check the dates: node calendar/check-calendar.js
+
+  var doors = [
+    { day: 1, title: "Tis the season of giving", message: "Well tis the season of giving so...\n\nBelieve it or not this was my first attempt of an image of us. Terrible I know right.\n\nHope the season is kind to you.", image: "img/day-01.jpg" },
+    { day: 2, title: "[Title for 2 Dec]", message: "[Memory for 2 Dec goes here]", image: "" },
+    { day: 3, title: "[Title for 3 Dec]", message: "[Memory for 3 Dec goes here]", image: "" },
+    { day: 4, title: "[Title for 4 Dec]", message: "[Memory for 4 Dec goes here]", image: "" },
+    { day: 5, title: "[Title for 5 Dec]", message: "[Memory for 5 Dec goes here]", image: "" },
+    { day: 6, title: "[Title for 6 Dec]", message: "[Memory for 6 Dec goes here]", image: "" },
+    { day: 7, title: "[Title for 7 Dec]", message: "[Memory for 7 Dec goes here]", image: "" },
+    { day: 8, title: "[Title for 8 Dec]", message: "[Memory for 8 Dec goes here]", image: "" },
+    { day: 9, title: "[Title for 9 Dec]", message: "[Memory for 9 Dec goes here]", image: "" },
+    { day: 10, title: "[Title for 10 Dec]", message: "[Memory for 10 Dec goes here]", image: "" },
+    { day: 11, title: "[Title for 11 Dec]", message: "[Memory for 11 Dec goes here]", image: "" },
+    { day: 12, title: "[Title for 12 Dec]", message: "[Memory for 12 Dec goes here]", image: "" },
+    { day: 13, title: "[Title for 13 Dec]", message: "[Memory for 13 Dec goes here]", image: "" },
+    { day: 14, title: "[Title for 14 Dec]", message: "[Memory for 14 Dec goes here]", image: "" },
+    { day: 15, title: "[Title for 15 Dec]", message: "[Memory for 15 Dec goes here]", image: "" },
+    { day: 16, title: "[Title for 16 Dec]", message: "[Memory for 16 Dec goes here]", image: "" },
+    { day: 17, title: "[Title for 17 Dec]", message: "[Memory for 17 Dec goes here]", image: "" },
+    { day: 18, title: "[Title for 18 Dec]", message: "[Memory for 18 Dec goes here]", image: "" },
+    { day: 19, title: "[Title for 19 Dec]", message: "[Memory for 19 Dec goes here]", image: "" },
+    { day: 20, title: "[Title for 20 Dec]", message: "[Memory for 20 Dec goes here]", image: "" },
+    { day: 21, title: "[Title for 21 Dec]", message: "[Memory for 21 Dec goes here]", image: "" },
+    { day: 22, title: "[Title for 22 Dec]", message: "[Memory for 22 Dec goes here]", image: "" },
+    { day: 23, title: "[Title for 23 Dec]", message: "[Memory for 23 Dec goes here]", image: "" },
+    { day: 24, title: "[Title for 24 Dec]", message: "[Memory for 24 Dec goes here]", image: "" },
+    { day: 25, title: "[Title for 25 Dec]", message: "[Memory for 25 Dec goes here]", image: "" }
+  ];
+
+  var ZONE = "Europe/London";
+
+  function validDay(day) {
+    return typeof day === "number" && day >= 1 && day <= 25 && Math.floor(day) === day;
+  }
+
+  function londonParts(date) {
+    var fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    });
+    var parts = fmt.formatToParts(date);
+    var out = { year: 0, month: 0, day: 0, hour: 0, minute: 0, second: 0 };
+    var i;
+    for (i = 0; i < parts.length; i++) {
+      if (Object.prototype.hasOwnProperty.call(out, parts[i].type)) {
+        out[parts[i].type] = Number(parts[i].value);
+      }
+    }
+    if (out.hour === 24) out.hour = 0;
+    return out;
+  }
+
+  function zoneOffset(date) {
+    var p = londonParts(date);
+    var asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+    var wholeSecond = Math.floor(date.getTime() / 1000) * 1000;
+    return asUtc - wholeSecond;
+  }
+
+  function londonTime(year, month, day, hour, minute, second) {
+    if (!isFinite(year) || month < 1 || month > 12 || day < 1 || day > 31) return null;
+    hour = hour || 0;
+    minute = minute || 0;
+    second = second || 0;
+    var guess = Date.UTC(year, month - 1, day, hour, minute, second);
+    if (isNaN(guess)) return null;
+    var offset = zoneOffset(new Date(guess));
+    var adjusted = guess - offset;
+    var again = zoneOffset(new Date(adjusted));
+    if (again !== offset) adjusted = guess - again;
+    return new Date(adjusted);
+  }
+
+  function opensAt(day, year) {
+    if (!validDay(day) || !isFinite(year)) return null;
+    return londonTime(year, 12, day, 0, 0, 0);
+  }
+
+  function isRealDate(value) {
+    return value instanceof Date && !isNaN(value.getTime());
+  }
+
+  function isUnlocked(day, now, preview) {
+    if (!validDay(day)) return false;
+    if (preview === true) return true;
+    if (!isRealDate(now)) return false;
+    var at = opensAt(day, londonParts(now).year);
+    if (!at) return false;
+    return now.getTime() >= at.getTime();
+  }
+
+  function msUntil(day, now) {
+    if (!validDay(day) || !isRealDate(now)) return null;
+    var at = opensAt(day, londonParts(now).year);
+    if (!at) return null;
+    return at.getTime() - now.getTime();
+  }
+
+  function pad(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function formatCountdown(ms) {
+    if (typeof ms !== "number" || !isFinite(ms)) return "";
+    if (ms < 0) ms = 0;
+    var total = Math.floor(ms / 1000);
+    var days = Math.floor(total / 86400);
+    var hours = Math.floor((total % 86400) / 3600);
+    var minutes = Math.floor((total % 3600) / 60);
+    var seconds = total % 60;
+    var clock = pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
+    if (!days) return clock;
+    return days + (days === 1 ? " day · " : " days · ") + clock;
+  }
+
+  function passwordOk(input) {
+    if (typeof PASSWORD !== "string" || !PASSWORD) return false;
+    var word = input == null ? "" : String(input);
+    return word.trim() === PASSWORD;
+  }
+
+  function cleanImage(path) {
+    if (!path || typeof path !== "string") return "";
+    var trimmed = path.trim();
+    if (!trimmed) return "";
+    if (trimmed.slice(0, 4) !== "img/") return "";
+    if (trimmed.indexOf("..") !== -1) return "";
+    if (trimmed.indexOf("\\") !== -1) return "";
+    if (trimmed.indexOf("//") !== -1) return "";
+    if (/[\u0000-\u001f]/.test(trimmed)) return "";
+    return trimmed;
+  }
+
+  return {
+    zone: ZONE,
+    password: PASSWORD,
+    doors: doors,
+    passwordOk: passwordOk,
+    londonParts: londonParts,
+    londonTime: londonTime,
+    opensAt: opensAt,
+    isUnlocked: isUnlocked,
+    msUntil: msUntil,
+    formatCountdown: formatCountdown,
+    cleanImage: cleanImage
+  };
+});
