@@ -1,7 +1,7 @@
 // CHANGE ME
 // The password is the assignment below. Change the word, and only that word.
 (function (root, factory) {
-  var PASSWORD = "changeme";
+  var PASSWORD = "2712Ljubav2808@!";
   var api = factory(PASSWORD);
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.CALENDAR = api;
