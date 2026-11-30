@@ -168,6 +168,10 @@
     return n;
   }
 
+  function isPlaceholder(text) {
+    return /^\[[^\]]*\]$/.test(String(text || "").trim());
+  }
+
   function addMessage(parent, text) {
     var blocks = String(text).replace(/\r\n/g, "\n").split(/\n{2,}/);
     var b;
@@ -222,18 +226,28 @@
     var openKicker = document.createElement("p");
     openKicker.className = "kicker";
     openKicker.textContent = whenLabel(day);
-    var title = document.createElement("h2");
-    title.textContent = door.title;
+    letter.appendChild(openKicker);
+    var titleText = isPlaceholder(door.title) ? "" : door.title;
+    if (titleText) {
+      var title = document.createElement("h2");
+      title.textContent = titleText;
+      letter.appendChild(title);
+    }
     var body = document.createElement("div");
     body.className = "body";
-    addMessage(body, door.message);
-    letter.appendChild(openKicker);
-    letter.appendChild(title);
+    if (isPlaceholder(door.message)) {
+      var surprise = document.createElement("p");
+      surprise.className = "surprise";
+      surprise.textContent = "A surprise is on its way.";
+      body.appendChild(surprise);
+    } else {
+      addMessage(body, door.message);
+    }
     letter.appendChild(body);
     var src = CAL.cleanImage(door.image);
     if (src) {
       var img = document.createElement("img");
-      img.alt = door.title;
+      img.alt = titleText || whenLabel(day);
       img.addEventListener("error", function () { img.remove(); });
       img.src = src;
       letter.appendChild(img);

@@ -22,7 +22,7 @@
   // Check the dates: node calendar/check-calendar.js
 
   var doors = [
-    { day: 1, title: "[Title for 1 Dec]", message: "[Memory for 1 Dec goes here]", image: "" },
+    { day: 1, title: "Tis the season of giving", message: "Well tis the season of giving so...\n\nBelieve it or not this was my first attempt of an image of us. Terrible I know right.\n\nHope the season is kind to you.", image: "img/day-01.jpg" },
     { day: 2, title: "[Title for 2 Dec]", message: "[Memory for 2 Dec goes here]", image: "" },
     { day: 3, title: "[Title for 3 Dec]", message: "[Memory for 3 Dec goes here]", image: "" },
     { day: 4, title: "[Title for 4 Dec]", message: "[Memory for 4 Dec goes here]", image: "" },
