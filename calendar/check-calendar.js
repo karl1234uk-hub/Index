@@ -69,31 +69,49 @@ var juneMidnight = calendar.londonTime(2026, 6, 15, 0, 0, 0);
 if (!juneMidnight || juneMidnight.getTime() !== utc(2026, 6, 14, 23, 0, 0)) {
   fail("15 Jun midnight London should be 14 Jun 23:00 UTC");
 }
+var juneOne = calendar.londonTime(2026, 6, 15, 1, 0, 0);
+if (!juneOne || juneOne.getTime() !== utc(2026, 6, 15, 0, 0, 0)) {
+  fail("15 Jun 01:00 London should be 15 Jun 00:00 UTC, not a fixed offset");
+}
 var januaryAfternoon = calendar.londonTime(2026, 1, 10, 15, 0, 0);
 if (!januaryAfternoon || januaryAfternoon.getTime() !== utc(2026, 1, 10, 15, 0, 0)) {
   fail("a January afternoon in London should match UTC");
 }
 
+function londonHour(year, day, hour, minute) {
+  var when = calendar.londonTime(year, 12, day, hour, minute, 0);
+  var expect = utc(year, 12, day, hour, minute, 0);
+  if (!when || when.getTime() !== expect) {
+    fail(year + " Dec " + day + " " + hour + ":" + (minute < 10 ? "0" : "") + minute + " London was not that UTC time");
+  }
+  return when;
+}
+
 [2024, 2025, 2026, 2027, 2028, 2029, 2030].forEach(function (year) {
-  var first = utc(year, 12, 1);
-  var christmas = utc(year, 12, 25);
-  var opensFirst = calendar.opensAt(1, year);
-  var opensChristmas = calendar.opensAt(25, year);
-  if (!opensFirst || opensFirst.getTime() !== first) fail(year + " door 1 does not open at London midnight on 1 Dec");
-  if (!opensChristmas || opensChristmas.getTime() !== christmas) fail(year + " door 25 does not open at London midnight on 25 Dec");
+  [1, 2, 25].forEach(function (day) {
+    var before = londonHour(year, day, 0, 59);
+    var opens = londonHour(year, day, 1, 0);
+    var at = calendar.opensAt(day, year);
+    if (!before || !opens || !at || at.getTime() !== opens.getTime()) {
+      fail(year + " door " + day + " does not open at 01:00 London");
+      return;
+    }
+    if (calendar.isUnlocked(day, before, false)) fail(year + " door " + day + " opened at 00:59");
+    if (calendar.isUnlocked(day, new Date(opens.getTime() - 1), false)) fail(year + " door " + day + " opened 1ms early");
+    if (!calendar.isUnlocked(day, opens, false)) fail(year + " door " + day + " stayed shut at 01:00");
+    if (calendar.msUntil(day, new Date(opens.getTime() - 1)) !== 1) fail(year + " countdown to door " + day + " was not 1ms before 01:00");
+    if (calendar.msUntil(day, opens) !== 0) fail(year + " countdown to door " + day + " was not zero at 01:00");
+    if (day > 1 && !calendar.isUnlocked(day - 1, before, false)) {
+      fail(year + " door " + (day - 1) + " was not already open at 00:59 on " + day + " Dec");
+    }
+    if (day < 25 && calendar.isUnlocked(day + 1, opens, false)) {
+      fail(year + " door " + (day + 1) + " opened when door " + day + " did");
+    }
+  });
 
-  if (calendar.isUnlocked(1, new Date(first - 1), false)) fail(year + " door 1 opened before 1 Dec");
-  if (!calendar.isUnlocked(1, new Date(first), false)) fail(year + " door 1 stayed shut at 1 Dec midnight");
-  if (calendar.isUnlocked(2, new Date(first), false)) fail(year + " door 2 opened on 1 Dec");
-  if (calendar.msUntil(1, new Date(first - 1)) !== 1) fail(year + " countdown to door 1 was not 1ms before midnight");
-  if (calendar.msUntil(1, new Date(first)) !== 0) fail(year + " countdown to door 1 was not zero at midnight");
-
-  var eve = christmas - 1;
-  if (!calendar.isUnlocked(24, new Date(eve), false)) fail(year + " door 24 was shut at the end of 24 Dec");
-  if (calendar.isUnlocked(25, new Date(eve), false)) fail(year + " door 25 opened before Christmas");
-  if (!calendar.isUnlocked(25, new Date(christmas), false)) fail(year + " door 25 stayed shut at Christmas midnight");
-  if (calendar.msUntil(25, new Date(eve)) !== 1) fail(year + " countdown to Christmas was not 1ms on the boundary");
-  if (calendar.msUntil(25, new Date(christmas)) !== 0) fail(year + " countdown to Christmas was not zero at midnight");
+  var firstOpen = calendar.opensAt(1, year);
+  if (calendar.isUnlocked(1, new Date(firstOpen.getTime() - 1), false)) fail(year + " door 1 opened before 01:00 on 1 Dec");
+  if (calendar.isUnlocked(2, firstOpen, false)) fail(year + " door 2 opened on 1 Dec");
 
   var day;
   var beforeDecember = new Date(utc(year, 11, 30, 12, 0, 0));
@@ -108,12 +126,20 @@ if (!januaryAfternoon || januaryAfternoon.getTime() !== utc(2026, 1, 10, 15, 0, 
 
   var secondMorning = new Date(utc(year, 12, 2, 8, 0, 0));
   if (!calendar.isUnlocked(1, secondMorning, false)) fail(year + " door 1 did not stay open on 2 Dec");
+  if (!calendar.isUnlocked(2, secondMorning, false)) fail(year + " door 2 was shut after 01:00 on 2 Dec");
   if (calendar.isUnlocked(3, secondMorning, false)) fail(year + " door 3 opened on 2 Dec");
+  var christmasOpen = calendar.opensAt(25, year);
+  var stillShut = 0;
+  for (day = 1; day <= 25; day++) {
+    if (!calendar.isUnlocked(day, christmasOpen, false)) stillShut += 1;
+  }
+  if (stillShut) fail(year + " a door was shut at 01:00 on Christmas Day");
 });
 
 if (calendar.isUnlocked(0, new Date(utc(2026, 12, 25)), true)) fail("preview unlocked day 0");
 if (calendar.isUnlocked(26, new Date(utc(2026, 12, 25)), true)) fail("preview unlocked day 26");
-if (calendar.isUnlocked(1, new Date(utc(2026, 12, 1)), false) !== true) fail("door 1 should open without a preview flag");
+if (calendar.isUnlocked(1, new Date(utc(2026, 12, 1, 0, 0, 0)), false)) fail("door 1 opened at midnight London");
+if (!calendar.isUnlocked(1, new Date(utc(2026, 12, 1, 1, 0, 0)), false)) fail("door 1 stayed shut at 01:00 London");
 if (calendar.isUnlocked("1", new Date(utc(2026, 12, 1)), false)) fail("a string day was accepted");
 if (calendar.isUnlocked(1, new Date("nope"), false)) fail("an invalid date unlocked a door");
 if (calendar.isUnlocked(1, null, false)) fail("a missing date unlocked a door");
@@ -127,8 +153,8 @@ if (calendar.formatCountdown(86399999) !== "23:59:59") fail("just under a day");
 if (calendar.formatCountdown(86400000) !== "1 day · 00:00:00") fail("one day countdown");
 if (calendar.formatCountdown(2 * 86400000) !== "2 days · 00:00:00") fail("two day countdown");
 if (calendar.formatCountdown(86400000 + 3600000 + 60000 + 1000) !== "1 day · 01:01:01") fail("mixed countdown");
-if (calendar.msUntil(25, new Date(utc(2026, 12, 24, 23, 0, 0))) !== 3600000) {
-  fail("Christmas Eve 23:00 should be one hour from door 25");
+if (calendar.msUntil(25, new Date(utc(2026, 12, 24, 23, 0, 0))) !== 2 * 3600000) {
+  fail("Christmas Eve 23:00 should be two hours from door 25");
 }
 
 var page = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
@@ -176,5 +202,5 @@ if (errors.length) {
 }
 
 console.log("password set in one place, 25 doors");
-console.log("1 Dec and 25 Dec boundaries hold for 2024–2030, Europe/London");
+console.log("01:00 London boundaries hold for 1 Dec, 2 Dec and 25 Dec, 2024–2030");
 console.log("June is BST, December is GMT, preview is not on the page");

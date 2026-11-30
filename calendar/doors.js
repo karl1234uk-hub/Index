@@ -13,8 +13,9 @@
   // See img/README.md. A blank line in the message starts a new paragraph:
   //   message: "First paragraph.\n\nSecond paragraph.",
   //
-  // A door opens at midnight Europe/London on that day of December,
-  // in the current year. It stays open for the rest of December.
+  // A door opens at 01:00 Europe/London on its day of December
+  // (door 1 on 1 Dec, door 2 on 2 Dec, through door 25 on Christmas Day).
+  // It stays open for the rest of December. Before 01:00 on 1 Dec, every door is shut.
   //
   // To look at every door before its day, add ?preview=1 to the address
   // and enter the password. Nothing on the page mentions that.
@@ -101,7 +102,7 @@
 
   function opensAt(day, year) {
     if (!validDay(day) || !isFinite(year)) return null;
-    return londonTime(year, 12, day, 0, 0, 0);
+    return londonTime(year, 12, day, 1, 0, 0);
   }
 
   function isRealDate(value) {
