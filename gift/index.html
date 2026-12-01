@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>A whisper</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:transparent;color:#ead9b8}
+body{display:flex;align-items:center;justify-content:center;padding:12px;
+font-family:Georgia,"Palatino Linotype",Palatino,serif;font-size:20px;line-height:1.4}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+::selection{background:#5a4128;color:#ead9b8}
+[hidden]{display:none !important}
+.stage{position:relative;width:100%;max-width:340px}
+.gift{display:block;width:168px;height:158px;margin:8px auto 0;padding:0;border:0;background:transparent;position:relative}
+.lid,.box{position:absolute;left:18px;right:18px;border:2px solid #f0d48a}
+.lid{top:28px;height:34px;border-radius:8px 8px 4px 4px;
+background:linear-gradient(180deg,#7a5840,#5a4128);
+box-shadow:0 0 16px rgba(240,212,138,.35);transform-origin:center top;z-index:2}
+.box{top:58px;bottom:8px;border-radius:4px 4px 10px 10px;
+background:linear-gradient(180deg,#6b4a32,#3b2a1a);
+box-shadow:0 0 22px rgba(240,212,138,.45),inset 0 0 16px rgba(0,0,0,.35);
+animation:glow 2.8s ease-in-out infinite}
+.ribbon,.ribbon-v{position:absolute;background:linear-gradient(90deg,#c6a15a,#fff1c2,#c6a15a);z-index:3}
+.ribbon{left:18px;right:18px;top:72px;height:14px}
+.ribbon-v{left:50%;width:14px;margin-left:-7px;top:28px;bottom:8px}
+.bow{position:absolute;left:50%;top:10px;width:54px;height:28px;margin-left:-27px;z-index:4}
+.bow i{position:absolute;top:4px;width:24px;height:18px;border:2px solid #f0d48a;border-radius:50% 50% 40% 40%;
+background:radial-gradient(circle at 40% 40%,#fff6d8,#e4c56a 55%,#8a6230)}
+.bow i:first-child{left:0;transform:rotate(-18deg)}
+.bow i:last-child{right:0;transform:rotate(18deg)}
+.bow b{position:absolute;left:50%;top:14px;width:10px;height:12px;margin-left:-5px;border-radius:2px;
+background:#f0d48a;box-shadow:0 0 8px rgba(240,212,138,.8)}
+.hint{margin:8px 0 0;text-align:center;font-size:15px;font-style:italic;color:#d8c3a0}
+.gift.is-opening .lid{animation:lift .45s ease forwards}
+.gift.is-opening .box,.gift.is-opening .ribbon{animation:sink .5s ease forwards}
+@keyframes glow{50%{box-shadow:0 0 32px rgba(240,212,138,.75),inset 0 0 16px rgba(0,0,0,.35)}}
+@keyframes lift{to{transform:translateY(-28px) rotateX(70deg);opacity:0}}
+@keyframes sink{to{transform:translateY(10px);opacity:0}}
+.burst{position:absolute;left:0;right:0;top:0;height:170px;pointer-events:none}
+.bit{position:absolute;left:50%;top:78px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#8a7358,#2c1e14 72%);border:1px solid rgba(240,212,138,.75);
+animation:fly .75s ease-out forwards}
+.bit.is-flake{width:auto;height:auto;margin:0;background:none;border:0;color:#ead9b8;font-size:16px;
+text-shadow:0 0 8px rgba(240,212,138,.65)}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.45);opacity:0}}
+.note{padding:18px 16px 14px;border:1px solid rgba(240,212,138,.55);border-radius:16px;
+background:linear-gradient(180deg,rgba(90,65,40,.96),rgba(59,42,26,.97));
+box-shadow:0 0 28px rgba(240,212,138,.22),inset 0 0 28px rgba(0,0,0,.28);text-align:center}
+.saying{margin:0;font-size:20px;line-height:1.4;color:#ead9b8}
+.sign{margin:12px 0 0;font-family:"Segoe Script","Snell Roundhand","Apple Chancery",cursive;
+font-size:26px;color:#f0d48a;text-shadow:0 0 10px rgba(240,212,138,.35)}
+.again{display:block;width:100%;margin-top:12px;min-height:48px;padding:10px 14px;border-radius:12px;
+border:1px solid #f0d48a;background:linear-gradient(180deg,#6b4a30,#3b2a1a);color:#ead9b8;font-size:18px}
+.again:active{transform:translateY(1px)}
+.gift:focus-visible,.again:focus-visible{outline:2px solid #f0d48a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+.box,.gift.is-opening .lid,.gift.is-opening .box,.bit{animation:none}
+.gift.is-opening{opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <button type="button" class="gift" id="gift" aria-label="Open the gift">
+    <span class="bow" aria-hidden="true"><i></i><i></i><b></b></span>
+    <span class="lid" aria-hidden="true"></span>
+    <span class="ribbon-v" aria-hidden="true"></span>
+    <span class="box" aria-hidden="true"></span>
+    <span class="ribbon" aria-hidden="true"></span>
+  </button>
+  <p class="hint" id="hint">Tap the gift.</p>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <section class="note" id="note" hidden>
+    <p class="saying" id="saying" aria-live="polite"></p>
+    <p class="sign">Karlos</p>
+    <button type="button" class="again" id="again">Another one</button>
+  </section>
+</div>
+<script src="sayings.js"></script>
+<script src="gift.js"></script>
+</body>
+</html>
