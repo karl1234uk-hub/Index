@@ -5,57 +5,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<title>No one ever hits Karlos</title>
+<title>Throw a snowball at Karlos</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:transparent;color:#ead9b8}
+html,body{height:100%;margin:0;background:#000;color:#ead9b8}
 body{font-family:Georgia,"Palatino Linotype",Palatino,serif}
 button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 ::selection{background:#5a4128;color:#ead9b8}
 [hidden]{display:none !important}
-.scene{width:100%;max-width:360px;height:100%;margin:0 auto;padding:10px 14px 12px;
-display:flex;flex-direction:column;cursor:pointer;overflow:hidden}
-h1{margin:0;text-align:center;font-weight:400;font-size:15px;letter-spacing:.03em;line-height:1.25;
-color:#f0d48a;text-shadow:0 0 12px rgba(240,212,138,.4)}
-.stage{position:relative;flex:1;min-height:168px;margin-top:6px}
-.window{position:absolute;left:8px;top:8px;width:58px;height:46px;border:2px solid #c6a15a;border-radius:3px;
-background:linear-gradient(180deg,rgba(234,217,184,.2),rgba(59,42,26,.35));
-box-shadow:inset 0 0 0 1px rgba(59,42,26,.6);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.window span{border:1px solid rgba(198,161,90,.45)}
+.scene{position:relative;width:100%;max-width:360px;height:100%;margin:0 auto;padding:10px 12px 12px;
+display:flex;flex-direction:column;cursor:pointer;overflow:hidden;background:#000;
+border:1px solid rgba(240,212,138,.8);border-radius:14px;
+box-shadow:inset 0 0 24px rgba(240,212,138,.08)}
+h1{position:relative;z-index:5;margin:0;text-align:center;font-weight:400;font-size:16px;letter-spacing:.02em;line-height:1.25;
+color:#f0d48a;text-shadow:0 0 12px rgba(240,212,138,.45)}
+.stage{position:relative;flex:1;min-height:0;margin-top:6px}
+.photo{position:absolute;left:50%;top:0;bottom:0;height:100%;width:auto;max-width:100%;
+transform:translateX(-50%);object-fit:contain;object-position:center center;z-index:1;
+display:block;pointer-events:none}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.flake{position:absolute;top:-8%;color:rgba(234,217,184,.72);text-shadow:0 0 6px rgba(240,212,138,.35);
+animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px)}}
+.window{position:absolute;left:6px;top:8px;width:52px;height:40px;border:2px solid #c6a15a;border-radius:3px;z-index:3;
+background:linear-gradient(180deg,rgba(234,217,184,.16),rgba(0,0,0,.45));
+display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.window span{border:1px solid rgba(198,161,90,.4)}
 .window.is-hit{animation:rattle .45s ease}
-.window.is-hit::after{content:"";position:absolute;inset:4px;
+.window.is-hit::after{content:"";position:absolute;inset:3px;
 background:
-linear-gradient(118deg,transparent 46%,rgba(240,212,138,.85) 47% 49%,transparent 50%),
-linear-gradient(62deg,transparent 38%,rgba(234,217,184,.7) 39% 41%,transparent 42%);
-}
-.cat{position:absolute;right:16px;bottom:10px;width:42px;height:28px;border-radius:16px 16px 10px 10px;
-background:#2c1e14;box-shadow:0 0 0 1px rgba(240,212,138,.35)}
+linear-gradient(118deg,transparent 46%,rgba(240,212,138,.9) 47% 49%,transparent 50%),
+linear-gradient(62deg,transparent 40%,rgba(234,217,184,.75) 41% 43%,transparent 44%)}
+.cat{position:absolute;right:8px;bottom:78px;width:40px;height:26px;border-radius:14px 14px 10px 10px;z-index:3;
+background:#2a211c;box-shadow:0 0 0 1px rgba(240,212,138,.4)}
 .cat::before,.cat::after{content:"";position:absolute;top:-7px;width:0;height:0;
-border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid #2c1e14}
+border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid #2a211c}
 .cat::before{left:4px}
 .cat::after{right:4px}
 .cat.is-hit{animation:leap .45s ease}
-.figure{position:absolute;left:50%;top:4px;width:92px;margin-left:-46px;z-index:2;filter:drop-shadow(0 0 10px rgba(240,212,138,.28))}
-.figure svg{display:block;width:100%;height:auto}
-.snowball{position:absolute;left:50%;bottom:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:3;
+.snowball{position:absolute;left:50%;bottom:18px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:4;
 background:radial-gradient(circle at 35% 32%,#fff,#ead9b8 42%,#8a7358);
-box-shadow:0 0 8px rgba(234,217,184,.45);opacity:0;transform:translate(0,0);
+box-shadow:0 0 8px rgba(234,217,184,.5);opacity:0;transform:translate(0,0);
 transition:transform .7s cubic-bezier(.2,.65,.2,1),opacity .15s linear}
 .snowball.is-show{opacity:1}
-.snowball.is-past{transform:translate(108px,-150px) scale(.5)}
-.snowball.is-side{transform:translate(-78px,-18px) scale(.85)}
-.snowball.is-window{transform:translate(-118px,-168px) scale(.45)}
-.snowball.is-cat{transform:translate(96px,-8px) scale(.7)}
-.bubble{margin:8px 0 0;padding:10px 12px 11px;border-radius:14px;text-align:center;
-border:1px solid rgba(240,212,138,.55);background:linear-gradient(180deg,rgba(90,65,40,.96),rgba(59,42,26,.97));
-box-shadow:0 0 18px rgba(240,212,138,.2);color:#ead9b8;font-size:16px;line-height:1.35}
-.throw{display:block;width:100%;margin-top:10px;min-height:46px;padding:8px 12px;border-radius:12px;
+.snowball.is-past{transform:translate(130px,-250px) scale(.45)}
+.snowball.is-side{transform:translate(-120px,-36px) scale(.9)}
+.snowball.is-window{transform:translate(-140px,-280px) scale(.4)}
+.snowball.is-cat{transform:translate(124px,-70px) scale(.65)}
+.bubble{position:relative;z-index:5;margin:8px 0 0;padding:10px 12px 11px;border-radius:14px;text-align:center;
+border:1px solid rgba(240,212,138,.6);background:linear-gradient(180deg,rgba(28,18,12,.94),rgba(0,0,0,.92));
+box-shadow:0 0 16px rgba(240,212,138,.22);color:#ead9b8;font-size:16px;line-height:1.35}
+.throw{position:relative;z-index:6;display:block;width:100%;margin-top:10px;min-height:46px;padding:8px 12px;border-radius:12px;
 border:1px solid #f0d48a;background:linear-gradient(180deg,#6b4a30,#3b2a1a);color:#ead9b8;font-size:18px}
 .throw:active{transform:translateY(1px)}
 .throw:focus-visible{outline:2px solid #f0d48a;outline-offset:3px}
 @keyframes rattle{20%{transform:translateX(-2px)}50%{transform:translateX(3px)}100%{transform:none}}
 @keyframes leap{40%{transform:translateY(-16px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){
+.flake{animation:none;opacity:.35}
 .snowball{transition-duration:.01s}
 .window.is-hit,.cat.is-hit{animation:none}
 .throw:active{transform:none}
@@ -64,22 +71,21 @@ border:1px solid #f0d48a;background:linear-gradient(180deg,#6b4a30,#3b2a1a);colo
 </head>
 <body>
 <main class="scene" id="scene">
-  <h1>No one ever hits Karlos</h1>
+  <h1>Throw a snowball at Karlos</h1>
   <div class="stage">
+    <img class="photo" src="img/karlos-suit-widget.jpg" alt="Karlos">
+    <div class="snow" aria-hidden="true">
+      <span class="flake" style="left:6%;animation-duration:13s;animation-delay:-2s">&#10052;</span>
+      <span class="flake" style="left:18%;font-size:9px;animation-duration:17s;animation-delay:-8s">&#183;</span>
+      <span class="flake" style="left:31%;animation-duration:15s;animation-delay:-4s">&#10052;</span>
+      <span class="flake" style="left:44%;font-size:8px;animation-duration:19s;animation-delay:-11s">&#183;</span>
+      <span class="flake" style="left:57%;animation-duration:14s;animation-delay:-6s">&#10052;</span>
+      <span class="flake" style="left:69%;font-size:10px;animation-duration:16s;animation-delay:-1s">&#183;</span>
+      <span class="flake" style="left:80%;animation-duration:18s;animation-delay:-9s">&#10052;</span>
+      <span class="flake" style="left:91%;font-size:8px;animation-duration:12s;animation-delay:-5s">&#183;</span>
+    </div>
     <div class="window" id="window" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="cat" id="cat" aria-hidden="true"></div>
-    <div class="figure">
-      <svg viewBox="0 0 92 148" role="img" aria-label="Karlos">
-        <path d="M46 34 L14 140 L78 140 Z" fill="#2c1e14" stroke="#f0d48a" stroke-width="1.4"/>
-        <path d="M46 46 L30 132 L62 132 Z" fill="#3b2a1a" stroke="#e4c56a" stroke-width="1"/>
-        <path d="M34 58 L46 78 L58 58" fill="none" stroke="#f0d48a" stroke-width="1.4"/>
-        <ellipse cx="46" cy="32" rx="15" ry="17" fill="#d7e2ea" stroke="#f0d48a" stroke-width="1.2"/>
-        <path d="M31 30 Q46 6 61 30 Q54 16 46 18 Q38 16 31 30" fill="#1a120e"/>
-        <circle cx="40" cy="32" r="1.4" fill="#1a120e"/>
-        <circle cx="52" cy="32" r="1.4" fill="#1a120e"/>
-        <path d="M41 40 Q46 42 52 39" fill="none" stroke="#5c463c" stroke-width="1.1" stroke-linecap="round"/>
-      </svg>
-    </div>
     <div class="snowball" id="ball" hidden></div>
   </div>
   <p class="bubble" id="bubble" hidden aria-live="polite"></p>
