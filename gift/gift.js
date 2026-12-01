@@ -2,14 +2,15 @@
   "use strict";
 
   var list = (typeof SAYINGS !== "undefined" && SAYINGS && SAYINGS.length) ? SAYINGS : [];
-  var gift = document.getElementById("gift");
-  var hint = document.getElementById("hint");
-  var note = document.getElementById("note");
-  var saying = document.getElementById("saying");
-  var again = document.getElementById("again");
-  var burstHost = document.getElementById("burst");
+  var scene = document.getElementById("scene");
+  var ball = document.getElementById("ball");
+  var bubble = document.getElementById("bubble");
+  var button = document.getElementById("throw");
+  var windowEl = document.getElementById("window");
+  var cat = document.getElementById("cat");
+  var misses = ["past", "side", "window", "cat"];
   var last = -1;
-  var opened = false;
+  var busy = false;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function pick(except) {
@@ -22,57 +23,42 @@
     return i;
   }
 
-  function show(index) {
-    last = index;
-    saying.textContent = list[index];
-  }
-
-  function burst() {
-    var i;
-    var count = 14;
-    while (burstHost.firstChild) burstHost.removeChild(burstHost.firstChild);
-    if (reduce) return;
-    for (i = 0; i < count; i++) {
-      var bit = document.createElement("span");
-      var angle = (Math.PI * 2 * i) / count;
-      var dist = 64 + (i % 3) * 18;
-      bit.className = "bit" + (i % 3 === 0 ? " is-flake" : "");
-      if (i % 3 === 0) bit.textContent = "\u2744";
-      bit.style.setProperty("--dx", Math.round(Math.cos(angle) * dist) + "px");
-      bit.style.setProperty("--dy", Math.round(Math.sin(angle) * dist) + "px");
-      burstHost.appendChild(bit);
-    }
-  }
-
-  function openGift() {
-    var index;
-    if (opened || !list.length) return;
-    opened = true;
-    index = pick(-1);
-    gift.classList.add("is-opening");
-    gift.disabled = true;
-    burst();
-    window.setTimeout(function () {
-      gift.hidden = true;
-      hint.hidden = true;
-      show(index);
-      note.hidden = false;
-      again.focus();
-    }, reduce ? 0 : 420);
-  }
-
-  function another() {
+  function reply() {
     var index = pick(last);
     if (index < 0) return;
-    burst();
-    show(index);
+    last = index;
+    bubble.textContent = list[index];
+    bubble.hidden = false;
+    button.textContent = "Throw again";
   }
 
-  gift.addEventListener("click", openGift);
-  again.addEventListener("click", another);
+  function throwBall() {
+    var kind;
+    if (busy || !list.length) return;
+    busy = true;
+    bubble.hidden = true;
+    windowEl.classList.remove("is-hit");
+    cat.classList.remove("is-hit");
+    kind = misses[Math.floor(Math.random() * misses.length)];
+    ball.hidden = false;
+    ball.className = "snowball";
+    void ball.offsetWidth;
+    ball.classList.add("is-show");
+    ball.classList.add("is-" + kind);
+    if (kind === "window") windowEl.classList.add("is-hit");
+    if (kind === "cat") cat.classList.add("is-hit");
+    window.setTimeout(function () {
+      ball.hidden = true;
+      ball.className = "snowball";
+      reply();
+      busy = false;
+    }, reduce ? 0 : 720);
+  }
+
+  scene.addEventListener("click", throwBall);
 
   if (!list.length) {
-    hint.textContent = "The gift is empty.";
-    gift.disabled = true;
+    button.textContent = "Nothing to say";
+    button.disabled = true;
   }
 })();
