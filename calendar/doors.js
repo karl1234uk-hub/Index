@@ -27,7 +27,7 @@
     { day: 2, title: "My dearest Sara", message: "I'm not going to try to woo you, as I have already done that.\n\nBut I will tell you what a beautiful person you are to me,\nhow gorgeous your eyes are,\nand how much I love speaking with you every day.\n\nI am so happy you became a part of my life. I will be forever grateful, and in this season of giving, thank you.", image: "" },
     { day: 3, title: "The trees light up for you", message: "Thank you for putting some colour in my life.\nI hope this puts some in yours today.\n\nLove, Hubs", image: "img/day-03.jpg" },
     { day: 4, title: "Pasko sa Pilipinas", message: "Iba talaga ang Pasko sa Pilipinas", image: "img/day-04.jpg" },
-    { day: 5, title: "[Title for 5 Dec]", message: "[Memory for 5 Dec goes here]", image: "" },
+    { day: 5, title: "Monito Monita", message: "", image: "img/day-05.jpg" },
     { day: 6, title: "[Title for 6 Dec]", message: "[Memory for 6 Dec goes here]", image: "" },
     { day: 7, title: "[Title for 7 Dec]", message: "[Memory for 7 Dec goes here]", image: "" },
     { day: 8, title: "[Title for 8 Dec]", message: "[Memory for 8 Dec goes here]", image: "" },
