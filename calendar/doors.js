@@ -10,6 +10,8 @@
 
   // Edit the doors here. Each one needs a title, a message, and an image.
   // Leave image as "" when there is no photo, or use "img/your-file.jpg".
+  // Optional video is a YouTube id. The page embeds it from youtube-nocookie.com.
+  //   video: "xxxxxxxxxxx",
   // See img/README.md. A blank line in the message starts a new paragraph:
   //   message: "First paragraph.\n\nSecond paragraph.",
   //
@@ -28,7 +30,7 @@
     { day: 3, title: "The trees light up for you", message: "Thank you for putting some colour in my life.\nI hope this puts some in yours today.\n\nLove, Hubs", image: "img/day-03.jpg" },
     { day: 4, title: "Pasko sa Pilipinas", message: "Iba talaga ang Pasko sa Pilipinas", image: "img/day-04.jpg" },
     { day: 5, title: "Monito Monita", message: "", image: "img/day-05.jpg" },
-    { day: 6, title: "[Title for 6 Dec]", message: "[Memory for 6 Dec goes here]", image: "" },
+    { day: 6, title: "Isang Awit para sa Iyo", message: "The first Filipino song you introduced me to. A little gift of thank you from me. Love, Hubs", image: "", video: "2qwq8y-0HtA" },
     { day: 7, title: "[Title for 7 Dec]", message: "[Memory for 7 Dec goes here]", image: "" },
     { day: 8, title: "[Title for 8 Dec]", message: "[Memory for 8 Dec goes here]", image: "" },
     { day: 9, title: "[Title for 9 Dec]", message: "[Memory for 9 Dec goes here]", image: "" },
@@ -148,6 +150,20 @@
     return word.trim() === PASSWORD;
   }
 
+  function videoId(value) {
+    if (!value || typeof value !== "string") return "";
+    var trimmed = value.trim();
+    var bare = trimmed.match(/^[A-Za-z0-9_-]{11}$/);
+    if (bare) return trimmed;
+    var embed = trimmed.match(/^(?:https?:\/\/)?(?:www\.)?youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})\/?$/);
+    if (embed) return embed[1];
+    var short = trimmed.match(/^(?:https?:\/\/)?(?:www\.)?youtu\.be\/([A-Za-z0-9_-]{11})(?:\?[^#]*)?$/);
+    if (short) return short[1];
+    var watch = trimmed.match(/^(?:https?:\/\/)?(?:www\.)?youtube\.com\/watch\?(?:[^#]*&)?v=([A-Za-z0-9_-]{11})(?:&[^#]*)?$/);
+    if (watch) return watch[1];
+    return "";
+  }
+
   function cleanImage(path) {
     if (!path || typeof path !== "string") return "";
     var trimmed = path.trim();
@@ -171,6 +187,7 @@
     isUnlocked: isUnlocked,
     msUntil: msUntil,
     formatCountdown: formatCountdown,
-    cleanImage: cleanImage
+    cleanImage: cleanImage,
+    videoId: videoId
   };
 });

@@ -246,6 +246,19 @@
       }
       letter.appendChild(body);
     }
+    var vid = CAL.videoId(door.video);
+    if (vid) {
+      var frameWrap = document.createElement("div");
+      var frame = document.createElement("iframe");
+      frameWrap.className = "video";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + vid;
+      frame.title = titleText || whenLabel(day);
+      frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      frame.setAttribute("allowfullscreen", "");
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frameWrap.appendChild(frame);
+      letter.appendChild(frameWrap);
+    }
     var src = CAL.cleanImage(door.image);
     if (src) {
       var img = document.createElement("img");
