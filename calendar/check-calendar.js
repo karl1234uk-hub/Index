@@ -46,6 +46,9 @@ if (!calendar.doors || calendar.doors.length !== 25) {
   else if (calendar.cleanImage(door.image) !== door.image.trim()) {
     fail("door " + n + " image should be \"\" or img/file.jpg");
   }
+  if (door.video != null && door.video !== "" && calendar.videoId(door.video) !== String(door.video).trim()) {
+    fail("door " + n + " video should be a YouTube id");
+  }
 });
 
 if (calendar.cleanImage("img/day-01.jpg") !== "img/day-01.jpg") fail("a normal photo path was rejected");
@@ -55,6 +58,15 @@ if (calendar.cleanImage("img/../doors.js")) fail("a path was allowed to leave im
 if (calendar.cleanImage("/img/a.jpg")) fail("a root path was allowed");
 if (calendar.cleanImage("https://example.com/a.jpg")) fail("a remote image was allowed");
 if (calendar.cleanImage("IMG/a.jpg")) fail("image folder name should be img/");
+if (calendar.videoId("2qwq8y-0HtA") !== "2qwq8y-0HtA") fail("a YouTube id was rejected");
+if (calendar.videoId("https://www.youtube-nocookie.com/embed/2qwq8y-0HtA") !== "2qwq8y-0HtA") fail("a nocookie embed was rejected");
+if (calendar.videoId("https://youtu.be/2qwq8y-0HtA?si=tracking") !== "2qwq8y-0HtA") fail("a short link kept its tracking");
+if (calendar.videoId("https://www.youtube.com/watch?v=2qwq8y-0HtA&si=tracking") !== "2qwq8y-0HtA") fail("a watch link was rejected");
+if (calendar.videoId("https://evil.example/embed/2qwq8y-0HtA")) fail("a foreign video host was allowed");
+if (calendar.videoId("")) fail("an empty video should stay empty");
+if (!calendar.doors[5] || calendar.videoId(calendar.doors[5].video) !== "2qwq8y-0HtA") fail("door 6 lost its song");
+if (calendar.isUnlocked(6, new Date(Date.UTC(2026, 11, 6, 0, 59, 0)), false)) fail("door 6 opened at 00:59 on 6 Dec");
+if (!calendar.isUnlocked(6, new Date(Date.UTC(2026, 11, 6, 1, 0, 0)), false)) fail("door 6 stayed shut at 01:00 on 6 Dec");
 
 var summer = calendar.londonParts(new Date("2026-06-15T23:30:00.000Z"));
 if (!summer || summer.year !== 2026 || summer.month !== 6 || summer.day !== 16 || summer.hour !== 0 || summer.minute !== 30) {
