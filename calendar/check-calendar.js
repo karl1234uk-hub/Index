@@ -41,7 +41,7 @@ if (!calendar.doors || calendar.doors.length !== 25) {
   var n = i + 1;
   if (!door || door.day !== n) fail("door " + n + " is missing or out of order");
   if (!door || typeof door.title !== "string" || !door.title.trim()) fail("door " + n + " needs a title");
-  if (!door || typeof door.message !== "string" || !door.message.trim()) fail("door " + n + " needs a message");
+  if (!door || typeof door.message !== "string") fail("door " + n + " message should be a string");
   if (!door || typeof door.image !== "string") fail("door " + n + " image should be a string");
   else if (calendar.cleanImage(door.image) !== door.image.trim()) {
     fail("door " + n + " image should be \"\" or img/file.jpg");

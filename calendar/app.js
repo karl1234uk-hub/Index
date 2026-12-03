@@ -233,17 +233,19 @@
       title.textContent = titleText;
       letter.appendChild(title);
     }
-    var body = document.createElement("div");
-    body.className = "body";
-    if (isPlaceholder(door.message)) {
-      var surprise = document.createElement("p");
-      surprise.className = "surprise";
-      surprise.textContent = "A surprise is on its way.";
-      body.appendChild(surprise);
-    } else {
-      addMessage(body, door.message);
+    if (String(door.message || "").trim()) {
+      var body = document.createElement("div");
+      body.className = "body";
+      if (isPlaceholder(door.message)) {
+        var surprise = document.createElement("p");
+        surprise.className = "surprise";
+        surprise.textContent = "A surprise is on its way.";
+        body.appendChild(surprise);
+      } else {
+        addMessage(body, door.message);
+      }
+      letter.appendChild(body);
     }
-    letter.appendChild(body);
     var src = CAL.cleanImage(door.image);
     if (src) {
       var img = document.createElement("img");
