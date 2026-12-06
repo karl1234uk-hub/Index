@@ -34,7 +34,7 @@
     { day: 7, title: "Caught under the mistletoe", message: "It's one Christmas kiss for you, but you have to stop running hahaha", image: "img/day-07.jpg" },
     { day: 8, title: "A kiss in the rain", message: "You asked if we'd share a kiss in the rain. I said of course. Here's me keeping my word. Love, Hubs", image: "img/day-08.jpg" },
     { day: 9, title: "A candle for you", message: "Let a candle lead your path, provide you with light when you need it, and warmth when you don't. Love, Hubs", image: "img/day-09.jpg" },
-    { day: 10, title: "The same moon", message: "When the nights feel lonely and you feel alone, the moon is shining bright for both of us. Love, Hubs", image: "img/day-10.jpg" },
+    { day: 10, title: "The same moon", message: "When the nights feel lonely and you feel alone, the moon shines bright for us two. Love, Hubs", image: "img/day-10.jpg" },
     { day: 11, title: "[Title for 11 Dec]", message: "[Memory for 11 Dec goes here]", image: "" },
     { day: 12, title: "[Title for 12 Dec]", message: "[Memory for 12 Dec goes here]", image: "" },
     { day: 13, title: "[Title for 13 Dec]", message: "[Memory for 13 Dec goes here]", image: "" },
