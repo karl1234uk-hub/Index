@@ -36,7 +36,7 @@
     { day: 9, title: "A candle for you", message: "Let a candle lead your path, provide you with light when you need it, and warmth when you don't. Love, Hubs", image: "img/day-09.jpg" },
     { day: 10, title: "The same moon", message: "When the nights feel lonely and you feel alone, the moon shines bright for us two. Love, Hubs", image: "img/day-10.jpg" },
     { day: 11, title: "Beware the snowman", message: "Watch out for snowmen, they have a habit of sneaking up on you. Love, Hubs", image: "img/day-11.jpg" },
-    { day: 12, title: "[Title for 12 Dec]", message: "[Memory for 12 Dec goes here]", image: "" },
+    { day: 12, title: "Loki's snow zoomies", message: "Loki wanted to say Merry Christmas too. Santa hat on, zoomies in the snow, no regrets. Love, Hubs", image: "img/day-12.jpg" },
     { day: 13, title: "[Title for 13 Dec]", message: "[Memory for 13 Dec goes here]", image: "" },
     { day: 14, title: "[Title for 14 Dec]", message: "[Memory for 14 Dec goes here]", image: "" },
     { day: 15, title: "[Title for 15 Dec]", message: "[Memory for 15 Dec goes here]", image: "" },
