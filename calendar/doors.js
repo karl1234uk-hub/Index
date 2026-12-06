@@ -33,7 +33,7 @@
     { day: 6, title: "Isang Awit para sa Iyo", message: "The first Filipino song you introduced me to. A little gift of thank you from me. Love, Hubs", image: "", video: "2qwq8y-0HtA" },
     { day: 7, title: "Caught under the mistletoe", message: "It's one Christmas kiss for you, but you have to stop running hahaha", image: "img/day-07.jpg" },
     { day: 8, title: "A kiss in the rain", message: "You asked if we'd share a kiss in the rain. I said of course. Here's me keeping my word. Love, Hubs", image: "img/day-08.jpg" },
-    { day: 9, title: "[Title for 9 Dec]", message: "[Memory for 9 Dec goes here]", image: "" },
+    { day: 9, title: "A candle for you", message: "Let a candle lead your path, provide you with light when you need it, and warmth when you don't. Love, Hubs", image: "img/day-09.jpg" },
     { day: 10, title: "[Title for 10 Dec]", message: "[Memory for 10 Dec goes here]", image: "" },
     { day: 11, title: "[Title for 11 Dec]", message: "[Memory for 11 Dec goes here]", image: "" },
     { day: 12, title: "[Title for 12 Dec]", message: "[Memory for 12 Dec goes here]", image: "" },
