@@ -32,7 +32,7 @@
     { day: 5, title: "Monito Monita", message: "(I know now it's not really Monito Monita, but you're the only one I'd want to gift this to.)", image: "img/day-05.jpg" },
     { day: 6, title: "Isang Awit para sa Iyo", message: "The first Filipino song you introduced me to. A little gift of thank you from me. Love, Hubs", image: "", video: "2qwq8y-0HtA" },
     { day: 7, title: "Caught under the mistletoe", message: "It's one Christmas kiss for you, but you have to stop running hahaha", image: "img/day-07.jpg" },
-    { day: 8, title: "[Title for 8 Dec]", message: "[Memory for 8 Dec goes here]", image: "" },
+    { day: 8, title: "A kiss in the rain", message: "You asked if we'd share a kiss in the rain. I said of course. Here's me keeping my word. Love, Hubs", image: "img/day-08.jpg" },
     { day: 9, title: "[Title for 9 Dec]", message: "[Memory for 9 Dec goes here]", image: "" },
     { day: 10, title: "[Title for 10 Dec]", message: "[Memory for 10 Dec goes here]", image: "" },
     { day: 11, title: "[Title for 11 Dec]", message: "[Memory for 11 Dec goes here]", image: "" },
