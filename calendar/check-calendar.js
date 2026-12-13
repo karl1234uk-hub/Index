@@ -46,8 +46,11 @@ if (!calendar.doors || calendar.doors.length !== 25) {
   else if (calendar.cleanImage(door.image) !== door.image.trim()) {
     fail("door " + n + " image should be \"\" or img/file.jpg");
   }
-  if (door.video != null && door.video !== "" && calendar.videoId(door.video) !== String(door.video).trim()) {
-    fail("door " + n + " video should be a YouTube id");
+  if (door.video != null && door.video !== "") {
+    var rawVideo = String(door.video).trim();
+    var youtube = calendar.videoId(door.video) === rawVideo;
+    var file = calendar.localVideo(door.video) === rawVideo;
+    if (!youtube && !file) fail("door " + n + " video should be a YouTube id or an img mp4");
   }
 });
 
@@ -65,6 +68,20 @@ if (calendar.videoId("https://www.youtube.com/watch?v=2qwq8y-0HtA&si=tracking") 
 if (calendar.videoId("https://evil.example/embed/2qwq8y-0HtA")) fail("a foreign video host was allowed");
 if (calendar.videoId("")) fail("an empty video should stay empty");
 if (!calendar.doors[5] || calendar.videoId(calendar.doors[5].video) !== "2qwq8y-0HtA") fail("door 6 lost its song");
+if (calendar.localVideo("img/day-15.mp4") !== "img/day-15.mp4") fail("a local clip was rejected");
+if (calendar.localVideo("img/my clip.mp4") !== "img/my clip.mp4") fail("a spaced clip name was rejected");
+if (calendar.localVideo("img/../secret.mp4")) fail("a clip path was allowed to leave img/");
+if (calendar.localVideo("https://example.com/a.mp4")) fail("a remote clip was allowed");
+if (calendar.localVideo("/img/a.mp4")) fail("a root clip path was allowed");
+if (calendar.localVideo("img/day-15.jpg")) fail("a still was treated as a clip");
+if (calendar.localVideo("2qwq8y-0HtA")) fail("a YouTube id was treated as a file");
+if (calendar.localVideo("")) fail("an empty clip should stay empty");
+if (!calendar.doors[14] || calendar.localVideo(calendar.doors[14].video) !== "img/day-15.mp4") fail("door 15 lost its clip");
+if (!calendar.doors[14] || calendar.doors[14].image !== "img/day-15.jpg") fail("door 15 lost its poster");
+if (calendar.videoId(calendar.doors[14].video)) fail("door 15 was treated as a YouTube film");
+if (calendar.localVideo(calendar.doors[5].video)) fail("door 6 was treated as a local clip");
+if (calendar.isUnlocked(15, new Date(Date.UTC(2026, 11, 15, 0, 59, 0)), false)) fail("door 15 opened at 00:59 on 15 Dec");
+if (!calendar.isUnlocked(15, new Date(Date.UTC(2026, 11, 15, 1, 0, 0)), false)) fail("door 15 stayed shut at 01:00 on 15 Dec");
 if (calendar.isUnlocked(6, new Date(Date.UTC(2026, 11, 6, 0, 59, 0)), false)) fail("door 6 opened at 00:59 on 6 Dec");
 if (!calendar.isUnlocked(6, new Date(Date.UTC(2026, 11, 6, 1, 0, 0)), false)) fail("door 6 stayed shut at 01:00 on 6 Dec");
 
@@ -199,6 +216,8 @@ if (app.indexOf("localStorage") === -1 || app.indexOf("sara-advent-opened-v1") =
   fail("opened doors are not remembered");
 }
 if (app.indexOf("Not yet. This door opens on ") === -1) fail("locked doors are missing the not-yet line");
+if (app.indexOf("localVideo") === -1 || app.indexOf("playsinline") === -1) fail("a local clip is missing muted inline playback");
+if (app.indexOf("Not yet. This door opens on ") > app.indexOf("localVideo")) fail("a locked door can reach the clip");
 if (app.indexOf("Christmas Day") === -1) fail("the 25th door lost Christmas Day");
 if (app.indexOf("innerHTML") !== -1) fail("the app builds with innerHTML");
 if (/\.get(?:UTC)?(?:FullYear|Month|Date|Hours)\s*\(/.test(app)) fail("the app should ask doors.js for London dates");
