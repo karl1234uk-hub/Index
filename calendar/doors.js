@@ -10,8 +10,11 @@
 
   // Edit the doors here. Each one needs a title, a message, and an image.
   // Leave image as "" when there is no photo, or use "img/your-file.jpg".
-  // Optional video is a YouTube id. The page embeds it from youtube-nocookie.com.
+  // Optional video is a YouTube id, or a silent file in img/ such as "img/day-15.mp4".
+  // A YouTube id is embedded from youtube-nocookie.com. A file plays where the
+  // photo would, and image is the still poster.
   //   video: "xxxxxxxxxxx",
+  //   video: "img/day-15.mp4",
   // See img/README.md. A blank line in the message starts a new paragraph:
   //   message: "First paragraph.\n\nSecond paragraph.",
   //
@@ -39,7 +42,7 @@
     { day: 12, title: "Loki's snow zoomies", message: "Loki wanted to say Merry Christmas too. Santa hat on, zoomies in the snow, no regrets. Love, Hubs", image: "img/day-12.jpg" },
     { day: 13, title: "Lucky 13", message: "Unlucky for some—never when your demon is hiding behind it. Love, Hubs", image: "img/day-13.jpg" },
     { day: 14, title: "Can You Find It?", message: "I found a big beautiful parol somewhere in the world… can you find it too? 😉 Love, Hubs", image: "img/day-14.jpg" },
-    { day: 15, title: "[Title for 15 Dec]", message: "[Memory for 15 Dec goes here]", image: "" },
+    { day: 15, title: "5, 6, 7, 8!", message: "Five, six, seven, eight… your demon's got moves. Save me a dance? 💃 Love, Hubs", image: "img/day-15.jpg", video: "img/day-15.mp4" },
     { day: 16, title: "[Title for 16 Dec]", message: "[Memory for 16 Dec goes here]", image: "" },
     { day: 17, title: "[Title for 17 Dec]", message: "[Memory for 17 Dec goes here]", image: "" },
     { day: 18, title: "[Title for 18 Dec]", message: "[Memory for 18 Dec goes here]", image: "" },
@@ -164,6 +167,12 @@
     return "";
   }
 
+  function localVideo(path) {
+    var trimmed = cleanImage(path);
+    if (!trimmed || !/\.mp4$/i.test(trimmed)) return "";
+    return trimmed;
+  }
+
   function cleanImage(path) {
     if (!path || typeof path !== "string") return "";
     var trimmed = path.trim();
@@ -188,6 +197,7 @@
     msUntil: msUntil,
     formatCountdown: formatCountdown,
     cleanImage: cleanImage,
+    localVideo: localVideo,
     videoId: videoId
   };
 });
