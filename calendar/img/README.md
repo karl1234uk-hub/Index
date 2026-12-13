@@ -11,4 +11,6 @@ image: "img/day-01.jpg"
 
 Leave `image` as `""` when a door has no picture.
 
+A short silent MP4 from this folder can play in that same place. Set `video` to `img/your-file.mp4` and `image` to the still, which is the poster if the film cannot play. A YouTube id in `video` stays an embed and is separate from these files.
+
 The path is from the calendar page into this folder. Keep it as `img/your-file.jpg`.
