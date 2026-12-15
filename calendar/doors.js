@@ -43,7 +43,7 @@
     { day: 13, title: "Lucky 13", message: "Unlucky for some—never when your demon is hiding behind it. Love, Hubs", image: "img/day-13.jpg" },
     { day: 14, title: "Can You Find It?", message: "I found a big beautiful parol somewhere in the world… can you find it too? 😉 Love, Hubs", image: "img/day-14.jpg" },
     { day: 15, title: "5, 6, 7, 8!", message: "Five, six, seven, eight… your demon's got moves. Save me a dance? 💃 Love, Hubs", image: "img/day-15.jpg", video: "img/day-15.mp4" },
-    { day: 16, title: "[Title for 16 Dec]", message: "[Memory for 16 Dec goes here]", image: "" },
+    { day: 16, title: "Shake It Whenever You Miss Me", message: "Our little world, snowing just for us. Shake it whenever you miss me. Love, Hubs", image: "img/day-16.jpg", video: "img/day-16.mp4" },
     { day: 17, title: "[Title for 17 Dec]", message: "[Memory for 17 Dec goes here]", image: "" },
     { day: 18, title: "[Title for 18 Dec]", message: "[Memory for 18 Dec goes here]", image: "" },
     { day: 19, title: "[Title for 19 Dec]", message: "[Memory for 19 Dec goes here]", image: "" },
