@@ -45,7 +45,7 @@
     { day: 15, title: "5, 6, 7, 8!", message: "Five, six, seven, eight… your demon's got moves. Save me a dance? 💃 Love, Hubs", image: "img/day-15.jpg", video: "img/day-15.mp4" },
     { day: 16, title: "Shake It Whenever You Miss Me", message: "Our little world, snowing just for us. Shake it whenever you miss me. Love, Hubs", image: "img/day-16.jpg", video: "img/day-16.mp4" },
     { day: 17, title: "Under the Parol Stars", message: "Every dawn I'd walk beside you, hand in hand, under a sky full of parol stars. Nine mornings of Simbang Gabi, and every wish I make is you. Love, Hubs", image: "img/day-17.jpg", video: "img/day-17.mp4" },
-    { day: 18, title: "[Title for 18 Dec]", message: "[Memory for 18 Dec goes here]", image: "" },
+    { day: 18, title: "Twin Flames", message: "If we shine bright, you and I, let's shine bright together in the night sky. Love, Hubs", image: "img/day-18.jpg", video: "img/day-18.mp4" },
     { day: 19, title: "[Title for 19 Dec]", message: "[Memory for 19 Dec goes here]", image: "" },
     { day: 20, title: "[Title for 20 Dec]", message: "[Memory for 20 Dec goes here]", image: "" },
     { day: 21, title: "[Title for 21 Dec]", message: "[Memory for 21 Dec goes here]", image: "" },
