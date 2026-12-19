@@ -47,7 +47,7 @@
     { day: 17, title: "Under the Parol Stars", message: "Every dawn I'd walk beside you, hand in hand, under a sky full of parol stars. Nine mornings of Simbang Gabi, and every wish I make is you. Love, Hubs", image: "img/day-17.jpg", video: "img/day-17.mp4" },
     { day: 18, title: "Twin Flames", message: "If we shine bright, you and I, let's shine bright together in the night sky. Love, Hubs", image: "img/day-18.jpg", video: "img/day-18.mp4" },
     { day: 19, title: "Working Into the Night", message: "They can enjoy this time while you and I shall work into the night.\n\nA smile we shall still carry, knowing full well that working gives someone else this season's joy.\n\nLove, Hubs", image: "img/day-19.jpg", video: "img/day-19.mp4" },
-    { day: 20, title: "[Title for 20 Dec]", message: "[Memory for 20 Dec goes here]", image: "" },
+    { day: 20, title: "A Simple Glance", message: "A simple glance is all I need for you to keep inspiring me.\n\nLove, Hubs", image: "img/day-20.jpg", video: "img/day-20.mp4" },
     { day: 21, title: "[Title for 21 Dec]", message: "[Memory for 21 Dec goes here]", image: "" },
     { day: 22, title: "[Title for 22 Dec]", message: "[Memory for 22 Dec goes here]", image: "" },
     { day: 23, title: "[Title for 23 Dec]", message: "[Memory for 23 Dec goes here]", image: "" },
