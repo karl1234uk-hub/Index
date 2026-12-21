@@ -48,7 +48,7 @@
     { day: 18, title: "Twin Flames", message: "If we shine bright, you and I, let's shine bright together in the night sky. Love, Hubs", image: "img/day-18.jpg", video: "img/day-18.mp4" },
     { day: 19, title: "Working Into the Night", message: "They can enjoy this time while you and I shall work into the night.\n\nA smile we shall still carry, knowing full well that working gives someone else this season's joy.\n\nLove, Hubs", image: "img/day-19.jpg", video: "img/day-19.mp4" },
     { day: 20, title: "A Simple Glance", message: "A simple glance is all I need for you to keep inspiring me.\n\nLove, Hubs", image: "img/day-20.jpg", video: "img/day-20.mp4" },
-    { day: 21, title: "[Title for 21 Dec]", message: "[Memory for 21 Dec goes here]", image: "" },
+    { day: 21, title: "Invading My Dreams", message: "Even when I drift away there is where you begin to stay.\n\nLove, Hubs", image: "img/day-21.jpg", video: "img/day-21.mp4" },
     { day: 22, title: "[Title for 22 Dec]", message: "[Memory for 22 Dec goes here]", image: "" },
     { day: 23, title: "[Title for 23 Dec]", message: "[Memory for 23 Dec goes here]", image: "" },
     { day: 24, title: "[Title for 24 Dec]", message: "[Memory for 24 Dec goes here]", image: "" },
