@@ -49,7 +49,7 @@
     { day: 19, title: "Working Into the Night", message: "They can enjoy this time while you and I shall work into the night.\n\nA smile we shall still carry, knowing full well that working gives someone else this season's joy.\n\nLove, Hubs", image: "img/day-19.jpg", video: "img/day-19.mp4" },
     { day: 20, title: "A Simple Glance", message: "A simple glance is all I need for you to keep inspiring me.\n\nLove, Hubs", image: "img/day-20.jpg", video: "img/day-20.mp4" },
     { day: 21, title: "Invading My Dreams", message: "Even when I drift away there is where you begin to stay.\n\nLove, Hubs", image: "img/day-21.jpg", video: "img/day-21.mp4" },
-    { day: 22, title: "[Title for 22 Dec]", message: "[Memory for 22 Dec goes here]", image: "" },
+    { day: 22, title: "An Ice Rose", message: "If the roses die before the winter cold, then ones of ice I shall unfold.\nCold to the touch, warmed by your soul.\nA simple rose you shall not be denied.\n\nLove, Hubs", image: "img/day-22.jpg", video: "img/day-22.mp4" },
     { day: 23, title: "[Title for 23 Dec]", message: "[Memory for 23 Dec goes here]", image: "" },
     { day: 24, title: "[Title for 24 Dec]", message: "[Memory for 24 Dec goes here]", image: "" },
     { day: 25, title: "[Title for 25 Dec]", message: "[Memory for 25 Dec goes here]", image: "" }
