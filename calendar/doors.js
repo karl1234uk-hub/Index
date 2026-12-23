@@ -51,7 +51,7 @@
     { day: 21, title: "Invading My Dreams", message: "Even when I drift away there is where you begin to stay.\n\nLove, Hubs", image: "img/day-21.jpg", video: "img/day-21.mp4" },
     { day: 22, title: "An Ice Rose", message: "If the roses die before the winter cold, then ones of ice I shall unfold.\nCold to the touch, warmed by your soul.\nA simple rose you shall not be denied.\n\nLove, Hubs", image: "img/day-22.jpg", video: "img/day-22.mp4" },
     { day: 23, title: "A Sleigh Ride with Santa", message: "I pulled some strings and, well, the jolly fat man agreed that I have been rather good this year, so he agreed on a sleigh ride for us.\n\nI think he thinks I'm someone else.\nBut let us not tell him yet.\n\nAnyway, enjoy.", image: "img/day-23.jpg", video: "img/day-23.mp4" },
-    { day: 24, title: "[Title for 24 Dec]", message: "[Memory for 24 Dec goes here]", image: "" },
+    { day: 24, title: "A Christmas Serpent", message: "They say never trust a serpent, darling... but even this one seems rather taken with you.\n\nThough I must confess, he's not the only one who's found himself wrapped around you this Christmas. ❤️🐍🎄", image: "img/day-24.jpg" },
     { day: 25, title: "[Title for 25 Dec]", message: "[Memory for 25 Dec goes here]", image: "" }
   ];
 
