@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Merry Christmas, Sara</title>
+  <meta name="description" content="Tap to open your Christmas card." />
+  <meta name="theme-color" content="#0e1628" />
+
+  <!-- Open Graph / Discord preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Merry Christmas, Sara" />
+  <meta property="og:description" content="Tap to open your Christmas card." />
+  <meta property="og:url" content="https://karl1234uk-hub.github.io/Index/card/" />
+  <meta property="og:image" content="https://karl1234uk-hub.github.io/Index/card/cover.jpg" />
+  <meta property="og:image:width" content="864" />
+  <meta property="og:image:height" content="1152" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merry Christmas, Sara" />
+  <meta name="twitter:description" content="Tap to open your Christmas card." />
+  <meta name="twitter:image" content="https://karl1234uk-hub.github.io/Index/card/cover.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #d9b25f;
+      --gold-soft: #f0d797;
+      --gold-deep: #9c7429;
+      --crimson: #6e1824;
+      --ink: #34211b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(242, 198, 109, 0.16), transparent 36%),
+        radial-gradient(circle at 20% 80%, rgba(128, 32, 46, 0.24), transparent 44%),
+        radial-gradient(circle at 82% 75%, rgba(44, 72, 128, 0.28), transparent 46%),
+        linear-gradient(180deg, #101a30 0%, #0b1120 55%, #070a13 100%);
+      color: #f6ead4;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      position: relative;
+    }
+
+    canvas#snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scene {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .stage {
+      position: relative;
+      width: min(86vw, 390px);
+      aspect-ratio: 3 / 4;
+      perspective: 1900px;
+      cursor: pointer;
+      user-select: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      outline: none;
+    }
+
+    .stage:focus-visible .card-shell {
+      box-shadow: 0 0 0 3px rgba(240, 215, 151, 0.75), 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 14px;
+    }
+
+    .stage.is-open .card-shell {
+      transform: translateX(0);
+    }
+
+    @media (min-width: 820px) {
+      .stage {
+        width: 375px;
+      }
+      .stage.is-open .card-shell {
+        transform: translateX(50%);
+      }
+    }
+
+    /* Warm golden halo behind the card */
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 40%, rgba(242, 200, 108, 0.28), transparent 68%);
+      opacity: 0.75;
+      filter: blur(18px);
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage.is-open::before {
+      opacity: 1;
+    }
+
+    @media (min-width: 820px) {
+      .stage.is-open::before {
+        transform: translateX(50%) scaleX(1.85);
+      }
+    }
+
+    /* Right inside page (static base) */
+    .inside-right {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.85), transparent 55%),
+        radial-gradient(circle at 50% 88%, rgba(217, 178, 95, 0.16), transparent 60%),
+        linear-gradient(155deg, #fffaf0 0%, #f8ecd5 55%, #efdcba 100%);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(156, 116, 41, 0.35),
+        inset 14px 0 28px -18px rgba(72, 34, 18, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .inside-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid rgba(156, 116, 41, 0.55);
+      border-radius: 9px;
+      padding: 26px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .inside-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(156, 116, 41, 0.28);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .corner-star {
+      width: 28px;
+      height: 28px;
+      color: #c2933b;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    .inside-heading {
+      font-family: "Great Vibes", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.95rem, 6.8vw, 2.45rem);
+      line-height: 1.15;
+      color: var(--crimson);
+      margin: 4px 0 0;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .inside-body {
+      max-width: 28ch;
+      margin: 0;
+      font-size: clamp(1.16rem, 3.8vw, 1.32rem);
+      line-height: 1.52;
+      font-weight: 500;
+      color: #3a231c;
+      letter-spacing: 0.01em;
+    }
+
+    .inside-body p {
+      margin: 0 0 14px;
+    }
+
+    .inside-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 68%;
+      color: #b78531;
+      opacity: 0.85;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(156, 116, 41, 0.65), transparent);
+    }
+
+    .inside-signoff {
+      margin: 0;
+      font-family: "Great Vibes", Georgia, serif;
+      font-size: clamp(1.85rem, 6.2vw, 2.25rem);
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+
+    .inside-date {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(110, 68, 36, 0.68);
+      font-weight: 600;
+    }
+
+    .inside-right .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.65s ease 0.36s, transform 0.65s ease 0.36s;
+    }
+
+    .stage.is-open .inside-right .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hinged front cover */
+    .cover {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition:
+        transform 1.02s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease 0.38s;
+      border-radius: 14px;
+      z-index: 2;
+    }
+
+    .stage.is-open .cover {
+      transform: rotateY(-178deg);
+    }
+
+    @media (max-width: 819px) {
+      .stage.is-open .cover {
+        transform: rotateY(-165deg);
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    .cover-front,
+    .cover-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .cover-front {
+      background: #0d1527;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.68),
+        0 0 0 1px rgba(240, 215, 151, 0.42);
+    }
+
+    .cover-front img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .cover-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 240, 195, 0.14) 0%, transparent 34%, transparent 72%, rgba(0, 0, 0, 0.22) 100%);
+      pointer-events: none;
+    }
+
+    .cover-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(164, 42, 58, 0.45), transparent 62%),
+        linear-gradient(160deg, #4f111c 0%, #310912 60%, #22050c 100%);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(240, 215, 151, 0.35),
+        inset -16px 0 30px -18px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .cover-back-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(240, 215, 151, 0.36);
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--gold-soft);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .cover-back-star {
+      width: 58px;
+      height: 58px;
+      color: var(--gold-soft);
+      filter: drop-shadow(0 0 12px rgba(240, 215, 151, 0.45));
+    }
+
+    .cover-back-text {
+      font-style: italic;
+      font-size: 1.08rem;
+      color: rgba(248, 229, 182, 0.86);
+      letter-spacing: 0.04em;
+      max-width: 18ch;
+      line-height: 1.45;
+    }
+
+    /* Hint below card */
+    .hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 245, 220, 0.08);
+      border: 1px solid rgba(240, 215, 151, 0.3);
+      color: #f3dfb0;
+      font-size: 0.96rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .hint:hover {
+      background: rgba(255, 245, 220, 0.14);
+    }
+
+    .hint .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 10px var(--gold-soft);
+      animation: pulse 1.9s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Burst sparkles when opening */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 3;
+      color: #f5d88f;
+      font-size: 18px;
+      opacity: 0;
+      animation: floatUp 1.35s ease-out forwards;
+      text-shadow: 0 0 10px rgba(245, 216, 143, 0.8);
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      }
+      18% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-shell, .cover, .inside-right .reveal, .hint .dot {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="scene">
+    <button
+      id="cardStage"
+      class="stage"
+      type="button"
+      aria-expanded="false"
+      aria-label="Open Christmas card from Karlos"
+    >
+      <div class="card-shell">
+        <!-- Inside right page -->
+        <section class="inside-right" aria-label="Christmas message">
+          <div class="inside-frame">
+            <svg class="corner-star reveal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.8l2.2 6.7 6.8.1-5.5 4.1 2.1 6.7L12 15.3l-5.6 4.1 2.1-6.7L3 8.6l6.8-.1L12 1.8z" />
+            </svg>
+
+            <h1 class="inside-heading reveal">Merry Christmas, Sara</h1>
+
+            <div class="inside-body reveal">
+              <p>First one past midnight for you — hope it’s a warm one, even with us working through it.</p>
+              <p>One last door unlocks in a couple of hours. <span aria-label="heart">❤️</span></p>
+            </div>
+
+            <div class="divider reveal" aria-hidden="true"><span>✦</span></div>
+
+            <div class="reveal">
+              <p class="inside-signoff">Love, Karlos</p>
+              <p class="inside-date">25 December 2026</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hinged front cover -->
+        <div class="cover">
+          <div class="cover-front">
+            <img src="cover.jpg" alt="Merry Christmas, Sara — Love, Karlos" width="864" height="1152" />
+          </div>
+          <div class="cover-back" aria-hidden="true">
+            <div class="cover-back-inner">
+              <svg class="cover-back-star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M24 3l4.2 12.9L41 16l-10.4 7.8 3.9 12.9L24 29l-10.5 7.7 3.9-12.9L7 16l12.8-.1L24 3z" fill="rgba(240,215,151,0.18)" />
+                <circle cx="24" cy="24" r="3.2" fill="currentColor" />
+              </svg>
+              <div class="cover-back-text">For Sara, right past midnight</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </button>
+
+    <button id="hintBtn" class="hint" type="button" aria-controls="cardStage">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="hintLabel">Tap the card to open</span>
+    </button>
+  </main>
+
+  <script>
+    (function () {
+      const stage = document.getElementById("cardStage");
+      const hintBtn = document.getElementById("hintBtn");
+      const hintLabel = document.getElementById("hintLabel");
+      let isOpen = false;
+
+      function burstSparkles() {
+        const rect = stage.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.45;
+        const glyphs = ["✦", "✧", "⋆", "♥"];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement("span");
+          el.className = "sparkle";
+          el.textContent = glyphs[i % glyphs.length];
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+          const dist = 75 + Math.random() * 145;
+          el.style.left = cx + "px";
+          el.style.top = cy + "px";
+          el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+          el.style.setProperty("--dy", Math.sin(angle) * dist - 40 + "px");
+          el.style.setProperty("--rot", (Math.random() - 0.5) * 90 + "deg");
+          el.style.fontSize = (13 + Math.random() * 12) + "px";
+          el.style.animationDelay = (Math.random() * 0.16) + "s";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1700);
+        }
+      }
+
+      function toggle() {
+        isOpen = !isOpen;
+        stage.classList.toggle("is-open", isOpen);
+        stage.setAttribute("aria-expanded", String(isOpen));
+        stage.setAttribute(
+          "aria-label",
+          isOpen ? "Close Christmas card from Karlos" : "Open Christmas card from Karlos"
+        );
+        hintLabel.textContent = isOpen ? "Tap to close" : "Tap the card to open";
+        if (isOpen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          burstSparkles();
+        }
+      }
+
+      stage.addEventListener("click", toggle);
+      hintBtn.addEventListener("click", toggle);
+
+      // Falling snow
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(85, Math.max(36, Math.floor((width * height) / 14000)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.9 + Math.random() * 2.4,
+          speedY: 0.35 + Math.random() * 0.95,
+          drift: (Math.random() - 0.5) * 0.4,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.65,
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255, 248, 232, ${f.alpha})`;
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (!reduceMotion) {
+            f.phase += 0.012;
+            f.y += f.speedY;
+            f.x += f.drift + Math.sin(f.phase) * 0.25;
+            if (f.y > height + 8) {
+              f.y = -8;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 8) f.x = -8;
+            if (f.x < -8) f.x = width + 8;
+          }
+        }
+        if (!reduceMotion) requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      draw();
+    })();
+  </script>
+</body>
+</html>
