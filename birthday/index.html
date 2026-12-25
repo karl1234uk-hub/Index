@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winterbound at Midnight — Karlos · 27 December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #080c12;
+    --obsidian-card: rgba(11, 17, 26, 0.90);
+    --slate: #142030;
+    --ice: #8fd3ff;
+    --ice-soft: #cbeaff;
+    --gold: #e3c37b;
+    --gold-bright: #f5dfb0;
+    --crimson: #9b1c2c;
+    --crimson-glow: #c81e36;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Cinzel", Georgia, "Times New Roman", serif;
+    color: #e9eff7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 544px;
+    height: 484px;
+    max-height: calc(100vh - 16px);
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 85% 65% at 50% 0%, rgba(143, 211, 255, 0.13), transparent 65%),
+      radial-gradient(circle at 10% 92%, rgba(155, 28, 44, 0.28), transparent 46%),
+      radial-gradient(circle at 90% 92%, rgba(155, 28, 44, 0.24), transparent 46%),
+      linear-gradient(170deg, #0b121c 0%, #080c12 58%, #100b12 100%);
+    border: 1px solid rgba(227, 195, 123, 0.42);
+    box-shadow:
+      0 0 0 1px rgba(143, 211, 255, 0.16) inset,
+      0 14px 36px rgba(0, 0, 0, 0.65),
+      0 0 28px rgba(143, 211, 255, 0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 22px 18px;
+    text-align: center;
+    transition: box-shadow 0.55s ease, border-color 0.55s ease;
+  }
+
+  .card.toasted {
+    border-color: rgba(245, 223, 176, 0.72);
+    box-shadow:
+      0 0 0 1px rgba(227, 195, 123, 0.34) inset,
+      0 0 34px rgba(200, 30, 54, 0.34),
+      0 0 42px rgba(227, 195, 123, 0.18),
+      0 16px 38px rgba(0, 0, 0, 0.72);
+  }
+
+  /* Delicate corner ornaments */
+  .card::before, .card::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 11px;
+    pointer-events: none;
+  }
+  .card::before {
+    border: 1px solid rgba(143, 211, 255, 0.16);
+  }
+  .card::after {
+    background:
+      linear-gradient(90deg, rgba(227,195,123,0.45), transparent 22%, transparent 78%, rgba(227,195,123,0.45)) top / 100% 1px no-repeat,
+      linear-gradient(90deg, rgba(227,195,123,0.45), transparent 22%, transparent 78%, rgba(227,195,123,0.45)) bottom / 100% 1px no-repeat;
+  }
+
+  #fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ice);
+    text-shadow: 0 0 10px rgba(143, 211, 255, 0.45);
+  }
+
+  .title {
+    margin-top: 3px;
+    font-size: clamp(20px, 4.4vw, 25px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    background: linear-gradient(180deg, #fff4d2 0%, #e3c37b 55%, #b88f46 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(227, 195, 123, 0.28));
+  }
+
+  .sub {
+    margin-top: 4px;
+    font-size: 12px;
+    letter-spacing: 0.20em;
+    color: var(--gold-bright);
+    opacity: 0.92;
+  }
+
+  .divider {
+    width: 78%;
+    height: 1px;
+    margin: 7px auto 0;
+    background: linear-gradient(90deg, transparent, rgba(227, 195, 123, 0.55), transparent);
+    position: relative;
+  }
+  .divider::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--crimson-glow);
+    border: 1px solid var(--gold-bright);
+    box-shadow: 0 0 8px rgba(200, 30, 54, 0.8);
+  }
+
+  .status-line {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(14.5px, 3vw, 16.5px);
+    color: var(--ice-soft);
+    text-shadow: 0 0 12px rgba(143, 211, 255, 0.28);
+    padding: 0 8px;
+    line-height: 1.3;
+  }
+
+  .countdown-wrap {
+    width: 100%;
+    padding: 10px 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(18, 28, 42, 0.72), rgba(10, 15, 24, 0.82));
+    border: 1px solid rgba(143, 211, 255, 0.22);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) inset;
+  }
+
+  .cd-label {
+    font-size: 9.5px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    opacity: 0.9;
+  }
+
+  .cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .cd-cell {
+    background: rgba(8, 12, 18, 0.78);
+    border: 1px solid rgba(227, 195, 123, 0.28);
+    border-radius: 9px;
+    padding: 8px 4px 6px;
+    box-shadow: 0 0 12px rgba(143, 211, 255, 0.06);
+  }
+
+  .cd-num {
+    font-size: clamp(20px, 4.8vw, 27px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--gold-bright);
+    text-shadow: 0 0 12px rgba(227, 195, 123, 0.35);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cd-unit {
+    margin-top: 3px;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ice);
+    opacity: 0.88;
+  }
+
+  .cd-done {
+    display: none;
+    padding: 6px 4px;
+  }
+  .cd-done-year {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--gold-bright);
+    text-shadow: 0 0 18px rgba(227, 195, 123, 0.55);
+  }
+  .cd-done-sub {
+    margin-top: 3px;
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    color: var(--ice-soft);
+  }
+
+  .toast-area {
+    width: 100%;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .toast-card {
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(6px);
+    transition: max-height 0.55s ease, opacity 0.45s ease, transform 0.45s ease, padding 0.45s ease;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(155, 28, 44, 0.20), rgba(16, 25, 38, 0.86));
+    border: 1px solid rgba(227, 195, 123, 0);
+    padding: 0 14px;
+  }
+
+  .toast-card.open {
+    max-height: 118px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 10px 14px;
+    border-color: rgba(227, 195, 123, 0.48);
+    box-shadow: 0 0 18px rgba(155, 28, 44, 0.22), 0 0 10px rgba(227, 195, 123, 0.12) inset;
+  }
+
+  .toast-quote {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(13px, 2.7vw, 14.5px);
+    line-height: 1.38;
+    color: #f6ead2;
+  }
+
+  .toast-sig {
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ice);
+  }
+
+  .btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .toast-btn {
+    position: relative;
+    appearance: none;
+    border: 1px solid rgba(227, 195, 123, 0.65);
+    border-radius: 999px;
+    padding: 9px 22px;
+    background: linear-gradient(180deg, rgba(155, 28, 44, 0.82), rgba(92, 14, 26, 0.92));
+    color: #fff3d6;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow:
+      0 0 16px rgba(155, 28, 44, 0.45),
+      0 0 0 1px rgba(245, 223, 176, 0.22) inset;
+    transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  .toast-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+    box-shadow:
+      0 0 22px rgba(200, 30, 54, 0.68),
+      0 0 14px rgba(227, 195, 123, 0.35),
+      0 0 0 1px rgba(245, 223, 176, 0.45) inset;
+  }
+
+  .toast-btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .toggle-btn {
+    display: none;
+    appearance: none;
+    border: 1px solid rgba(143, 211, 255, 0.35);
+    border-radius: 999px;
+    padding: 8px 13px;
+    background: rgba(16, 26, 40, 0.72);
+    color: var(--ice-soft);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .toggle-btn.visible { display: inline-block; }
+  .toggle-btn:hover {
+    border-color: rgba(227, 195, 123, 0.65);
+    background: rgba(24, 38, 58, 0.85);
+  }
+
+  @media (max-width: 380px) {
+    .card { padding: 14px 12px 12px; }
+    .cd-grid { gap: 5px; }
+    .toast-btn { padding: 8px 15px; font-size: 10.5px; }
+  }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="content">
+      <div>
+        <div class="eyebrow">Capricorn &middot; Ice &amp; Obsidian</div>
+        <h1 class="title">WINTERBOUND AT MIDNIGHT</h1>
+        <div class="sub">Karlos &middot; 27 December</div>
+        <div class="divider"></div>
+      </div>
+
+      <div class="status-line" id="statusLine">Almost time to raise a glass.</div>
+
+      <div class="countdown-wrap">
+        <div class="cd-label" id="cdLabel">Countdown to 2027 &middot; GMT</div>
+        <div class="cd-grid" id="cdGrid">
+          <div class="cd-cell"><div class="cd-num" id="d">00</div><div class="cd-unit">Days</div></div>
+          <div class="cd-cell"><div class="cd-num" id="h">00</div><div class="cd-unit">Hours</div></div>
+          <div class="cd-cell"><div class="cd-num" id="m">00</div><div class="cd-unit">Minutes</div></div>
+          <div class="cd-cell"><div class="cd-num" id="s">00</div><div class="cd-unit">Seconds</div></div>
+        </div>
+        <div class="cd-done" id="cdDone">
+          <div class="cd-done-year">2027</div>
+          <div class="cd-done-sub">NO ENDING IN SIGHT</div>
+        </div>
+      </div>
+
+      <div class="toast-area">
+        <div class="toast-card" id="toastCard" aria-live="polite">
+          <div class="toast-quote">&ldquo;To another year off-script. Frost in the veins, fire in the glass, and no ending in sight.&rdquo;</div>
+          <div class="toast-sig">&mdash; The Winterbound</div>
+        </div>
+        <div class="btn-row">
+          <button class="toast-btn" id="toastBtn" type="button">&#10022; Raise a Glass</button>
+          <button class="toggle-btn" id="closeBtn" type="button">Hide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var TARGET_2027 = Date.UTC(2027, 0, 1, 0, 0, 0);
+  var BDAY_START = Date.UTC(2026, 11, 27, 0, 0, 0);
+
+  var elD = document.getElementById("d");
+  var elH = document.getElementById("h");
+  var elM = document.getElementById("m");
+  var elS = document.getElementById("s");
+  var elStatus = document.getElementById("statusLine");
+  var elGrid = document.getElementById("cdGrid");
+  var elDone = document.getElementById("cdDone");
+  var elLabel = document.getElementById("cdLabel");
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function getUkParts(now) {
+    try {
+      var fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      });
+      var parts = {};
+      fmt.formatToParts(now).forEach(function (p) { parts[p.type] = Number(p.value); });
+      return parts;
+    } catch (e) {
+      return {
+        year: now.getUTCFullYear(),
+        month: now.getUTCMonth() + 1,
+        day: now.getUTCDate(),
+        hour: now.getUTCHours(),
+        minute: now.getUTCMinutes()
+      };
+    }
+  }
+
+  function updateClock() {
+    var now = new Date();
+    var uk = getUkParts(now);
+
+    if (uk.year >= 2027) {
+      elStatus.textContent = "Part 2027 — No Ending in Sight.";
+    } else if (uk.year === 2026 && uk.month === 12 && uk.day === 27) {
+      elStatus.textContent = "Happy Birthday, Karlos — midnight belongs to you.";
+    } else if (uk.year === 2026 && uk.month === 12 && uk.day < 27) {
+      var diffBday = BDAY_START - now.getTime();
+      if (diffBday > 0 && diffBday < 48 * 3600 * 1000) {
+        var hrs = Math.ceil(diffBday / 3600000);
+        elStatus.textContent = hrs <= 24
+          ? "Birthday midnight in " + hrs + (hrs === 1 ? " hour" : " hours") + " — almost time to raise a glass."
+          : "Almost time to raise a glass — Sunday midnight draws near.";
+      } else {
+        elStatus.textContent = "Almost time to raise a glass.";
+      }
+    } else {
+      elStatus.textContent = "Part 2026 wraps soon.";
+    }
+
+    var rem = TARGET_2027 - now.getTime();
+    if (rem <= 0) {
+      elGrid.style.display = "none";
+      elDone.style.display = "block";
+      elLabel.textContent = "Part 2027 Arrived";
+      return;
+    }
+    var totalSec = Math.floor(rem / 1000);
+    var days = Math.floor(totalSec / 86400);
+    var hours = Math.floor((totalSec % 86400) / 3600);
+    var mins = Math.floor((totalSec % 3600) / 60);
+    var secs = totalSec % 60;
+    elD.textContent = pad(days);
+    elH.textContent = pad(hours);
+    elM.textContent = pad(mins);
+    elS.textContent = pad(secs);
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // Canvas ambient frost sparks + rising champagne bubbles + burst particles
+  var canvas = document.getElementById("fx");
+  var ctx = canvas.getContext("2d");
+  var W = 544, H = 484;
+
+  function resize() {
+    var r = canvas.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(260, r.width);
+    H = Math.max(300, r.height);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  var ambient = [];
+  for (var i = 0; i < 42; i++) {
+    var isBubble = i < 20;
+    ambient.push({
+      type: isBubble ? "bubble" : "frost",
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: isBubble ? 1.4 + Math.random() * 2.8 : 0.9 + Math.random() * 1.9,
+      vy: isBubble ? -(0.22 + Math.random() * 0.45) : (0.18 + Math.random() * 0.38),
+      vx: (Math.random() - 0.5) * 0.24,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.55
+    });
+  }
+
+  var bursts = [];
+  function spawnBurst(cx, cy) {
+    for (var i = 0; i < 52; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 1.1 + Math.random() * 4.2;
+      var pick = Math.random();
+      var color = pick < 0.55 ? "#f5dfb0" : (pick < 0.85 ? "#8fd3ff" : "#e03a52");
+      bursts.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.1,
+        r: 1.2 + Math.random() * 2.4,
+        life: 1.0,
+        decay: 0.014 + Math.random() * 0.016,
+        color: color
+      });
+    }
+  }
+
+  var tick = 0;
+  function render() {
+    tick += 0.025;
+    ctx.clearRect(0, 0, W, H);
+
+    for (var i = 0; i < ambient.length; i++) {
+      var p = ambient[i];
+      p.y += p.vy;
+      p.x += p.vx + Math.sin(tick + p.phase) * 0.16;
+      if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W; }
+      if (p.y > H + 8) { p.y = -8; p.x = Math.random() * W; }
+      if (p.x < -8) p.x = W + 8;
+      if (p.x > W + 8) p.x = -8;
+
+      var tw = 0.55 + 0.45 * Math.sin(tick * 1.4 + p.phase);
+      if (p.type === "bubble") {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(245, 223, 176, " + (p.alpha * 0.25 * tw).toFixed(3) + ")";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(227, 195, 123, " + (p.alpha * 0.72 * tw).toFixed(3) + ")";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(186, 232, 255, " + (p.alpha * tw).toFixed(3) + ")";
+        ctx.shadowColor = "rgba(143, 211, 255, 0.75)";
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    for (var j = bursts.length - 1; j >= 0; j--) {
+      var b = bursts[j];
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy += 0.05;
+      b.vx *= 0.985;
+      b.life -= b.decay;
+      if (b.life <= 0) { bursts.splice(j, 1); continue; }
+      ctx.globalAlpha = Math.max(0, b.life);
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = b.color;
+      ctx.shadowColor = b.color;
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(render);
+  }
+  render();
+
+  var card = document.getElementById("card");
+  var toastCard = document.getElementById("toastCard");
+  var toastBtn = document.getElementById("toastBtn");
+  var closeBtn = document.getElementById("closeBtn");
+
+  toastBtn.addEventListener("click", function () {
+    var rect = toastBtn.getBoundingClientRect();
+    var cRect = card.getBoundingClientRect();
+    spawnBurst(rect.left - cRect.left + rect.width / 2, rect.top - cRect.top);
+    card.classList.add("toasted");
+    toastCard.classList.add("open");
+    closeBtn.classList.add("visible");
+    toastBtn.innerHTML = "&#10022; Toast Again";
+    setTimeout(function () {
+      if (!toastCard.classList.contains("open")) card.classList.remove("toasted");
+    }, 1200);
+  });
+
+  closeBtn.addEventListener("click", function () {
+    toastCard.classList.remove("open");
+    closeBtn.classList.remove("visible");
+    card.classList.remove("toasted");
+    toastBtn.innerHTML = "&#10022; Raise a Glass";
+  });
+})();
+</script>
+</body>
+</html>
