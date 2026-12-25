@@ -61,7 +61,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 22px 22px 18px;
+    padding: 16px 22px 14px;
     text-align: center;
     transition: box-shadow 0.55s ease, border-color 0.55s ease;
   }
@@ -110,7 +110,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 7px;
   }
 
   .eyebrow {
@@ -254,7 +254,7 @@
 
   .toast-area {
     width: 100%;
-    min-height: 98px;
+    min-height: 78px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -276,7 +276,7 @@
   }
 
   .toast-card.open {
-    max-height: 118px;
+    max-height: 104px;
     opacity: 1;
     transform: translateY(0);
     padding: 10px 14px;
@@ -362,6 +362,95 @@
     background: rgba(24, 38, 58, 0.85);
   }
 
+
+  .wish-line {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 7px 22px 8px;
+    border-radius: 999px;
+    background: rgba(8, 12, 18, 0.62);
+    box-shadow: 0 0 16px rgba(143, 211, 255, 0.08), 0 0 0 1px rgba(227, 195, 123, 0.16) inset;
+  }
+  .wish-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .wish-track {
+    fill: none;
+    stroke: rgba(227, 195, 123, 0.28);
+    stroke-width: 1;
+  }
+  .wish-beam {
+    fill: none;
+    stroke: url(#wishStroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 22 78;
+    stroke-dashoffset: 0;
+    filter: url(#wishGlow);
+    animation: wishBeam 5.5s linear infinite;
+  }
+  .wish-spark {
+    fill: none;
+    stroke: #fff8e8;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 1.6 98.4;
+    stroke-dashoffset: -21;
+    filter: url(#wishGlow);
+    animation: wishBeam 5.5s linear infinite;
+  }
+  @keyframes wishBeam {
+    to { stroke-dashoffset: -100; }
+  }
+  .wish-text {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(14px, 3.1vw, 16.5px);
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    background-image: linear-gradient(
+      105deg,
+      #d9c79a 0%,
+      #efe0b8 32%,
+      #fffdf6 46%,
+      #d7f1ff 52%,
+      #f5dfb0 64%,
+      #d9c79a 100%
+    );
+    background-size: 240% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: wishTextSweep 5.5s linear infinite;
+  }
+  @keyframes wishTextSweep {
+    from { background-position: 130% 0; }
+    to { background-position: -130% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wish-beam, .wish-spark, .wish-text { animation: none; }
+    .wish-beam { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0.95; }
+    .wish-spark { display: none; }
+    .wish-text { background-position: 50% 0; }
+  }
+  @media (max-width: 380px) {
+    .wish-line { padding: 6px 14px 7px; }
+    .wish-text { white-space: normal; text-align: center; }
+  }
+
   @media (max-width: 380px) {
     .card { padding: 14px 12px 12px; }
     .cd-grid { gap: 5px; }
@@ -394,6 +483,30 @@
           <div class="cd-done-year">HAPPY BIRTHDAY, KARLOS</div>
           <div class="cd-done-sub">27 DECEMBER &middot; TODAY</div>
         </div>
+      </div>
+
+
+      <div class="wish-line">
+        <svg class="wish-ring" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="wishStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8fd3ff"/>
+              <stop offset="0.55" stop-color="#f5dfb0"/>
+              <stop offset="1" stop-color="#fff6df"/>
+            </linearGradient>
+            <filter id="wishGlow" x="-30%" y="-80%" width="160%" height="260%">
+              <feGaussianBlur stdDeviation="1.15" result="b"/>
+              <feMerge>
+                <feMergeNode in="b"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect class="wish-track" x="1.2" y="1.2" width="97.6" height="33.6" rx="16.8" ry="16.8" pathLength="100" vector-effect="non-scaling-stroke"/>
+          <rect class="wish-beam" x="1.2" y="1.2" width="97.6" height="33.6" rx="16.8" ry="16.8" pathLength="100" vector-effect="non-scaling-stroke"/>
+          <rect class="wish-spark" x="1.2" y="1.2" width="97.6" height="33.6" rx="16.8" ry="16.8" pathLength="100" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <p class="wish-text">The only thing I want today is you.</p>
       </div>
 
       <div class="toast-area">
@@ -503,6 +616,30 @@
     elStatus.textContent = "Until the next 27 December — raise a glass anyway.";
     showCountdown(nextBirthdayStart(uk), t, "Next 27 December");
   }
+
+
+  function sizeWishRing() {
+    var box = document.querySelector(".wish-line");
+    var svg = document.querySelector(".wish-ring");
+    if (!box || !svg) return;
+    var w = box.clientWidth;
+    var h = box.clientHeight;
+    if (w < 8 || h < 8) return;
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    var r = Math.max(0, (h - 3) / 2);
+    svg.querySelectorAll("rect").forEach(function (rect) {
+      rect.setAttribute("x", "1.5");
+      rect.setAttribute("y", "1.5");
+      rect.setAttribute("width", String(Math.max(0, w - 3)));
+      rect.setAttribute("height", String(Math.max(0, h - 3)));
+      rect.setAttribute("rx", String(r));
+      rect.setAttribute("ry", String(r));
+    });
+  }
+  sizeWishRing();
+  window.addEventListener("resize", sizeWishRing);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeWishRing);
 
   updateClock();
   setInterval(updateClock, 1000);
