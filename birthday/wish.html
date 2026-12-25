@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karlos — Birthday Wishes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #080c12;
+    --ice: #8fd3ff;
+    --ice-soft: #cbeaff;
+    --gold: #e3c37b;
+    --gold-bright: #f5dfb0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Cinzel", Georgia, "Times New Roman", serif;
+    color: #e9eff7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    height: 100%;
+    max-height: 248px;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 0%, rgba(143, 211, 255, 0.14), transparent 62%),
+      radial-gradient(circle at 8% 100%, rgba(155, 28, 44, 0.22), transparent 48%),
+      radial-gradient(circle at 92% 100%, rgba(155, 28, 44, 0.18), transparent 48%),
+      linear-gradient(170deg, #0b121c 0%, #080c12 58%, #100b12 100%);
+    border: 1px solid rgba(227, 195, 123, 0.46);
+    box-shadow:
+      0 0 0 1px rgba(143, 211, 255, 0.16) inset,
+      0 12px 28px rgba(0, 0, 0, 0.55),
+      0 0 22px rgba(143, 211, 255, 0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 22px 14px;
+    text-align: center;
+  }
+
+  .card::before, .card::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .card::before {
+    inset: 6px;
+    border-radius: 11px;
+    border: 1px solid rgba(143, 211, 255, 0.18);
+  }
+  .card::after {
+    inset: 6px;
+    border-radius: 11px;
+    background:
+      linear-gradient(90deg, rgba(227,195,123,0.55), transparent 18%, transparent 82%, rgba(227,195,123,0.55)) top / 100% 1px no-repeat,
+      linear-gradient(90deg, rgba(227,195,123,0.55), transparent 18%, transparent 82%, rgba(227,195,123,0.55)) bottom / 100% 1px no-repeat;
+  }
+
+  .corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: #c81e36;
+    border: 1px solid var(--gold-bright);
+    box-shadow: 0 0 8px rgba(200, 30, 54, 0.75);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .corner.tl { top: 10px; left: 10px; }
+  .corner.tr { top: 10px; right: 10px; }
+  .corner.bl { bottom: 10px; left: 10px; }
+  .corner.br { bottom: 10px; right: 10px; }
+
+  .shimmer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .shimmer::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -40%;
+    width: 28%;
+    height: 140%;
+    background: linear-gradient(105deg, transparent, rgba(245, 223, 176, 0.0) 20%, rgba(255, 248, 230, 0.55) 48%, rgba(143, 211, 255, 0.42) 58%, transparent 80%);
+    transform: skewX(-18deg);
+    opacity: 0;
+  }
+  .card.sparking .shimmer::before {
+    animation: borderSweep 0.7s ease;
+  }
+  @keyframes borderSweep {
+    0% { left: -40%; opacity: 0; }
+    15% { opacity: 1; }
+    100% { left: 120%; opacity: 0; }
+  }
+
+  #fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ice);
+    text-shadow: 0 0 10px rgba(143, 211, 255, 0.45);
+  }
+
+  .wish-slot {
+    width: min(100%, 560px);
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(18, 28, 42, 0.55), rgba(8, 12, 18, 0.42));
+    border: 1px solid rgba(227, 195, 123, 0.22);
+    box-shadow: 0 0 16px rgba(143, 211, 255, 0.06) inset;
+  }
+
+  .wish-text {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(16px, 3.4vw, 22px);
+    line-height: 1.28;
+    color: #f6ead2;
+    opacity: 1;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .wish-text.hint {
+    color: var(--ice-soft);
+    font-size: clamp(15px, 3vw, 18px);
+    opacity: 0.88;
+  }
+  .wish-text.swap {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  .wish-btn {
+    position: relative;
+    appearance: none;
+    overflow: hidden;
+    border: 1px solid rgba(227, 195, 123, 0.7);
+    border-radius: 999px;
+    padding: 10px 26px;
+    background: linear-gradient(180deg, rgba(22, 36, 54, 0.96), rgba(8, 12, 18, 0.98));
+    color: #fff4d6;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow:
+      0 0 16px rgba(143, 211, 255, 0.18),
+      0 0 0 1px rgba(245, 223, 176, 0.22) inset;
+    transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+  .wish-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+    box-shadow:
+      0 0 22px rgba(143, 211, 255, 0.34),
+      0 0 14px rgba(227, 195, 123, 0.28),
+      0 0 0 1px rgba(245, 223, 176, 0.42) inset;
+  }
+  .wish-btn:active { transform: translateY(1px) scale(0.98); }
+  .wish-btn:focus-visible {
+    outline: 2px solid rgba(143, 211, 255, 0.8);
+    outline-offset: 3px;
+  }
+
+  .again {
+    min-height: 12px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(203, 234, 255, 0.0);
+    transition: color 0.3s ease;
+  }
+  .again.show { color: rgba(203, 234, 255, 0.72); }
+
+  @media (max-width: 380px) {
+    .card { padding: 12px 12px 10px; }
+    .eyebrow { font-size: 10px; letter-spacing: 0.24em; }
+    .wish-slot { min-height: 68px; padding: 6px 10px; }
+    .wish-btn { padding: 9px 16px; font-size: 11px; letter-spacing: 0.12em; }
+    .content { gap: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wish-text { transition: none; }
+    .card.sparking .shimmer::before { animation: none; }
+    .wish-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <span class="corner tl" aria-hidden="true"></span>
+    <span class="corner tr" aria-hidden="true"></span>
+    <span class="corner bl" aria-hidden="true"></span>
+    <span class="corner br" aria-hidden="true"></span>
+    <div class="shimmer" aria-hidden="true"></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="content">
+      <div class="eyebrow">Birthday Wishes</div>
+      <div class="wish-slot" aria-live="polite">
+        <p class="wish-text hint" id="wishText">Tap to draw a wish.</p>
+      </div>
+      <button class="wish-btn" id="wishBtn" type="button">&#10022; Reveal a Wish &#10022;</button>
+      <div class="again" id="againHint">Tap again for another</div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var wishes = [
+    "You already know what I wished for.",
+    "One wish, one name, and I'm keeping it to myself.",
+    "Cake first. Questions later.",
+    "No candles needed — I already have my favourite distraction.",
+    "I wished for quiet. Then I changed my mind.",
+    "Careful what you tap — some wishes bite back.",
+    "Another year older, still dangerously charming.",
+    "Save me a dance before midnight."
+  ];
+  var bag = [];
+  var lastWishIndex = -1;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function shuffleBag() {
+    bag = wishes.map(function (_, i) { return i; });
+    for (var i = bag.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = bag[i];
+      bag[i] = bag[j];
+      bag[j] = tmp;
+    }
+    if (bag.length > 1 && bag[bag.length - 1] === lastWishIndex) {
+      var swap = bag[0];
+      bag[0] = bag[bag.length - 1];
+      bag[bag.length - 1] = swap;
+    }
+  }
+
+  function nextWish() {
+    if (!bag.length) shuffleBag();
+    var idx = bag.pop();
+    lastWishIndex = idx;
+    return wishes[idx];
+  }
+
+  var card = document.getElementById("card");
+  var btn = document.getElementById("wishBtn");
+  var text = document.getElementById("wishText");
+  var again = document.getElementById("againHint");
+  var canvas = document.getElementById("fx");
+  var ctx = canvas.getContext("2d");
+  var W = 680, H = 248;
+  var sparks = [];
+  var running = false;
+
+  function resize() {
+    var r = card.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(200, r.width);
+    H = Math.max(160, r.height);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function star(x, y, r, rot, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    for (var i = 0; i < 8; i++) {
+      var ang = (Math.PI / 4) * i - Math.PI / 2;
+      var rad = i % 2 === 0 ? r : r * 0.38;
+      var px = Math.cos(ang) * rad;
+      var py = Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  }
+
+  function spawnSparkles(cx, cy) {
+    if (reduceMotion) return;
+    for (var i = 0; i < 64; i++) {
+      var ang = (Math.PI * 2 * i) / 46 + (Math.random() - 0.5) * 0.25;
+      var spd = 2.2 + Math.random() * 5.4;
+      var gold = Math.random() < 0.55;
+      sparks.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.4,
+        r: 5.5 + Math.random() * 7.5,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.18,
+        life: 1,
+        decay: 0.010 + Math.random() * 0.008,
+        color: gold ? (Math.random() < 0.5 ? "#f5dfb0" : "#fff6df") : (Math.random() < 0.5 ? "#8fd3ff" : "#e7f6ff"),
+        star: Math.random() < 0.62
+      });
+    }
+    if (!running) {
+      running = true;
+      requestAnimationFrame(render);
+    }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = sparks.length - 1; i >= 0; i--) {
+      var p = sparks[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.035;
+      p.vx *= 0.985;
+      p.rot += p.vr;
+      p.life -= p.decay;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      var a = Math.max(0, p.life);
+      if (p.star) {
+        star(p.x, p.y, p.r * (0.65 + 0.35 * a), p.rot, p.color, a);
+      } else {
+        ctx.globalAlpha = a;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.8, p.r * 0.28), 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+      }
+    }
+    if (sparks.length) requestAnimationFrame(render);
+    else {
+      running = false;
+      ctx.clearRect(0, 0, W, H);
+    }
+  }
+
+  var swapTimer = null;
+  btn.addEventListener("click", function () {
+    var rect = btn.getBoundingClientRect();
+    var cRect = card.getBoundingClientRect();
+    spawnSparkles(rect.left - cRect.left + rect.width / 2, rect.top - cRect.top + rect.height / 2);
+    card.classList.remove("sparking");
+    void card.offsetWidth;
+    card.classList.add("sparking");
+
+    var line = nextWish();
+    if (swapTimer) clearTimeout(swapTimer);
+    if (reduceMotion) {
+      text.classList.remove("hint", "swap");
+      text.textContent = "\u201c" + line + "\u201d";
+      again.classList.add("show");
+      return;
+    }
+    text.classList.remove("hint");
+    text.textContent = "\u201c" + line + "\u201d";
+    text.classList.add("swap");
+    void text.offsetWidth;
+    text.classList.remove("swap");
+    again.classList.add("show");
+  });
+})();
+</script>
+</body>
+</html>
