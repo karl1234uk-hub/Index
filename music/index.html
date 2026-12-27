@@ -59,13 +59,13 @@ svg{width:15px;height:15px;fill:currentColor;pointer-events:none}
 .playlist{min-width:0;min-height:0;display:flex;flex-direction:column;border-left:1px solid rgba(227,195,123,.23);padding-left:12px}
 .list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font:10px Arial,sans-serif;letter-spacing:1.3px;color:var(--gold);text-transform:uppercase}
 #count{color:#a99f90;letter-spacing:.5px}
-.tracks{list-style:none;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.tracks{list-style:none;display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
 .tracks::-webkit-scrollbar{display:none}
-.track{width:100%;min-height:57px;flex:1 0 auto;max-height:72px;display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;border:1px solid rgba(227,195,123,.16);border-radius:4px;background:rgba(255,255,255,.025);transition:background .2s,border-color .2s}
+.track{width:100%;min-height:38px;flex:1 1 0;max-height:52px;display:flex;align-items:center;gap:7px;text-align:left;padding:4px 8px;border:1px solid rgba(227,195,123,.16);border-radius:4px;background:rgba(255,255,255,.025);transition:background .2s,border-color .2s}
 .track:hover{border-color:rgba(143,211,255,.55);background:rgba(143,211,255,.05)}
 .track.active{border-color:rgba(227,195,123,.55);background:linear-gradient(90deg,rgba(155,28,44,.48),rgba(155,28,44,.12));box-shadow:inset 2px 0 0 var(--gold)}
 .num{font-family:Cinzel,Georgia,serif;font-size:13px;color:var(--gold);width:19px;flex:none}
-.track-name{flex:1;min-width:0;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.track-name{flex:1;min-width:0;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
 .track-duration{font:11px Arial,sans-serif;color:#c9beaa;flex:none}
 .loop{margin-top:6px;text-align:right;font-size:11px;font-style:italic;color:#a99f90}
 @keyframes equalize{from{height:4px}to{height:17px}}
@@ -142,13 +142,14 @@ h1{font-size:17px;letter-spacing:1.4px}
     <div class="loop">↻ &nbsp;Repeats the whole playlist</div>
   </div>
 </section>
-<audio id="audio" autoplay preload="auto" playsinline src="the-devils-doorway.mp3"></audio>
+<audio id="audio" autoplay preload="auto" playsinline src="a-whisper-in-the-wind.mp3"></audio>
 </main>
 <script>
 // Add more songs here. Duration is in seconds.
 const TRACKS = [
-  { title: "The Devil's Doorway", src: "the-devils-doorway.mp3", duration: 274.992 },
-  { title: "The Devil's Greatest Weakness", src: "track-2.mp3", duration: 436.704 }
+  { title: "A Whisper in the Wind", src: "a-whisper-in-the-wind.mp3", duration: 317.472 },
+  { title: "The Devil's Greatest Weakness", src: "track-2.mp3", duration: 436.704 },
+  { title: "The Devil's Doorway", src: "the-devils-doorway.mp3", duration: 274.992 }
 ];
 
 const $ = id => document.getElementById(id);
