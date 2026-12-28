@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Thirst — Team The Count Downs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #9fdcff;
+    --ice-soft: #d6f0ff;
+    --crimson: #c8162f;
+    --crimson-bright: #ff4d63;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: transparent;
+    font-family: "Cinzel", Georgia, "Times New Roman", serif;
+    color: #e9eff7;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { display: flex; align-items: center; justify-content: center; padding: 6px; }
+
+  .card {
+    position: relative;
+    width: 100%; max-width: 548px;
+    height: 100%; max-height: 348px;
+    border-radius: 14px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(159, 220, 255, 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 55% at 0% 100%, rgba(200, 22, 47, 0.34), transparent 60%),
+      radial-gradient(ellipse 60% 55% at 100% 100%, rgba(200, 22, 47, 0.30), transparent 60%),
+      linear-gradient(170deg, #0c0a12 0%, #07060b 55%, #140810 100%);
+    border: 1px solid rgba(200, 40, 60, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(159, 220, 255, 0.14) inset,
+      0 12px 32px rgba(0, 0, 0, 0.7),
+      0 0 26px rgba(200, 22, 47, 0.22);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 14px 18px 12px;
+    text-align: center;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 6px; border-radius: 10px; pointer-events: none;
+    border: 1px solid rgba(159, 220, 255, 0.16);
+  }
+  .card::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 10px; pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent, rgba(255, 77, 99, 0.7), transparent) top / 100% 1px no-repeat,
+      linear-gradient(90deg, transparent, rgba(159, 220, 255, 0.55), transparent) bottom / 100% 1px no-repeat;
+  }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+  .state {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+  }
+  body.counting #countdown, body.arrived #arrived { display: flex; }
+
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase;
+    color: var(--ice); text-shadow: 0 0 10px rgba(159, 220, 255, 0.5);
+    padding-left: 0.34em;
+  }
+  .team {
+    margin-top: 6px;
+    font-size: clamp(22px, 5.2vw, 31px); font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; line-height: 1.1;
+    background: linear-gradient(180deg, #ffb3bc 0%, #ff4d63 38%, #d4142f 70%, #8c0a1e 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 10px rgba(220, 30, 55, 0.55)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.8));
+    padding: 0 4px;
+  }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 10px; width: 80%; margin: 9px auto 8px; }
+  .rule span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(159, 220, 255, 0.6)); }
+  .rule span + i + span { background: linear-gradient(90deg, rgba(159, 220, 255, 0.6), transparent); }
+  .rule i { width: 8px; height: 8px; transform: rotate(45deg); background: #d4142f; border: 1px solid rgba(214, 240, 255, 0.8); box-shadow: 0 0 8px rgba(220, 30, 55, 0.8); }
+
+  .label {
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #f1d9dc; opacity: 0.92; padding-left: 0.22em;
+  }
+
+  .units { display: flex; justify-content: center; gap: 10px; width: 100%; margin-top: 10px; }
+  .unit {
+    position: relative; flex: 1 1 0; max-width: 112px;
+    padding: 9px 4px 7px; border-radius: 9px;
+    background: linear-gradient(180deg, rgba(22, 12, 18, 0.92), rgba(8, 6, 10, 0.96));
+    border: 1px solid rgba(200, 40, 60, 0.5);
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.8), 0 0 12px rgba(200, 22, 47, 0.14);
+  }
+  .num {
+    display: block;
+    font-family: "Cinzel", Georgia, serif; font-weight: 700;
+    font-size: clamp(26px, 6.4vw, 38px); line-height: 1;
+    color: #e6f5ff;
+    text-shadow: 0 0 8px rgba(159, 220, 255, 0.75), 0 0 18px rgba(120, 190, 255, 0.35);
+    font-variant-numeric: tabular-nums;
+  }
+  .unit small {
+    display: block; margin-top: 6px;
+    font-size: 9.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #ff8a98;
+  }
+  .foot {
+    margin-top: 11px;
+    font-family: "DM Serif Display", Georgia, serif; font-style: italic;
+    font-size: 14px; color: #cfe6f5; opacity: 0.9;
+  }
+
+  /* Arrived state */
+  #arrived .eyebrow { color: #ff8a98; text-shadow: 0 0 10px rgba(255, 77, 99, 0.55); }
+  .arrived-line {
+    margin-top: 14px;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(24px, 5.8vw, 36px); line-height: 1.15;
+    color: #eaf6ff;
+    text-shadow: 0 0 10px rgba(159, 220, 255, 0.7), 0 0 26px rgba(200, 22, 47, 0.55);
+    animation: btPulse 3.2s ease-in-out infinite;
+  }
+  .arrived-sub {
+    margin-top: 12px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #ff8a98; padding-left: 0.3em;
+  }
+  body.arrived .card {
+    border-color: rgba(255, 77, 99, 0.75);
+    box-shadow: 0 0 0 1px rgba(159, 220, 255, 0.2) inset, 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 36px rgba(220, 30, 55, 0.38);
+  }
+  @keyframes btPulse {
+    0%, 100% { text-shadow: 0 0 8px rgba(159, 220, 255, 0.55), 0 0 20px rgba(200, 22, 47, 0.4); }
+    50% { text-shadow: 0 0 14px rgba(214, 240, 255, 0.95), 0 0 32px rgba(255, 77, 99, 0.7); }
+  }
+  @media (max-width: 380px) {
+    .units { gap: 6px; }
+    .unit { padding: 7px 2px 6px; }
+    .foot { font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .arrived-line { animation: none; } }
+</style>
+</head>
+<body class="counting">
+  <div class="card" id="card">
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <div class="state" id="countdown">
+      <div class="eyebrow">Blood Thirst</div>
+      <div class="team">Team The Count Downs</div>
+      <div class="rule"><span></span><i></i><span></span></div>
+      <div class="label">The count down begins in</div>
+      <div class="units" role="timer" aria-live="off">
+        <div class="unit"><span class="num" id="d">00</span><small>Days</small></div>
+        <div class="unit"><span class="num" id="h">00</span><small>Hours</small></div>
+        <div class="unit"><span class="num" id="m">00</span><small>Minutes</small></div>
+        <div class="unit"><span class="num" id="s">00</span><small>Seconds</small></div>
+      </div>
+      <div class="foot">Midnight, Tuesday 29 December &middot; game time</div>
+    </div>
+
+    <div class="state" id="arrived">
+      <div class="eyebrow">Blood Thirst</div>
+      <div class="team">Team The Count Downs</div>
+      <div class="rule"><span></span><i></i><span></span></div>
+      <div class="arrived-line">The Count Downs have arrived.</div>
+      <div class="arrived-sub">Winter has arrived</div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  // 00:00 GMT, Tuesday 29 December 2026 (game time is GMT)
+  var TARGET = Date.UTC(2026, 11, 29, 0, 0, 0);
+  var body = document.body;
+  var ids = ["d", "h", "m", "s"].map(function (k) { return document.getElementById(k); });
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var timer = null;
+  function tick() {
+    var left = TARGET - Date.now();
+    if (left <= 0) {
+      body.className = "arrived";
+      if (timer) { clearInterval(timer); timer = null; }
+      return;
+    }
+    body.className = "counting";
+    var t = Math.floor(left / 1000);
+    ids[0].textContent = pad(Math.floor(t / 86400));
+    ids[1].textContent = pad(Math.floor(t / 3600) % 24);
+    ids[2].textContent = pad(Math.floor(t / 60) % 60);
+    ids[3].textContent = pad(t % 60);
+  }
+  tick();
+  if (Date.now() < TARGET) timer = setInterval(tick, 250);
+
+  // drifting frost and embers
+  var cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+  var W = 0, H = 0, parts = [];
+  function size() {
+    var r = cv.getBoundingClientRect();
+    W = cv.width = Math.max(1, Math.floor(r.width));
+    H = cv.height = Math.max(1, Math.floor(r.height));
+  }
+  size();
+  window.addEventListener("resize", size);
+  for (var i = 0; i < 46; i++) {
+    var ember = i % 3 === 0;
+    parts.push({ x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 1.6,
+      v: (ember ? -1 : 1) * (0.0006 + Math.random() * 0.0012),
+      sway: Math.random() * Math.PI * 2, ember: ember, a: 0.35 + Math.random() * 0.55 });
+  }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var j = 0; j < parts.length; j++) {
+      var p = parts[j];
+      if (!reduce) {
+        p.y += p.v; p.sway += 0.02;
+        if (p.y > 1.05) p.y = -0.05;
+        if (p.y < -0.05) p.y = 1.05;
+      }
+      var x = (p.x + Math.sin(p.sway) * 0.012) * W, y = p.y * H;
+      ctx.beginPath();
+      ctx.arc(x, y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.ember ? "rgba(255,90,105," + p.a + ")" : "rgba(190,230,255," + p.a + ")";
+      ctx.shadowColor = p.ember ? "rgba(255,60,80,0.8)" : "rgba(159,220,255,0.8)";
+      ctx.shadowBlur = 6;
+      ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
