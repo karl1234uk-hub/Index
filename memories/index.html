@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f2b">
+<title>Our 2026 · Karlos &amp; Sara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080f2b;--blue:#315fbc;--ice:#a7bde9;--bright:#6daaff;--gold:#d9b878;--crimson:#8e1838}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent}
+body{display:flex;align-items:center;justify-content:center;color:var(--ice);font-family:"Cormorant SC",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid #e8d3a5;outline-offset:3px}
+.app{position:relative;width:100%;max-width:600px;height:100%;overflow:hidden;isolation:isolate;border:1px solid #315fbc;background:
+radial-gradient(ellipse at 50% 52%,#19366f 0%,#0d1b43 35%,#080f2b 68%,#060a1d 100%);
+box-shadow:inset 0 0 60px #0008;text-align:center;user-select:none;-webkit-user-select:none}
+.app:before{content:"";position:absolute;inset:6px;border:1px solid #d9b87855;pointer-events:none;z-index:20}
+.corner{position:absolute;width:25px;height:25px;pointer-events:none;z-index:21;color:var(--gold)}
+.corner svg{display:block;width:100%;height:100%}
+.tl{top:5px;left:5px}.tr{top:5px;right:5px;transform:scaleX(-1)}
+.bl{bottom:5px;left:5px;transform:scaleY(-1)}.br{bottom:5px;right:5px;transform:scale(-1)}
+.glow-side{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 0% 100%,#8e183866,transparent 43%),radial-gradient(ellipse at 100% 0%,#8e183844,transparent 40%)}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+header{position:relative;z-index:8;padding:18px 18px 0;transition:padding .4s}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 1px;color:var(--gold);font:italic 500 17px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em}
+.eyebrow:before,.eyebrow:after{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,#d9b878aa)}
+.eyebrow:after{transform:scaleX(-1)}
+h1{margin:0;font-family:"Cormorant SC",Georgia,serif;font-size:36px;line-height:1.05;font-weight:600;letter-spacing:.035em;color:#deefff;text-shadow:0 0 18px #6daaff88,0 2px 2px #000;white-space:nowrap}
+h1 .amp{color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500}
+.closed{position:absolute;inset:0;z-index:4;opacity:1;transition:opacity .45s ease}
+.closed.gone{opacity:0;visibility:hidden;pointer-events:none}
+.box-area{position:absolute;inset:85px 0 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1000px}
+.box-button{position:relative;display:block;width:290px;height:270px;max-height:calc(100% - 35px);padding:0;border:0;background:none;flex:0 1 auto}
+.chest{position:absolute;width:290px;height:270px;left:50%;top:50%;transform:translate(-50%,-50%);transform-style:preserve-3d}
+.float{position:absolute;inset:0;animation:float 5s ease-in-out infinite;transform-style:preserve-3d}
+.layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.halo{position:absolute;left:25px;top:25px;width:240px;height:220px;border-radius:50%;background:radial-gradient(circle,#6daaff44 0%,#315fbc22 40%,transparent 70%);transition:all .7s}
+.orbit{position:absolute;left:21px;top:12px;width:248px;height:248px;border:1px solid #d9b87838;border-radius:50%;pointer-events:none}
+.orbit:before,.orbit:after{content:"✦";position:absolute;color:var(--gold);font-size:13px;text-shadow:0 0 9px #d9b878}
+.orbit:before{top:30px;left:18px}.orbit:after{bottom:65px;right:5px;color:#a7d6ff}
+.orbit.two{inset:auto;left:39px;top:30px;width:212px;height:212px;border-style:dashed;border-color:#a7bde922}
+.lid{position:absolute;inset:0;z-index:3;transform-origin:50% 42%;transition:transform .85s cubic-bezier(.25,.85,.3,1.08)}
+.body{position:absolute;inset:0;z-index:2}
+.mouth{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .45s}
+.rays{position:absolute;left:65px;top:-10px;width:160px;height:135px;z-index:1;opacity:0;background:linear-gradient(to top,#fff5d9ee,#8bc9ff99 35%,transparent);clip-path:polygon(30% 100%,70% 100%,100% 0,0 0);filter:blur(5px);transition:opacity .5s}
+.app.opening .lid{transform:translateY(-17px) rotateX(112deg)}
+.app.opening .mouth,.app.opening .rays{opacity:1}
+.app.opening .halo{transform:scale(1.5);background:radial-gradient(circle,#c4edffaa 0%,#6daaff55 35%,transparent 70%)}
+.app.opening .float,.app.opening .box-button .float{animation:none}
+.box-button:hover .lid{transform:translateY(-4px)}
+.app.opening .box-button:hover .lid{transform:translateY(-17px) rotateX(112deg)}
+.hint{position:relative;margin-top:3px;padding:6px 18px;border:1px solid #d9b87880;background:linear-gradient(90deg,#650f2a99,#8e1838bb,#650f2a99);color:#f3e3bf;font-size:16px;letter-spacing:.14em;line-height:1.2;border-radius:30px;box-shadow:0 0 18px #6d102d44;transition:opacity .3s}
+.app.opening .hint{opacity:0}
+.gallery{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:10px 16px 15px;opacity:0;visibility:hidden;transform:translateY(18px) scale(.97);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.25,1),visibility .5s}
+.app.opened .gallery{opacity:1;visibility:visible;transform:none}
+.gallery-head{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:5px;min-height:48px;margin-bottom:7px}
+.gallery-title{text-align:left;min-width:0}
+.gallery-title h2{margin:0;font:600 25px/1 "Cormorant SC",Georgia,serif;color:#deefff;letter-spacing:.02em;white-space:nowrap;text-shadow:0 0 14px #6daaff66}
+.gallery-title p{margin:1px 0 0;font:italic 14px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--gold);letter-spacing:.08em}
+.mini-box{width:42px;height:42px;padding:2px;border:1px solid #d9b87866;border-radius:50%;background:#0b173b}
+.mini-box svg{width:32px;height:32px;display:block;margin:auto}
+.close{height:38px;padding:0 12px;border:1px solid #b99254;border-radius:22px;background:linear-gradient(135deg,#851c3b,#4c102a);color:#f5e5c5;font-size:16px;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.close:hover,.close:active{background:#9b2749}
+.close svg{width:13px;height:13px}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;border:1px solid #315fbc;background:#050a1c;touch-action:pan-y;box-shadow:0 0 0 3px #080f2b,0 0 0 4px #d9b87855;margin:0 3px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .38s ease,transform .38s ease,visibility .38s;transform:translateX(var(--offset,0));overflow:hidden;pointer-events:none}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2;pointer-events:auto}
+.backdrop{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.35) saturate(.8);pointer-events:none}
+.media{position:relative;display:block;width:100%;height:100%;object-fit:contain;z-index:1;pointer-events:none;filter:drop-shadow(0 4px 12px #0009)}
+.loading{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;pointer-events:none}
+.stage{cursor:grab}
+.stage:active{cursor:grabbing}
+.caption-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:7px;margin-top:10px;min-height:48px}
+.arrow{width:44px;height:44px;padding:0;border:1px solid #315fbc;border-radius:50%;background:linear-gradient(145deg,#142b60,#080f2b);color:#d9ecff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px #315fbc33}
+.arrow:hover,.arrow:active{border-color:var(--gold);background:#711b38}
+.arrow svg{width:20px;height:20px}
+#caption{margin:0;font:italic 500 18px/1.12 "Cormorant Garamond",Georgia,serif;color:#e0e9ff;text-wrap:balance;overflow-wrap:anywhere}
+.footer{display:flex;align-items:center;gap:10px;margin:5px 3px 0;height:17px}
+.progress{display:flex;flex:1;gap:3px;align-items:center}
+.progress span{height:3px;flex:1;background:#294071;border-radius:3px;transition:background .3s}
+.progress span.done{background:#8e1838}
+.progress span.current{background:var(--gold);box-shadow:0 0 6px #d9b878}
+#counter{font-size:14px;line-height:1;color:var(--ice);min-width:40px;text-align:right;letter-spacing:.05em}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.spark{position:absolute;border-radius:50%;background:#c5eaff;pointer-events:none;animation:twinkle var(--duration) ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes twinkle{from{opacity:.12}to{opacity:.8}}
+@keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
+@media(max-width:440px){
+ header{padding:17px 12px 0}
+ h1{font-size:29px}
+ .eyebrow{font-size:16px}
+ .box-area{top:76px}
+ .box-button{width:260px}
+ .chest{transform-origin:center;zoom:1}
+ .gallery{padding:10px 13px 14px}
+ .gallery-head{grid-template-columns:36px 1fr auto;gap:6px;min-height:46px}
+ .gallery-title h2{font-size:21px}
+ .gallery-title p{font-size:14px}
+ .mini-box{width:36px;height:36px}
+ .mini-box svg{width:28px;height:28px}
+ .close{padding:0 9px;font-size:15px;height:38px}
+ .caption-row{grid-template-columns:42px minmax(0,1fr) 42px;gap:5px;min-height:51px;margin-top:9px}
+ .arrow{width:42px;height:42px}
+ #caption{font-size:17px;line-height:1.08}
+}
+@media(max-width:350px){
+ h1{font-size:25px}
+ .gallery-head{grid-template-columns:1fr auto}
+ .mini-box{display:none}
+ .gallery-title h2{font-size:20px}
+}
+@media(min-height:650px){
+ .app{height:min(100%,640px)}
+}
+@media(max-height:400px){
+ header{padding-top:10px}h1{font-size:26px}.box-area{top:65px}
+ .box-button{width:200px}.chest{scale:.75}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+[hidden]{display:none!important}
+.app.opening .lid,
+.app.opening .box-button:hover .lid{
+ transform:translate(48px,-46px) rotate(17deg);
+}
+@media(max-width:440px){
+ .gallery-head{grid-template-columns:minmax(0,1fr) auto;padding-left:5px}
+ .mini-box{display:none}
+ .gallery-title h2{font-size:21px;letter-spacing:0}
+ .close{padding:0 11px}
+ .close svg{display:none}
+}
+@media(max-width:350px){
+ .gallery-title h2{font-size:18px;white-space:normal}
+}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+ <div class="glow-side"></div>
+ <div id="stars" aria-hidden="true"></div>
+ <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+ <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+
+ <section class="closed" id="closed" aria-label="Closed memory box">
+   <header>
+     <p class="eyebrow">little memories</p>
+     <h1>Our 2026 · Karlos <span class="amp">&amp;</span> Sara</h1>
+   </header>
+   <div class="box-area">
+     <button class="box-button" id="open" type="button" aria-label="Open our memory box" aria-controls="gallery" aria-expanded="false">
+       <div class="chest">
+         <div class="halo"></div><div class="orbit"></div><div class="orbit two"></div>
+         <div class="float">
+           <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+             <defs>
+               <linearGradient id="blue" x1="0" x2="1"><stop stop-color="#09132f"/><stop offset=".18" stop-color="#1c397b"/><stop offset=".5" stop-color="#10245a"/><stop offset=".82" stop-color="#1b3976"/><stop offset="1" stop-color="#08102a"/></linearGradient>
+               <linearGradient id="lidblue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#315fbc"/><stop offset=".3" stop-color="#193a80"/><stop offset="1" stop-color="#0b1a43"/></linearGradient>
+               <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#8e6733"/><stop offset=".25" stop-color="#f0d9a6"/><stop offset=".5" stop-color="#b88e49"/><stop offset=".75" stop-color="#f4dfb0"/><stop offset="1" stop-color="#8d642d"/></linearGradient>
+               <linearGradient id="red" x1="0" x2="1"><stop stop-color="#540b25"/><stop offset=".3" stop-color="#a51e43"/><stop offset=".55" stop-color="#c33252"/><stop offset=".8" stop-color="#841431"/><stop offset="1" stop-color="#51091f"/></linearGradient>
+               <radialGradient id="light"><stop stop-color="#fff8df"/><stop offset=".5" stop-color="#a8dcff"/><stop offset="1" stop-color="#315fbc"/></radialGradient>
+             </defs>
+           </svg>
+           <svg class="layer" viewBox="0 0 290 270" aria-hidden="true">
+             <ellipse cx="145" cy="246" rx="116" ry="12" fill="#000" opacity=".5"/>
+             <ellipse cx="145" cy="246" rx="100" ry="7" fill="none" stroke="#d9b878" opacity=".25"/>
+           </svg>
+           <div class="rays"></div>
+           <svg class="layer mouth" viewBox="0 0 290 270" aria-hidden="true">
+             <path d="M37 112 L57 91 H233 L253 112 L245 127 H45Z" fill="url(#light)" stroke="#e9cf9a" stroke-width="2"/>
+           </svg>
+           <svg class="layer body" viewBox="0 0 290 270" aria-hidden="true">
+             <path d="M40 115 H250 L242 230 Q145 243 48 230Z" fill="url(#blue)" stroke="url(#gold)" stroke-width="2"/>
+             <path d="M45 230 H62 V240 Q53 244 45 239Z M228 230 H245 V239 Q236 244 228 240Z" fill="url(#gold)"/>
+             <path d="M57 130 H120 V220 Q85 220 61 216Z M170 130 H233 L229 216 Q202 220 170 220Z" fill="none" stroke="#d9b878" stroke-opacity=".55"/>
+             <g fill="none" stroke="#d9b878" stroke-opacity=".65" stroke-width="1.2">
+               <path d="M89 151 C64 174 75 195 89 202 C103 195 114 174 89 151Z M89 159 C78 175 82 187 89 193 C96 187 100 175 89 159Z"/>
+               <path d="M89 176 C70 176 67 153 80 145 M89 176 C108 176 111 153 98 145"/>
+               <path d="M201 151 C176 174 187 195 201 202 C215 195 226 174 201 151Z M201 159 C190 175 194 187 201 193 C208 187 212 175 201 159Z"/>
+               <path d="M201 176 C182 176 179 153 192 145 M201 176 C220 176 223 153 210 145"/>
+             </g>
+             <path d="M41 116 H53 L60 232 L48 230Z M237 116 H249 L242 230 L230 232Z" fill="url(#gold)"/>
+             <path d="M128 115 H162 V234 Q145 236 128 234Z" fill="url(#red)" stroke="#d9b878" stroke-opacity=".7"/>
+             <path d="M39 112 H251 V125 H39Z" fill="url(#gold)"/>
+             <path d="M47 224 Q145 235 243 224 L242 232 Q145 243 48 232Z" fill="url(#gold)"/>
+             <path d="M145 151 C123 134 126 119 137 119 C142 119 145 123 145 126 C145 123 149 119 154 119 C165 119 167 134 145 151Z" fill="url(#gold)" stroke="#6f5029"/>
+             <path d="M145 144 C131 133 132 124 138 124 C142 124 144 128 145 130 C147 128 149 124 153 124 C159 124 160 133 145 144Z" fill="#9d1b3e"/>
+             <path d="M145 177 L151 185 L145 193 L139 185Z" fill="#e5c991" opacity=".85"/>
+           </svg>
+           <div class="lid">
+             <svg class="layer" viewBox="0 0 290 270" aria-hidden="true">
+               <path d="M33 113 V94 C33 58 73 49 145 49 C217 49 257 58 257 94 V113Z" fill="url(#lidblue)" stroke="url(#gold)" stroke-width="2"/>
+               <path d="M39 105 V94 C39 64 78 56 145 56 C212 56 251 64 251 94 V105" fill="none" stroke="#d9b878" stroke-opacity=".65"/>
+               <path d="M45 65 Q53 58 61 56 L60 113 H43Z M229 56 Q240 59 247 65 L247 113 H230Z" fill="url(#gold)"/>
+               <path d="M128 50 Q145 48 162 50 V114 H128Z" fill="url(#red)" stroke="#d9b878" stroke-opacity=".7"/>
+               <path d="M32 108 H258 V118 H32Z" fill="url(#gold)"/>
+               <path d="M145 53 C123 25 91 22 96 44 C99 60 124 61 145 56Z" fill="url(#red)" stroke="#dfc087" stroke-width="1.3"/>
+               <path d="M145 53 C167 25 199 22 194 44 C191 60 166 61 145 56Z" fill="url(#red)" stroke="#dfc087" stroke-width="1.3"/>
+               <path d="M140 55 L115 79 L128 76 L134 85 L146 59Z M150 55 L175 79 L162 76 L156 85 L144 59Z" fill="url(#red)" stroke="#d9b878" stroke-width="1"/>
+               <path d="M140 52 C122 35 105 33 106 43 C107 51 126 53 140 52 M150 52 C168 35 185 33 184 43 C183 51 164 53 150 52" fill="#44091e" opacity=".7"/>
+               <ellipse cx="145" cy="54" rx="8" ry="9" fill="url(#red)" stroke="#e5c991" stroke-width="1.3"/>
+             </svg>
+           </div>
+         </div>
+       </div>
+     </button>
+     <span class="hint" id="hint" aria-hidden="true">Tap to open</span>
+   </div>
+ </section>
+
+ <section class="gallery" id="gallery" aria-label="Our 2026 memories" aria-roledescription="carousel" inert>
+   <div class="gallery-head">
+     <button class="mini-box" id="mini" type="button" aria-label="Close the memory box lid" title="Close the memory box">
+       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 17 L11 4 L35 8 L32 17Z" fill="#7e1b39" stroke="#d9b878" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 20 H35 V35 H5Z" fill="#193a80" stroke="#d9b878" stroke-width="1.5"/><path d="M17 20 H23 V35 H17Z" fill="#a51e43"/><path d="M20 5 V17" stroke="#e4c98f"/></svg>
+     </button>
+     <div class="gallery-title"><h2 id="gallery-title" tabindex="-1">Our 2026 · Karlos &amp; Sara</h2><p>little memories</p></div>
+     <button class="close" id="close" type="button">Close <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+   </div>
+   <div class="stage" id="stage" tabindex="0" aria-label="Memory slideshow. Swipe or use left and right arrows to browse."></div>
+   <div class="caption-row">
+     <button class="arrow" id="prev" type="button" aria-label="Previous memory"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     <p id="caption" aria-live="polite" aria-atomic="true"></p>
+     <button class="arrow" id="next" type="button" aria-label="Next memory"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   </div>
+   <div class="footer"><div class="progress" id="progress" aria-hidden="true"></div><span id="counter">1 / 20</span></div>
+ </section>
+</main>
+<script>
+(() => {
+"use strict";
+const memories = [
+  {
+    "src": "img/memory-01.webp",
+    "type": "image",
+    "caption": "Karlos — a whisper in the dark",
+    "width": 564,
+    "height": 564
+  },
+  {
+    "src": "img/memory-02.webp",
+    "type": "image",
+    "caption": "Sara, in crimson",
+    "width": 576,
+    "height": 720
+  },
+  {
+    "src": "img/memory-03.webp",
+    "type": "image",
+    "caption": "Two souls in the same midnight",
+    "width": 540,
+    "height": 720
+  },
+  {
+    "src": "img/memory-04.webp",
+    "type": "image",
+    "caption": "Now the spotlight stays exactly where it belongs.",
+    "width": 233,
+    "height": 351
+  },
+  {
+    "src": "img/memory-05.mp4",
+    "type": "video",
+    "caption": "Blood never tempted me. But the scent of him... That’s another matter entirely.",
+    "width": 464,
+    "height": 640,
+    "poster": "img/poster-05.webp"
+  },
+  {
+    "src": "img/memory-06.mp4",
+    "type": "video",
+    "caption": "Sara makes an unforgettable entrance",
+    "width": 480,
+    "height": 640,
+    "poster": "img/poster-06.webp"
+  },
+  {
+    "src": "img/memory-07.mp4",
+    "type": "video",
+    "caption": "Red roses, and memories that remain",
+    "width": 480,
+    "height": 608,
+    "poster": "img/poster-07.webp"
+  },
+  {
+    "src": "img/memory-08.mp4",
+    "type": "video",
+    "caption": "A little kiss by candlelight",
+    "width": 480,
+    "height": 608,
+    "poster": "img/poster-08.webp"
+  },
+  {
+    "src": "img/memory-09.webp",
+    "type": "image",
+    "caption": "Hand in hand by the fire",
+    "width": 484,
+    "height": 720
+  },
+  {
+    "src": "img/memory-10.webp",
+    "type": "image",
+    "caption": "Karlos & Sara, somewhere beyond dusk",
+    "width": 540,
+    "height": 720
+  },
+  {
+    "src": "img/memory-11.mp4",
+    "type": "video",
+    "caption": "Karlos, with his wings unfurled",
+    "width": 480,
+    "height": 640,
+    "poster": "img/poster-11.webp"
+  },
+  {
+    "src": "img/memory-12.webp",
+    "type": "image",
+    "caption": "Even eternity felt too short the moment your lips found mine.",
+    "width": 492,
+    "height": 720
+  },
+  {
+    "src": "img/memory-13.mp4",
+    "type": "video",
+    "caption": "Closing the distance between us",
+    "width": 448,
+    "height": 672,
+    "poster": "img/poster-13.webp"
+  },
+  {
+    "src": "img/memory-14.webp",
+    "type": "image",
+    "caption": "Sara, dressed in gold",
+    "width": 720,
+    "height": 230
+  },
+  {
+    "src": "img/memory-15.webp",
+    "type": "image",
+    "caption": "Together, under a little spell",
+    "width": 314,
+    "height": 503
+  },
+  {
+    "src": "img/memory-16.webp",
+    "type": "image",
+    "caption": "You are beloved, so be loved",
+    "width": 387,
+    "height": 720
+  },
+  {
+    "src": "img/memory-17.webp",
+    "type": "image",
+    "caption": "Sara — the Velvet Hex",
+    "width": 720,
+    "height": 438
+  },
+  {
+    "src": "img/memory-18.webp",
+    "type": "image",
+    "caption": "Crimson velvet and a little mischief",
+    "width": 633,
+    "height": 720
+  },
+  {
+    "src": "img/memory-19.webp",
+    "type": "image",
+    "caption": "A portrait for eternity",
+    "width": 576,
+    "height": 720
+  },
+  {
+    "src": "img/memory-20.webp",
+    "type": "image",
+    "caption": "Happy 30th day Dearest... Now come unwrap your gift",
+    "width": 710,
+    "height": 720
+  }
+];
+const $ = id => document.getElementById(id);
+const app=$("app"), closed=$("closed"), gallery=$("gallery"), stage=$("stage");
+const openBtn=$("open"), closeBtn=$("close");
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+const slides=new Array(memories.length);
+let current=0, isOpen=false, busy=false;
+
+document.querySelectorAll(".corner").forEach(el=>{
+ el.innerHTML='<svg viewBox="0 0 25 25" fill="none"><path d="M1 23V1H23M5 15V5H15" stroke="#d9b878" stroke-width="1"/><path d="M5 2L8 5L5 8L2 5Z" fill="#d9b878"/></svg>';
+});
+for(let i=0;i<32;i++){
+ const s=document.createElement("span"), size=i%5===0?2.5:1.5;
+ s.className="spark";
+ s.style.cssText="left:"+(3+Math.random()*94)+"%;top:"+(3+Math.random()*94)+"%;width:"+size+"px;height:"+size+"px;--duration:"+(2+Math.random()*4)+"s;--delay:-"+(Math.random()*5)+"s";
+ if(i%4===0)s.style.background="#e5c991";
+ $("stars").appendChild(s);
+}
+gallery.inert=true;
+memories.forEach(()=>$("progress").appendChild(document.createElement("span")));
+const wait=ms=>new Promise(r=>setTimeout(r,reduced.matches?0:ms));
+
+function ensure(i){
+ if(slides[i])return slides[i];
+ const m=memories[i];
+ const slide=document.createElement("div");
+ slide.className="slide";
+ slide.setAttribute("role","group");
+ slide.setAttribute("aria-roledescription","slide");
+ slide.setAttribute("aria-label",(i+1)+" of "+memories.length);
+ slide.setAttribute("aria-hidden","true");
+
+ const back=document.createElement("img");
+ back.className="backdrop";back.alt="";back.loading="lazy";back.decoding="async";
+ back.src=m.poster||m.src;
+ slide.appendChild(back);
+
+ const loading=document.createElement("span");
+ loading.className="loading";loading.textContent="Unveiling a memory…";
+ let media;
+ if(m.type==="video"){
+   media=document.createElement("video");
+   media.muted=true;media.defaultMuted=true;media.loop=true;media.playsInline=true;
+   media.preload="none";
+   media.setAttribute("muted","");media.setAttribute("loop","");media.setAttribute("playsinline","");
+   media.setAttribute("aria-label",m.caption);
+   media.poster=m.poster;
+ }else{
+   media=document.createElement("img");
+   media.loading="lazy";media.decoding="async";media.alt=m.caption;
+ }
+ media.className="media";
+ media.width=m.width;media.height=m.height;
+ const ready=()=>{loading.hidden=true;};
+ media.addEventListener(m.type==="video"?"loadeddata":"load",ready);
+ media.addEventListener("error",()=>{loading.textContent="This memory could not be loaded.";});
+ slide.append(media,loading);
+ stage.appendChild(slide);
+ media.src=m.src;
+ slides[i]=slide;
+ return slide;
+}
+function pauseAll(){
+ stage.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("autoplay");});
+}
+function playCurrent(){
+ if(!isOpen)return;
+ const v=slides[current] && slides[current].querySelector("video");
+ if(v){
+   v.muted=true;
+   if(!reduced.matches){
+     v.autoplay=true;
+     const p=v.play();
+     if(p&&p.catch)p.catch(()=>{});
+   }
+ }
+}
+function render(i,direction=1){
+ const previous=current;
+ current=(i+memories.length)%memories.length;
+ const slide=ensure(current);
+ slides.forEach((s,j)=>{
+   if(!s)return;
+   const active=j===current;
+   s.style.setProperty("--offset",active?"0px":(j===previous?-direction*18:direction*18)+"px");
+   s.classList.toggle("active",active);
+   s.setAttribute("aria-hidden",String(!active));
+ });
+ pauseAll();
+ $("caption").textContent=memories[current].caption;
+ $("counter").textContent=(current+1)+" / "+memories.length;
+ [...$("progress").children].forEach((s,j)=>{
+   s.classList.toggle("current",j===current);
+   s.classList.toggle("done",j<current);
+ });
+ playCurrent();
+ // Warm only the immediately neighbouring memories.
+ const wanted=current;
+ setTimeout(()=>{
+   if(!isOpen||current!==wanted)return;
+   for(const j of [(current+1)%memories.length,(current-1+memories.length)%memories.length]){
+     const m=memories[j];
+     const img=new Image();
+     img.decoding="async";
+     img.src=m.poster||m.src;
+   }
+ },500);
+}
+async function openBox(){
+ if(busy||isOpen)return;
+ busy=true;
+ ensure(current);
+ app.classList.add("opening");
+ openBtn.setAttribute("aria-expanded","true");
+ await wait(850);
+ isOpen=true;
+ render(current);
+ closed.inert=true;
+ gallery.inert=false;
+ closed.classList.add("gone");
+ app.classList.add("opened");
+ closeBtn.focus({preventScroll:true});
+ await wait(550);
+ busy=false;
+}
+async function closeBox(){
+ if(busy||!isOpen)return;
+ busy=true;
+ isOpen=false;
+ pauseAll();
+ gallery.inert=true;
+ app.classList.remove("opened");
+ closed.inert=false;
+ closed.classList.remove("gone");
+ await wait(300);
+ app.classList.remove("opening");
+ openBtn.setAttribute("aria-expanded","false");
+ openBtn.focus({preventScroll:true});
+ await wait(850);
+ busy=false;
+}
+function move(direction){
+ if(!isOpen)return;
+ render(current+direction,direction);
+}
+openBtn.addEventListener("click",openBox);
+$("hint").addEventListener("click",openBox);
+closeBtn.addEventListener("click",closeBox);
+$("mini").addEventListener("click",closeBox);
+$("prev").addEventListener("click",()=>move(-1));
+$("next").addEventListener("click",()=>move(1));
+document.addEventListener("keydown",e=>{
+ if(!isOpen)return;
+ if(e.key==="ArrowRight"){e.preventDefault();move(1);}
+ else if(e.key==="ArrowLeft"){e.preventDefault();move(-1);}
+ else if(e.key==="Escape"){e.preventDefault();closeBox();}
+});
+let gesture=null;
+stage.addEventListener("pointerdown",e=>{
+ if(!e.isPrimary || (e.pointerType==="mouse"&&e.button!==0)){gesture=null;return;}
+ gesture={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+stage.addEventListener("pointerup",e=>{
+ if(!gesture||gesture.id!==e.pointerId)return;
+ const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+ gesture=null;
+ if(Math.abs(dx)>=40&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1);
+});
+stage.addEventListener("pointercancel",()=>{gesture=null;});
+stage.addEventListener("click",()=>{
+ if(!isOpen)return;
+ const v=slides[current]&&slides[current].querySelector("video");
+ if(v&&v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{});}
+});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden)pauseAll();else playCurrent();
+});
+})();
+</script>
+</body>
+</html>
