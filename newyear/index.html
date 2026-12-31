@@ -4,456 +4,455 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Countdown to New Year in Serbia</title>
+<title>Countdown to 2027</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html,body{width:100%;height:100%;overflow:hidden;background:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{color:#a7bde9;font-family:"Cormorant SC",Georgia,serif;font-weight:600}
 .panel{
+ --rose:#ff9fbc;--ice:#91d9ff;
  position:relative;width:100%;height:100%;overflow:hidden;
  border:2px solid #315fbc;border-radius:4px;
- background:
-   radial-gradient(ellipse at 50% 0%,rgba(54,155,255,.20),transparent 62%),
-   radial-gradient(ellipse at 50% 115%,rgba(49,95,188,.28),transparent 60%),
-   linear-gradient(135deg,#111b42 0%,#080e26 60%,#080f2b 100%);
+ background:linear-gradient(135deg,#111b42 0%,#080e26 60%,#080f2b 100%);
  box-shadow:inset 0 0 28px rgba(54,155,255,.18);
  text-align:center;isolation:isolate;
 }
-.panel::before{content:"";position:absolute;inset:5px;border:1px solid rgba(109,170,255,.20);border-radius:2px;pointer-events:none;z-index:5}
-.corner{position:absolute;width:15px;height:15px;border-color:#91d9ff;border-style:solid;z-index:6;pointer-events:none;filter:drop-shadow(0 0 3px #369bff)}
-.tl{top:5px;left:5px;border-width:2px 0 0 2px}
-.tr{top:5px;right:5px;border-width:2px 2px 0 0}
-.bl{bottom:5px;left:5px;border-width:0 0 2px 2px}
-.br{bottom:5px;right:5px;border-width:0 2px 2px 0}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
-.countdown{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 22px}
-h1{font-size:29px;line-height:1.05;font-weight:700;letter-spacing:.025em;color:#e5f7ff;text-shadow:0 0 5px #91d9ffbb,0 0 13px #369bff,0 0 27px #369bff88;white-space:nowrap}
-.subtitle{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 18px;font-size:16px;line-height:1;letter-spacing:.08em;color:#a7bde9;white-space:nowrap}
-.subtitle::before,.subtitle::after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#6daaff)}
-.subtitle::after{transform:scaleX(-1)}
-.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:548px}
-.unit{
- position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
- height:110px;padding:7px 3px 8px;border:1px solid #315fbc;border-radius:5px;
- background:linear-gradient(180deg,rgba(28,51,111,.88),rgba(8,15,43,.94));
- box-shadow:0 0 12px rgba(54,155,255,.22),inset 0 1px 0 rgba(220,247,255,.28),inset 0 -8px 18px rgba(54,155,255,.10);
- animation:frost 4.5s ease-in-out infinite;
-}
+.panel::before{content:"";position:absolute;inset:4px;border:1px solid rgba(109,170,255,.20);border-radius:2px;pointer-events:none;z-index:6}
+.corner{position:absolute;width:13px;height:13px;border-color:#91d9ff;border-style:solid;z-index:7;pointer-events:none;filter:drop-shadow(0 0 3px #369bff)}
+.tl{top:4px;left:4px;border-width:2px 0 0 2px;border-color:#ff9fbc;filter:drop-shadow(0 0 3px #ed5385)}
+.tr{top:4px;right:4px;border-width:2px 2px 0 0}
+.bl{bottom:4px;left:4px;border-width:0 0 2px 2px;border-color:#ff9fbc;filter:drop-shadow(0 0 3px #ed5385)}
+.br{bottom:4px;right:4px;border-width:0 2px 2px 0}
+.layout{position:absolute;inset:0;display:flex;flex-direction:column;padding:10px 9px 8px;z-index:2}
+h1{flex:0 0 34px;font-size:29px;line-height:32px;font-weight:700;letter-spacing:.06em;color:#e5f7ff;text-shadow:0 0 5px #91d9ffbb,0 0 13px #369bff,0 0 27px #369bff88;white-space:nowrap}
+.sides{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+.side{--accent:#6daaff;--bright:#91d9ff;--rgb:54,155,255;--border:#315fbc;position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 12px 9px;overflow:hidden;isolation:isolate;border-radius:3px;background:radial-gradient(ellipse at 75% 40%,rgba(var(--rgb),.15),transparent 72%)}
+.side.sara{--accent:#ff9fbc;--bright:#ffd0de;--rgb:237,83,133;--border:#96516f;background:radial-gradient(ellipse at 25% 40%,rgba(237,83,133,.16),transparent 72%)}
+.sides::after{content:"";position:absolute;z-index:4;top:5%;bottom:5%;left:50%;width:1px;background:linear-gradient(180deg,transparent,#ffb4cf 25%,#b8eaff 75%,transparent);box-shadow:0 0 6px #91d9ff,0 0 12px rgba(145,217,255,.55);pointer-events:none}
+.name{position:relative;z-index:3;flex:0 0 auto;display:flex;align-items:baseline;justify-content:center;gap:9px;white-space:nowrap;line-height:1.15}
+.name h2{font-size:23px;font-weight:700;letter-spacing:.045em;color:var(--bright);text-shadow:0 0 9px rgba(var(--rgb),.65)}
+.zone{font-size:13px;color:#a7bde9;letter-spacing:.025em}
+.body{position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.units{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.unit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:91px;padding:5px 1px;border:1px solid var(--border);border-radius:5px;background:linear-gradient(180deg,rgba(24,40,88,.85),rgba(8,15,43,.94));animation:frost 4.5s ease-in-out infinite;box-shadow:0 0 10px rgba(var(--rgb),.18),inset 0 1px 0 rgba(220,247,255,.25)}
 .unit:nth-child(2){animation-delay:-1.1s}.unit:nth-child(3){animation-delay:-2.2s}.unit:nth-child(4){animation-delay:-3.3s}
-.value{font-size:68px;line-height:.95;font-weight:700;font-variant-numeric:tabular-nums lining-nums;color:#edfbff;text-shadow:0 0 5px #91d9ffcc,0 0 14px #369bff,0 0 28px #369bff88;letter-spacing:.025em}
-.label{margin-top:6px;font-size:16px;line-height:1;letter-spacing:.16em;padding-left:.16em;color:#6daaff}
-.footer{margin-top:14px;font-size:14px;line-height:1;letter-spacing:.2em;color:#a7bde9}
-.footer span{color:#91d9ff;padding:0 7px;text-shadow:0 0 6px #369bff}
-.celebration{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:18px}
- .sign{position:relative;width:70%;max-width:400px;padding:9px 12px 9px;border:1px solid #6daaff;border-radius:4px;background:linear-gradient(135deg,rgba(17,27,66,.90),rgba(8,14,38,.92));animation:arrive 1s cubic-bezier(.2,1.25,.4,1) both,signglow 3.2s ease-in-out 1s infinite}
-.sign::before{content:"";position:absolute;inset:4px;border:1px solid rgba(145,217,255,.32);pointer-events:none;border-radius:2px}
-.sign .small{font-size:14px;line-height:1;letter-spacing:.22em;color:#a7bde9;margin-bottom:5px}
-.happy{font-size:43px;line-height:1.08;font-weight:700;letter-spacing:.015em;white-space:nowrap;color:#edfbff;background:linear-gradient(105deg,#8fc5ff 0%,#e8faff 30%,#ffffff 45%,#6daaff 57%,#c5edff 75%,#8fc5ff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 4px #91d9ff) drop-shadow(0 0 10px #369bff);animation:shimmer 3s linear infinite}
-.year{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:1px;font-size:56px;font-weight:700;line-height:1;letter-spacing:.12em;color:#fff}
-.year .digits{padding-left:.12em;color:#e9f8ff;background:linear-gradient(105deg,#e3edf7 0%,#91d9ff 25%,#ffffff 48%,#6daaff 65%,#e3edf7 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px #91d9ff) drop-shadow(0 0 12px #369bff);animation:shimmer 3s linear infinite}
-.year::before,.year::after{content:"✦";font-size:18px;color:#91d9ff;text-shadow:0 0 8px #369bff}
-[hidden]{display:none!important}
-@keyframes frost{0%,100%{box-shadow:0 0 10px rgba(54,155,255,.18),inset 0 1px 0 rgba(220,247,255,.28),inset 0 -8px 18px rgba(54,155,255,.10)}50%{box-shadow:0 0 17px rgba(54,155,255,.38),inset 0 1px 0 rgba(220,247,255,.4),inset 0 -8px 18px rgba(54,155,255,.16)}}
-@keyframes arrive{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
-@keyframes signglow{0%,100%{box-shadow:0 0 12px rgba(54,155,255,.45),inset 0 0 18px rgba(54,155,255,.18)}50%{box-shadow:0 0 28px rgba(54,155,255,.8),0 0 8px rgba(145,217,255,.45),inset 0 0 24px rgba(54,155,255,.28)}}
+.value{font-size:46px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums lining-nums;color:#edfbff;text-shadow:0 0 5px var(--bright),0 0 14px rgba(var(--rgb),.8)}
+.label{margin-top:5px;font-size:13px;line-height:1;letter-spacing:.07em;color:var(--accent)}
+footer{flex:0 0 25px;padding-top:5px;font-size:14px;line-height:19px;letter-spacing:.045em;color:#a7bde9;white-space:nowrap;position:relative;z-index:4}
+footer .spark{color:#91d9ff;padding:0 5px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
+.side-sign{position:absolute;z-index:3;left:0;right:0;bottom:1px;padding:5px 5px 6px;border:1px solid var(--accent);border-radius:4px;background:linear-gradient(135deg,rgba(17,27,66,.91),rgba(8,14,38,.94));display:flex;align-items:center;justify-content:center;gap:8px;animation:arrive .9s cubic-bezier(.2,1.25,.4,1) both,signglow 3.2s ease-in-out .9s infinite}
+.happy{font-weight:700;line-height:1.08;white-space:nowrap;color:#edfbff;background:linear-gradient(105deg,var(--accent,#8fc5ff) 0%,#fff7fa 30%,#ffffff 45%,var(--bright,#6daaff) 57%,var(--accent,#c5edff) 75%,var(--bright,#8fc5ff) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 4px rgba(var(--rgb,54,155,255),.9)) drop-shadow(0 0 9px rgba(var(--rgb,54,155,255),.55));animation:shimmer 3s linear infinite}
+.side-sign .happy{font-size:26px}
+.side-sign .year{font-size:26px;padding:0}
+.combined{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 26px 29px;overflow:hidden;background:radial-gradient(ellipse at 0% 30%,rgba(237,83,133,.15),transparent 60%),radial-gradient(ellipse at 100% 30%,rgba(54,155,255,.18),transparent 60%),linear-gradient(135deg,#111b42,#080e26 60%,#080f2b 100%)}
+.together{position:relative;z-index:3;width:100%;max-width:480px;padding:10px 10px 9px;border:1px solid #9bbfff;border-radius:4px;background:linear-gradient(110deg,rgba(49,23,65,.91),rgba(10,17,45,.94) 50%,rgba(13,32,82,.93));--rgb:89,155,255;animation:arrive 1s cubic-bezier(.2,1.25,.4,1) both,signglow 3.2s ease-in-out 1s infinite}
+.together::before{content:"";position:absolute;inset:4px;border:1px solid rgba(185,218,255,.3);border-radius:2px;pointer-events:none}
+.together .happy{font-size:43px;letter-spacing:.02em;background-image:linear-gradient(105deg,#ff9fbc 0%,#fff0f5 25%,#ffffff 45%,#91d9ff 65%,#6daaff 80%,#ff9fbc 100%)}
+.together-sub{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:5px;font-size:20px;line-height:1.1;letter-spacing:.06em;color:#d3e6ff;white-space:nowrap}
+.together-sub .left{color:#ff9fbc}.together-sub .right{color:#91d9ff}
+.combined-title{position:absolute;z-index:3;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;font-size:17px;letter-spacing:.06em}
+.combined-title .left{color:#ff9fbc;text-shadow:0 0 8px #ed5385}
+.combined-title .right{color:#91d9ff;text-shadow:0 0 8px #369bff}
+@keyframes frost{50%{box-shadow:0 0 15px rgba(var(--rgb),.38),inset 0 1px 0 rgba(220,247,255,.4)}}
+@keyframes arrive{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+@keyframes signglow{0%,100%{box-shadow:0 0 9px rgba(var(--rgb),.4),inset 0 0 12px rgba(var(--rgb),.15)}50%{box-shadow:0 0 21px rgba(var(--rgb),.75),inset 0 0 18px rgba(var(--rgb),.25)}}
 @keyframes shimmer{from{background-position:100% 50%}to{background-position:-150% 50%}}
-@media (max-width:599px) and (min-width:461px){
- h1{font-size:calc((100vw - 48px) / 18.5)}
+
+@media(max-width:559px) and (min-width:420px){
+ .side{padding-left:7px;padding-right:7px}
+ .name{flex-direction:column;align-items:center;gap:0}
+ .name h2{font-size:21px}
+ .value{font-size:36px}
+ .units{gap:4px}
+ .label{font-size:12px;letter-spacing:0}
+ .side-sign{flex-direction:column;gap:0;padding:3px}
+ .side-sign .happy,.side-sign .year{font-size:25px}
 }
-@media (max-width:460px){
- .countdown{padding:12px 12px}
- h1{font-size:calc((100vw - 36px) / 16.5);letter-spacing:.015em}
- .subtitle{font-size:14px;letter-spacing:.04em;gap:7px;margin:7px 0 17px}
- .subtitle::before,.subtitle::after{width:12px}
- .units{gap:7px}
- .unit{height:99px}
- .value{font-size:48px;letter-spacing:0}
- .label{font-size:13px;letter-spacing:.08em;padding-left:.08em;margin-top:5px}
- .footer{font-size:12px;letter-spacing:.13em;margin-top:14px}
- .celebration{padding:10px}
- .sign{width:86%;padding:10px 6px 10px}
- .happy{font-size:calc((100vw - 80px) / 10.5);letter-spacing:0}
- .year{font-size:54px;gap:10px}
-}
-@media (max-width:340px){
- .countdown{padding:10px 10px}
- .subtitle{font-size:13px;gap:5px}
- .subtitle::before,.subtitle::after{width:8px}
+
+@media(max-width:419.98px){
+ .layout{padding:8px 9px 7px}
+ h1{flex:0 0 29px;font-size:25px;line-height:27px}
+ .sides{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ .sides::after{top:50%;bottom:auto;left:3%;right:3%;width:auto;height:1px;background:linear-gradient(90deg,transparent,#ffb4cf 25%,#b8eaff 75%,transparent)}
+ .side{padding:5px 5px 6px}
+ .name{justify-content:center;gap:8px;line-height:1.1}
+ .name h2{font-size:19px;letter-spacing:.025em}
+ .name .zone{font-size:12px}
+ .body{margin-top:4px}
  .units{gap:6px}
- .value{font-size:43px}
- .label{font-size:12px;letter-spacing:.04em;padding-left:0}
- .sign{width:90%}
- .happy{font-size:calc((100vw - 62px) / 10.5)}
+ .unit{height:61px;padding:3px 1px}
+ .value{font-size:34px}
+ .label{font-size:12px;margin-top:2px;letter-spacing:.04em}
+ footer{flex:0 0 23px;padding-top:4px;font-size:12.5px;letter-spacing:0}
+
+ .side.done{display:block;padding:0}
+ .side.done .name{position:absolute;top:8px;left:8px;right:8px;justify-content:flex-start}
+ .side.done .body{position:absolute;inset:0;margin:0}
+ .side.done .body .name{z-index:3}
+ .side.done .side-sign{left:auto;right:5px;top:50%;bottom:auto;width:49%;padding:7px 3px;flex-direction:column;gap:1px;transform:translateY(-50%);animation:arriveMobile .9s ease-out both,signglow 3.2s ease-in-out .9s infinite}
+ .side.done .side-sign .happy{font-size:23px}
+ .side.done .side-sign .year{font-size:23px}
+
+ /* Keep the celebrating side's name inside its banner to leave the sky open. */
+ .side.done>.name{display:none}
+ .side.done .mobile-name{display:block}
+ .mobile-name{display:none}
+ .combined{padding:10px 15px 26px}
+ .together{padding:9px 5px 9px}
+ .together .happy{font-size:31px;letter-spacing:0}
+ .together-sub{font-size:16px;gap:7px;margin-top:5px}
+ .combined-title{font-size:14px;top:10px}
 }
-@media (max-height:220px){
- .subtitle{margin:4px 0 10px}
- .unit{height:auto;padding:5px 2px}
- .value{font-size:40px}
- .footer{display:none}
+@keyframes arriveMobile{from{opacity:0;transform:translateY(-50%) scale(.78)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.mobile-name{display:none;color:var(--bright);font-size:15px;line-height:1;white-space:nowrap}
+@media(max-width:340px){
+ .together .happy{font-size:27px}
+ .label{font-size:11px}
+ footer{font-size:11.5px}
 }
-/* Celebration: a banner below an open sky of fireworks. */
-.celebration{align-items:flex-end;padding:10px 12px 17px}
-.sign{width:auto;max-width:100%;padding:8px 24px 9px;display:flex;align-items:center;justify-content:center;gap:16px}
-.happy{font-size:43px;letter-spacing:.015em}
-.year{font-size:50px;margin:0;gap:0}
-.year::before{content:"";width:1px;height:38px;background:linear-gradient(transparent,#91d9ff,transparent)}
-.year .digits{margin-left:15px}
-.year::after{display:none}
-@media(max-width:559px){
- .celebration{padding:10px 12px 15px}
- .sign{width:100%;max-width:450px;padding:6px 10px 7px;flex-direction:column;gap:0}
- .happy{font-size:38px;line-height:1.05}
- .year{font-size:44px;gap:12px}
- .year .digits{margin-left:0}
- .year::before,.year::after{content:"✦";display:block;width:auto;height:auto;background:none;font-size:15px;color:#91d9ff}
+@media(min-width:560px){
+ .side{padding-left:14px;padding-right:14px}
+ .name{flex-direction:column;align-items:center;gap:1px}
+ .name h2{font-size:24px}
+ .zone{font-size:12px;line-height:1.1}
+ .unit{height:88px}
+}
+.combined-title{top:11px}
+@media(max-width:340px){
+ .side.done .side-sign{width:53%}
+ .side.done .side-sign .happy{font-size:21px}
+}
+@media(min-width:560px){
+ .side.done .name{flex-direction:row;gap:8px}
+ .side.done .name h2{font-size:22px}
+ .side.done .zone{font-size:12px}
 }
 </style>
 </head>
 <body>
-<main class="panel">
+<main class="panel" id="panel">
  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
- <canvas id="sky" aria-hidden="true"></canvas>
- <section class="countdown" id="countdown">
-   <h1>Countdown to New Year in Serbia</h1>
-   <p class="subtitle">Midnight in Belgrade · 11pm UK</p>
-   <div class="units" role="timer" aria-live="off">
-     <div class="unit"><div class="value" id="days">00</div><div class="label">Days</div></div>
-     <div class="unit"><div class="value" id="hours">00</div><div class="label">Hours</div></div>
-     <div class="unit"><div class="value" id="minutes">00</div><div class="label">Minutes</div></div>
-     <div class="unit"><div class="value" id="seconds">00</div><div class="label">Seconds</div></div>
+ <div class="layout" id="layout">
+   <h1>Countdown to 2027</h1>
+   <div class="sides" id="sides">
+     <section class="side sara" id="sara" aria-label="Sara · Serbia">
+       <canvas aria-hidden="true"></canvas>
+       <div class="name"><h2>Sara · Serbia</h2><span class="zone">Midnight Belgrade</span></div>
+       <div class="body">
+         <div class="units" role="timer" aria-live="off"></div>
+         <div class="side-sign" hidden><span class="mobile-name">Sara · Serbia</span><span class="happy">Happy New Year</span><span class="happy year">2027</span></div>
+       </div>
+     </section>
+     <section class="side karlos" id="karlos" aria-label="Karlos · UK">
+       <canvas aria-hidden="true"></canvas>
+       <div class="name"><h2>Karlos · UK</h2><span class="zone">Midnight London</span></div>
+       <div class="body">
+         <div class="units" role="timer" aria-live="off"></div>
+         <div class="side-sign" hidden><span class="mobile-name">Karlos · UK</span><span class="happy">Happy New Year</span><span class="happy year">2027</span></div>
+       </div>
+     </section>
    </div>
-   <p class="footer">2026 <span>✦</span> Welcoming 2027</p>
+   <footer id="footer" aria-live="polite">2026 <span class="spark">✦</span> Welcoming 2027</footer>
+ </div>
+ <section class="combined" id="combined" aria-live="polite" hidden>
+   <canvas aria-hidden="true"></canvas>
+   <div class="combined-title"><span class="left">Sara · Serbia</span><span class="right">Karlos · UK</span></div>
+   <div class="together">
+     <h2 class="happy">Happy New Year 2027</h2>
+     <p class="together-sub"><span class="left">✦</span> Together, an hour apart <span class="right">✦</span></p>
+   </div>
  </section>
- <section class="celebration" id="celebration" aria-live="polite" hidden></section>
 </main>
 <script>
-(function () {
+(function(){
  "use strict";
- // 00:00 on 1 January 2027 in Serbia (UTC+1).
- var NEW_YEAR = Date.UTC(2026, 11, 31, 23, 0, 0);
- var target = NEW_YEAR;
- var query = new URLSearchParams(window.location.search);
- var test = query.get("test");
- if (test !== null && /^\d+(?:\.\d+)?$/.test(test)) {
-   var testSeconds = Number(test);
-   if (isFinite(testSeconds) && testSeconds <= 86400) {
-     target = Date.now() + testSeconds * 1000;
+ var DAY=24*60*60*1000;
+ var targets=[Date.UTC(2026,11,31,23,0,0),Date.UTC(2027,0,1,0,0,0)];
+ var ends=[Date.UTC(2027,0,1,23,0,0),Date.UTC(2027,0,2,0,0,0)];
+ var test=new URLSearchParams(window.location.search).get("test");
+ if(test!==null && /^\d+(?:\.\d+)?$/.test(test)){
+   var seconds=Number(test);
+   if(isFinite(seconds)&&seconds<=86400){
+     var loaded=Date.now();
+     targets=[loaded+seconds*1000,loaded+(seconds+10)*1000];
+     ends=[targets[0]+DAY,targets[1]+DAY];
    }
  }
- // New Year's Day in Serbia ends at 23:00 UTC on 1 January 2027.
- var fullCelebrationUntil = target === NEW_YEAR
-   ? Date.UTC(2027, 0, 1, 23, 0, 0)
-   : target + 24 * 60 * 60 * 1000;
+ var panel=document.getElementById("panel");
+ var layout=document.getElementById("layout");
+ var combinedEl=document.getElementById("combined");
+ var footer=document.getElementById("footer");
+ var mobile=window.matchMedia("(max-width:419.98px)");
+ var combined=false,running=false,lastFrame=0;
+ var combinedCanvas=combinedEl.querySelector("canvas");
 
- var panel = document.querySelector(".panel");
- var canvas = document.getElementById("sky");
- var ctx = canvas.getContext("2d");
- var countdown = document.getElementById("countdown");
- var celebration = document.getElementById("celebration");
- var fields = ["days", "hours", "minutes", "seconds"].map(function (id) {
-   return document.getElementById(id);
+ function rand(a,b){return a+Math.random()*(b-a);}
+ function pad(n){return n<10?"0"+n:String(n);}
+ var blue=[["#369bff","#6daaff","#91d9ff"],["#ffffff","#dce9f7","#aebdd0"],["#ffd166","#fff0b3","#f4b942"],["#6daaff","#ffffff","#91d9ff"],["#c4d0e0","#ffffff","#91d9ff"],["#ed315d","#ff5577","#ff8ba5"]];
+ var rose=[["#ed315d","#ff5577","#ff9fbc"],["#ffffff","#dce9f7","#c4d0e0"],["#ff9fbc","#ffc3d5","#f36f9d"],["#ffd166","#fff0b3","#f4b942"],["#6daaff","#91d9ff","#ffffff"]];
+
+ var sides=["sara","karlos"].map(function(id,index){
+   var root=document.getElementById(id),units=root.querySelector(".units");
+   var fields=["Days","Hours","Minutes","Seconds"].map(function(label){
+     var unit=document.createElement("div");
+     unit.className="unit";
+     unit.innerHTML='<div class="value">00</div><div class="label">'+label+'</div>';
+     units.appendChild(unit);
+     return unit.firstChild;
+   });
+   var snow=[];
+   for(var i=0;i<20;i++)snow.push({x:Math.random(),y:Math.random(),r:rand(.5,1.3),speed:rand(.025,.08),phase:rand(0,6.28)});
+   return {index:index,root:root,units:units,sign:root.querySelector(".side-sign"),
+     canvas:root.querySelector("canvas"),done:false,particles:[],rockets:[],
+     next:0,count:0,snow:snow};
  });
- var width = 1, height = 1, dpr = 1;
- var celebrating = false, running = false, lastFrame = 0;
- var particles = [], rockets = [], snow = [];
- var nextLaunch = 0, burstIndex = 0;
 
- function rand(a, b) { return a + Math.random() * (b - a); }
- function pad(n) { return n < 10 ? "0" + n : String(n); }
-
- function resize() {
-   var rect = panel.getBoundingClientRect();
-   width = Math.max(1, panel.clientWidth || rect.width);
-   height = Math.max(1, panel.clientHeight || rect.height);
-   dpr = Math.min(window.devicePixelRatio || 1, 2);
-   canvas.width = Math.round(width * dpr);
-   canvas.height = Math.round(height * dpr);
-   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
- }
- resize();
- if (window.ResizeObserver) new ResizeObserver(resize).observe(panel);
- else window.addEventListener("resize", resize);
-
- for (var i = 0; i < 38; i++) {
-   snow.push({x: Math.random(), y: Math.random(), r: rand(.5, 1.5),
-     speed: rand(.025, .085), phase: rand(0, Math.PI * 2), alpha: rand(.2, .65)});
+ function sizeCanvas(c){
+   var w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight);
+   var dpr=Math.min(window.devicePixelRatio||1,2);
+   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){
+     c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+   }
+   var ctx=c.getContext("2d");
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   return {ctx:ctx,w:w,h:h};
  }
 
- var palettes = [
-   ["#369bff", "#6daaff", "#91d9ff"],
-   ["#ffffff", "#dce9f7", "#aebdd0"],
-   ["#ffd166", "#fff0b3", "#f4b942"],
-   ["#6daaff", "#ffffff", "#91d9ff"],
-   ["#ed315d", "#ff5577", "#d91848"],
-   ["#c4d0e0", "#ffffff", "#91d9ff"]
- ];
- // Mostly icy colours, with occasional gold and crimson.
- var launchSequence = [
-   [.17,.48],[.82,.45],[.50,.40],[.34,.58],
-   [.67,.55],[.12,.40],[.88,.52]
- ];
-
- function destination() {
-   var p=launchSequence[launchIndex % launchSequence.length];
-   launchIndex++;
-   var sign=celebration.querySelector(".sign");
-   var sky=sign && sign.offsetTop ? sign.offsetTop : height*.62;
-   var available=Math.max(70,sky-10);
-   var radius=Math.min(width < 460 ? 54 : 70,available*.47)*rand(.82,1);
-   var minX=radius*1.08+10,maxX=width-radius*1.08-10;
-   var x=minX+(maxX-minX)*p[0]+rand(-6,6);
-   x=Math.max(minX,Math.min(maxX,x));
-   var minY=radius+9,maxY=Math.max(minY,sky-radius-12);
-   var y=minY+(maxY-minY)*rand(.15,.85);
-   return {x:x,y:y,rx:radius*1.08,ry:radius};
+ // Coordinates are normalized to each side's available firework area.
+ function region(s){
+   if(combined){
+     var w=combinedCanvas.clientWidth,h=combinedCanvas.clientHeight;
+     var banner=combinedEl.querySelector(".together");
+     var overlap=w*.10;
+     return {x:s.index===0?7:w/2-overlap,y:34,w:w/2+overlap-7,h:Math.max(40,banner.offsetTop-39)};
+   }
+   var root=s.root,w=root.clientWidth,h=root.clientHeight;
+   if(mobile.matches){
+     var sign=s.sign;
+     return {x:5,y:5,w:Math.max(40,sign.offsetLeft-8),h:h-10};
+   }
+   var body=root.querySelector(".body");
+   var top=root.querySelector(".name").offsetHeight+root.querySelector(".name").offsetTop+2;
+   var bottom=body.offsetTop+s.sign.offsetTop-3;
+   return {x:5,y:top,w:w-10,h:Math.max(30,bottom-top)};
  }
 
- function burst(end, gentle) {
-   var palette = palettes[burstIndex % palettes.length];
-   burstIndex++;
-   var count = Math.round((width < 400 ? 52 : 72) * (gentle ? .8 : 1));
-   var ring = burstIndex % 3 === 0;
-   var intensity = gentle ? .82 : 1;
-   for (var n=0;n<count;n++) {
-     var angle=(n/count)*Math.PI*2+rand(-.05,.05);
-     var spread=ring ? rand(.86,1) : Math.sqrt(rand(.16,1));
-     particles.push({
-       ox:end.x,oy:end.y,x:end.x,y:end.y,
-       dx:Math.cos(angle)*end.rx*spread*intensity,
-       dy:Math.sin(angle)*end.ry*spread*intensity,
-       life:0,max:rand(1.6,2.4),
-       color:palette[n%palette.length],
-       size:rand(1.1,2.05),phase:rand(0,6.28)
+ function burst(s,r,x,y,radius,gentle){
+   var palettes=s.index===0?rose:blue;
+   var palette=palettes[s.count%palettes.length];
+   var ring=s.count%3===1;
+   s.count++;
+   var count=Math.round((mobile.matches?36:48)*(gentle?.75:1));
+   for(var i=0;i<count;i++){
+     var a=i/count*Math.PI*2+rand(-.05,.05);
+     var spread=ring?rand(.85,1):Math.sqrt(rand(.18,1));
+     s.particles.push({x:x,y:y,dx:Math.cos(a)*radius*spread,dy:Math.sin(a)*radius*spread,
+       life:0,max:rand(1.5,2.3),color:palette[i%palette.length],size:rand(1,1.85),phase:rand(0,6.28)});
+   }
+   if(s.particles.length>500)s.particles.splice(0,s.particles.length-500);
+ }
+
+ function destination(s){
+   var r=region(s);
+   var radius=Math.min(r.h*.46,r.w*.34,combined?62:54)*rand(.78,1);
+   // Store particle coordinates relative to the centre, plus normalized centre.
+   var slots=[.28,.72,.50];
+   var slot=slots[(s.count+s.rockets.length)%slots.length];
+   var px=r.w*slot+rand(-r.w*.06,r.w*.06);
+   px=Math.max(radius,Math.min(r.w-radius,px));
+   var py=rand(radius,Math.max(radius,r.h-radius));
+   return {x:px/r.w,y:py/r.h,r:radius};
+ }
+ function explode(s,d,gentle){
+   burst(s,null,d.x,d.y,d.r,gentle);
+ }
+ function launch(s,gentle){
+   s.rockets.push({d:destination(s),life:0,duration:rand(.35,.55),gentle:gentle});
+ }
+
+ function fit(){
+   var selectors=["h1",".side-sign .happy:not(.year)",".together .happy","#footer",".together-sub"];
+   selectors.forEach(function(sel){
+     document.querySelectorAll(sel).forEach(function(el){
+       el.style.fontSize="";
+       if(!el.getClientRects().length)return;
+       var parent=el.parentElement;
+       var cs=getComputedStyle(parent);
+       var available=parent.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+       if(sel===".side-sign .happy:not(.year)"){
+         var signStyle=getComputedStyle(parent);
+         if(signStyle.flexDirection!=="column"){
+           var year=parent.querySelector(".year");
+           available-=year.offsetWidth+(parseFloat(signStyle.columnGap)||0);
+         }
+       }
+       var size=parseFloat(getComputedStyle(el).fontSize);
+       while(size>10){
+         var range=document.createRange();range.selectNodeContents(el);
+         var measured=range.getBoundingClientRect().width;
+         var p=parent.getBoundingClientRect().width;
+         var scale=parent.offsetWidth&&p?p/parent.offsetWidth:1;
+         if(sel==="#footer")measured=Math.max(measured,el.scrollWidth);
+         else measured/=scale;
+         if(measured<=available+1)break;
+         size-=.5;el.style.fontSize=size+"px";
+       }
      });
+   });
+   sides.forEach(function(s){
+     if(!combined)sizeCanvas(s.canvas);
+   });
+   if(combined)sizeCanvas(combinedCanvas);
+ }
+
+ function tick(){
+   var now=Date.now(),changed=false;
+   sides.forEach(function(s){
+     var remaining=targets[s.index]-now;
+     if(remaining<=0){
+       if(!s.done){
+         s.done=true;changed=true;
+         s.root.classList.add("done");
+         s.units.hidden=true;s.sign.hidden=false;
+       }
+       return;
+     }
+     var total=Math.ceil(remaining/1000);
+     var values=[Math.floor(total/86400),Math.floor(total/3600)%24,Math.floor(total/60)%60,total%60];
+     var fields=s.units.querySelectorAll(".value");
+     for(var j=0;j<4;j++){
+       var text=pad(values[j]);
+       if(fields[j].textContent!==text)fields[j].textContent=text;
+     }
+   });
+   if(!changed)return;
+
+   if(sides[0].done&&sides[1].done){
+     combined=true;layout.hidden=true;combinedEl.hidden=false;
+     document.title="Happy New Year 2027";
+     sides.forEach(function(s){s.particles=[];s.rockets=[];});
+   }else{
+     footer.textContent="Serbia has arrived in 2027 — the UK is next";
    }
-   if(particles.length>1400)particles.splice(0,particles.length-1400);
- }
-
- var launchIndex=0;
-
- function launch(gentle) {
-   var end=destination();
-   rockets.push({startX:end.x+rand(-18,18),end:end,life:0,duration:rand(.40,.60),gentle:gentle});
- }
-
- function isGentle() { return Date.now() >= fullCelebrationUntil; }
-
- function startCelebration() {
-   if (celebrating) return;
-   celebrating = true;
-   countdown.hidden = true;
-   celebration.innerHTML =
-     '<div class="sign">' +
-     '<h2 class="happy">Happy New Year</h2>' +
-     '<div class="year"><span class="digits">2027</span></div></div>';
-   celebration.hidden = false;
-   document.title = "Happy New Year 2027";
-   fitText();
-   celebration.querySelector(".sign").addEventListener("animationend",fitText);
-   openingBursts();
- }
-
- function openingBursts() {
-   var gentle = isGentle();
-   var a = destination(), b = destination();
-   burst(a, gentle);
-   if (!gentle) burst(b, false);
-   nextLaunch = 250;
-   if (!gentle) {
-     launch(false);
-     launch(false);
-   }
- }
-
- function fitText() {
-   ["h1", ".happy", ".subtitle"].forEach(function(selector) {
-     var el=document.querySelector(selector);
-     if(!el || !el.getClientRects().length)return;
-     el.style.fontSize="";
-     var parent=el.closest(".sign") || el.closest(".countdown");
-     var cs=getComputedStyle(parent);
-     var available=parent.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-     var size=parseFloat(getComputedStyle(el).fontSize);
-     var range=document.createRange();
-     range.selectNodeContents(el);
-     // On a wide horizontal sign, the year shares the same line.
-     if(selector===".happy" && window.innerWidth>=560) {
-       var year=parent.querySelector(".year");
-       available-=year.getBoundingClientRect().width+parseFloat(cs.columnGap||"16");
-     }
-     function measured() {
-       if(selector===".subtitle") return Math.max(el.scrollWidth,el.getBoundingClientRect().width);
-       return range.getBoundingClientRect().width;
-     }
-     // Entrance scaling should not affect fitting; use untransformed widths.
-     var scale=1;
-     if(parent.classList.contains("sign")) {
-       var tr=getComputedStyle(parent).transform;
-       if(tr && tr!=="none")scale=new DOMMatrixReadOnly(tr).a || 1;
-     }
-     while(measured()/scale>available+1 && size>12) {
-       size-=.5;
-       el.style.fontSize=size+"px";
+   fit();
+   sides.forEach(function(s){
+     if(!s.done)return;
+     if(combined||s.index===0){
+       var gentle=now>=ends[s.index];
+       explode(s,destination(s),gentle);
+       if(!gentle)launch(s,false);
+       s.next=s.index===0?350:650;
      }
    });
  }
- window.addEventListener("resize",fitText);
- if(document.fonts && document.fonts.ready)document.fonts.ready.then(fitText);
 
- function tick() {
-   var remaining = target - Date.now();
-   if (remaining <= 0) {
-     startCelebration();
-     return;
-   }
-   // Round up so zero is reached only at the actual midnight instant.
-   var total = Math.ceil(remaining / 1000);
-   var values = [
-     Math.floor(total / 86400),
-     Math.floor(total / 3600) % 24,
-     Math.floor(total / 60) % 60,
-     total % 60
-   ];
-   for (var j = 0; j < fields.length; j++) {
-     var text = pad(values[j]);
-     if (fields[j].textContent !== text) fields[j].textContent = text;
-   }
- }
-
- function frame(now) {
-   running = false;
-   if (document.hidden) return;
-   var elapsed = lastFrame ? Math.min(100, now - lastFrame) : 16;
-   lastFrame = now;
-   var dt = elapsed / 1000;
-   tick();
-
-   ctx.clearRect(0, 0, width, height);
-   ctx.globalCompositeOperation = "source-over";
-   for (var s = 0; s < snow.length; s++) {
-     var f = snow[s];
-     f.y += f.speed * dt;
-     if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
-     var sx = (f.x + Math.sin(now / 1800 + f.phase) * .008) * width;
-     ctx.globalAlpha = f.alpha * (.75 + .25 * Math.sin(now / 700 + f.phase));
-     ctx.fillStyle = "#d8f3ff";
-     ctx.beginPath();
-     ctx.arc(sx, f.y * height, f.r, 0, Math.PI * 2);
-     ctx.fill();
-   }
-
-   if (celebrating) {
-     nextLaunch -= elapsed;
-     if (nextLaunch <= 0) {
-       var gentle = isGentle();
-       launch(gentle);
-       nextLaunch = gentle ? rand(3500, 5500) : rand(450, 750);
+ function drawSide(ctx,s,dt,now,clock){
+   var r=region(s);
+   var gentle=clock>=ends[s.index];
+   if(s.done){
+     s.next-=dt*1000;
+     if(s.next<=0){
+       launch(s,gentle);
+       s.next=gentle?rand(3500,5500):rand(480,850);
      }
    }
-
-   ctx.globalCompositeOperation = "lighter";
-   for (var r = rockets.length - 1; r >= 0; r--) {
-     var q = rockets[r];
-     q.life += dt;
-     var t = Math.min(1, q.life / q.duration);
-     var e = 1 - (1 - t) * (1 - t);
-     var prevT = Math.max(0, t - .13);
-     var pe = 1 - (1 - prevT) * (1 - prevT);
-     var qx = q.startX + (q.end.x - q.startX) * e;
-     var qy = height + (q.end.y - height) * e;
-     ctx.globalAlpha = .85;
-     ctx.strokeStyle = "#d9f3ff";
-     ctx.lineWidth = 1.7;
-     ctx.beginPath();
-     ctx.moveTo(q.startX + (q.end.x - q.startX) * pe, height + (q.end.y - height) * pe);
-     ctx.lineTo(qx, qy);
-     ctx.stroke();
-     if (t >= 1) {
-       burst(q.end, q.gentle);
-       rockets.splice(r, 1);
+   for(var k=s.rockets.length-1;k>=0;k--){
+     var q=s.rockets[k];q.life+=dt;
+     var t=Math.min(1,q.life/q.duration);
+     function rocket(v){
+       var e=1-(1-v)*(1-v);
+       return [r.x+q.d.x*r.w,r.y+r.h+(q.d.y*r.h-r.h)*e];
      }
+     var a=rocket(Math.max(0,t-.12)),b=rocket(t);
+     ctx.globalAlpha=.8;ctx.strokeStyle=s.index===0?"#ffd0de":"#d9f3ff";ctx.lineWidth=1.5;
+     ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+     if(t>=1){explode(s,q.d,q.gentle);s.rockets.splice(k,1);}
    }
-
-   function position(p, age) {
-     var spread = .12 + .88 * (1 - Math.exp(-3.4 * age));
-     return [p.ox + p.dx * spread, p.oy + p.dy * spread + 1.5 * age * age];
-   }
-   for (var k = particles.length - 1; k >= 0; k--) {
-     var p = particles[k];
-     p.life += dt;
-     if (p.life >= p.max) { particles.splice(k, 1); continue; }
-     var current = position(p,p.life);
-     var previous = position(p,Math.max(0,p.life-.11));
-     p.x=current[0]; p.y=current[1];
-     p.px=previous[0]; p.py=previous[1];
-     var fade = 1 - p.life / p.max;
-     var alpha = Math.min(1, fade * 1.65);
-     if (fade < .45) alpha *= .65 + .35 * Math.sin(p.life * 30 + p.phase);
-
-     ctx.strokeStyle = p.color;
-     ctx.fillStyle = p.color;
-     ctx.lineCap = "round";
-     // Outer glow, then a bright streak.
-     ctx.globalAlpha = alpha * .16;
-     ctx.beginPath();
-     ctx.arc(p.x, p.y, p.size * 2.7, 0, Math.PI * 2);
-     ctx.fill();
-
-     ctx.globalAlpha = alpha * .8;
-     ctx.lineWidth = p.size;
-     ctx.beginPath();
-     ctx.moveTo(p.px, p.py);
-     ctx.lineTo(p.x, p.y);
-     ctx.stroke();
-
-     ctx.globalAlpha = alpha;
-     ctx.beginPath();
-     ctx.arc(p.x, p.y, p.size * .62, 0, Math.PI * 2);
-     ctx.fill();
-   }
-   ctx.globalAlpha = 1;
-   ctx.globalCompositeOperation = "source-over";
-   startLoop();
- }
-
- function startLoop() {
-   if (!running && !document.hidden) {
-     running = true;
-     requestAnimationFrame(frame);
+   for(var i=s.particles.length-1;i>=0;i--){
+     var p=s.particles[i];p.life+=dt;
+     if(p.life>=p.max){s.particles.splice(i,1);continue;}
+     var current=.10+.90*(1-Math.exp(-3.4*p.life));
+     var previous=.10+.90*(1-Math.exp(-3.4*Math.max(0,p.life-.11)));
+     var cx=r.x+p.x*r.w;
+     var cy=r.y+p.y*r.h;
+     // Keep resized bursts within their own region.
+     var limitX=Math.min(cx-r.x,r.x+r.w-cx),limitY=Math.min(cy-r.y,r.y+r.h-cy);
+     var factor=Math.min(1,(limitX+1)/Math.max(1,Math.abs(p.dx)),(limitY+1)/Math.max(1,Math.abs(p.dy)));
+     var x=cx+p.dx*current*factor,y=cy+p.dy*current*factor;
+     var px=cx+p.dx*previous*factor,py=cy+p.dy*previous*factor;
+     var fade=1-p.life/p.max;
+     var alpha=Math.min(1,fade*1.65)*Math.min(1,.15+p.life/.22);
+     if(fade<.45)alpha*=.65+.35*Math.sin(p.life*30+p.phase);
+     ctx.fillStyle=p.color;ctx.strokeStyle=p.color;ctx.lineCap="round";
+     ctx.globalAlpha=alpha*.16;
+     ctx.beginPath();ctx.arc(x,y,p.size*2.5,0,Math.PI*2);ctx.fill();
+     ctx.globalAlpha=alpha*.8;ctx.lineWidth=p.size;
+     ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
+     ctx.globalAlpha=alpha;
+     ctx.beginPath();ctx.arc(x,y,p.size*.6,0,Math.PI*2);ctx.fill();
    }
  }
 
- var exactTimer = null;
- function scheduleMidnight() {
-   if (exactTimer) clearTimeout(exactTimer);
-   var remaining = target - Date.now();
-   if (remaining > 0 && remaining < 2147483647) {
-     exactTimer = setTimeout(function () { tick(); scheduleMidnight(); }, remaining + 10);
-   }
- }
-
- tick();
- fitText();
- scheduleMidnight();
- setInterval(tick, 200);
- document.addEventListener("visibilitychange", function () {
-   if (!document.hidden) {
-     tick();
-     scheduleMidnight();
-     lastFrame = 0;
-     startLoop();
-   }
- });
- window.addEventListener("pageshow", function () {
+ function frame(now){
+   running=false;
+   if(document.hidden)return;
+   var dt=(lastFrame?Math.min(100,now-lastFrame):16)/1000;
+   lastFrame=now;
    tick();
-   lastFrame = 0;
+   var clock=Date.now();
+
+   function render(c,list){
+     var dim=sizeCanvas(c),ctx=dim.ctx;
+     ctx.clearRect(0,0,dim.w,dim.h);
+     ctx.globalCompositeOperation="source-over";
+     list.forEach(function(s){
+       s.snow.forEach(function(f){
+         f.y+=f.speed*dt;
+         if(f.y>1.02){f.y=-.02;f.x=Math.random();}
+         var left=combined?s.index*dim.w/2:0;
+         var w=combined?dim.w/2:dim.w;
+         ctx.globalAlpha=.25+.2*(.5+.5*Math.sin(now/700+f.phase));
+         ctx.fillStyle="#d8f3ff";
+         ctx.beginPath();ctx.arc(left+(f.x+Math.sin(now/1800+f.phase)*.008)*w,f.y*dim.h,f.r,0,Math.PI*2);ctx.fill();
+       });
+       ctx.globalCompositeOperation="lighter";
+       drawSide(ctx,s,dt,now,clock);
+       ctx.globalCompositeOperation="source-over";
+     });
+     ctx.globalAlpha=1;
+   }
+   if(combined)render(combinedCanvas,sides);
+   else sides.forEach(function(s){render(s.canvas,[s]);});
    startLoop();
- });
+ }
+ function startLoop(){
+   if(!running&&!document.hidden){running=true;requestAnimationFrame(frame);}
+ }
+
+ var timer=null;
+ function schedule(){
+   clearTimeout(timer);
+   var now=Date.now();
+   var future=targets.filter(function(t){return t>now;});
+   if(future.length){
+     timer=setTimeout(function(){tick();schedule();},Math.min(2147483647,Math.min.apply(null,future)-now+10));
+   }
+ }
+ function refresh(){tick();fit();schedule();lastFrame=0;startLoop();}
+ tick();fit();schedule();
+ setInterval(tick,200);
+ if(window.ResizeObserver)new ResizeObserver(function(){fit();}).observe(panel);
+ else window.addEventListener("resize",fit);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh();});
+ window.addEventListener("pageshow",refresh);
  startLoop();
 })();
 </script>
