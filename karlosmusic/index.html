@@ -58,6 +58,21 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 @keyframes frost{from{box-shadow:inset 0 0 0 3px #080f2b,inset 0 0 20px rgba(109,170,255,.23)}to{box-shadow:inset 0 0 0 3px #080f2b,inset 0 0 32px rgba(109,170,255,.46)}}
 @keyframes twinkle{from{opacity:.25}to{opacity:.9}}
 @keyframes pulse{0%,100%{box-shadow:0 0 3px rgba(109,170,255,.4)}50%{box-shadow:0 0 12px rgba(109,170,255,.85)}}
+.controls{display:flex;align-items:center;gap:7px;flex:none}
+.skip{display:grid;place-items:center;width:32px;height:32px;padding:0;flex:none;border-radius:50%;border:1px solid rgba(167,189,233,.65);background:rgba(12,27,70,.72);box-shadow:inset 0 0 8px rgba(109,170,255,.18);transition:transform .15s,box-shadow .2s}
+.skip:hover{border-color:var(--white);box-shadow:0 0 12px rgba(109,170,255,.7)}
+.skip:active{transform:scale(.93)}
+.skip svg{width:16px;height:16px}
+.counter{display:none}
+.names .counter{display:inline;margin-left:auto;padding-left:4px;flex:none;font:11px Arial,sans-serif;color:var(--frost)}
+@media(max-width:540px){
+.content{gap:12px}
+.names{flex-direction:column;align-items:flex-start;gap:0;justify-content:center}
+#title{font-size:26px}
+#title,.artist{max-width:100%}
+.names .counter{display:none}
+.details{gap:8px}
+}
 @media(max-width:420px){
 .card{padding:10px 12px;gap:7px}
 header{height:33px}
@@ -70,8 +85,12 @@ h1{font-size:22px;letter-spacing:3px}
 .eq i:nth-child(n+6){display:none}
 .status{font-size:13px;letter-spacing:.5px}
 .status.blocked{padding:2px 8px}
-.content{gap:12px}
-.play{width:50px;height:50px}
+.content{gap:8px}
+.controls{gap:3px}
+.skip{width:26px;height:32px}
+.skip svg{width:14px;height:14px}
+.names .counter{display:none}
+.play{width:42px;height:42px}
 .details{gap:10px}
 .names{flex-direction:column;gap:0;justify-content:center}
 #title,.artist{max-width:100%}
@@ -85,8 +104,28 @@ h1{font-size:22px;letter-spacing:3px}
 .card{padding-left:9px;padding-right:9px}
 header{gap:3px}
 .eq{display:none}
-.play{width:44px;height:44px}
-.content{gap:9px}
+.play{width:36px;height:36px}
+.content{gap:5px}
+.controls{gap:2px}
+.skip{width:23px;height:30px}
+}
+
+@media(max-width:540px){
+.card{padding-top:8px;padding-bottom:6px;gap:5px}
+.controls{display:contents}
+.content{gap:15px}
+.play{width:50px;height:50px}
+.details{gap:6px}
+.footer{height:26px;align-items:center}
+.skip{position:absolute;bottom:7px;width:34px;height:26px;border-radius:14px}
+#prev{left:18px}
+#next{left:59px}
+}
+@media(max-width:420px){
+.content{gap:14px}
+.skip{width:34px;height:26px}
+#prev{left:12px}
+#next{left:53px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -102,9 +141,13 @@ header{gap:3px}
   </div>
 </header>
 <section class="content">
-  <button id="play" class="play" type="button" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></button>
+  <div class="controls">
+    <button id="prev" class="skip" type="button" aria-label="Previous song" title="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zm15 0v14L9 12z"/></svg></button>
+    <button id="play" class="play" type="button" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></button>
+    <button id="next" class="skip" type="button" aria-label="Next song" title="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
+  </div>
   <div class="details">
-    <div class="names"><h2 id="title">No Fair</h2><span class="artist">Ari Abdul &amp; Ella Boh</span></div>
+    <div class="names" id="names" aria-live="polite"><h2 id="title">No Fair</h2><span class="artist" id="artist">Ari Abdul &amp; Ella Boh</span><span class="counter" id="counter">1 / 2</span></div>
     <div class="timeline">
       <span class="time" id="elapsed">0:00</span>
       <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Seek">
@@ -112,16 +155,20 @@ header{gap:3px}
     </div>
   </div>
 </section>
-<div class="footer">↻ &nbsp;On repeat</div>
-<audio id="audio" src="no-fair.mp3" autoplay loop preload="auto" playsinline></audio>
+<div class="footer">↻ &nbsp;Playlist on repeat</div>
+<audio id="audio" src="no-fair.mp3" autoplay preload="auto" playsinline></audio>
 </main>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
 const audio = $("audio"), card = $("card"), seek = $("seek"), button = $("play");
 let blocked = false, seeking = false, userPaused = false, shown = null;
-const FALLBACK_DURATION = 191.947755;
-audio.loop = true;
+const tracks = [
+  { src: "no-fair.mp3", title: "No Fair", artist: "Ari Abdul & Ella Boh", duration: 191.947755 },
+  { src: "song2.mp3", title: "I'm Yours", artist: "Isabel LaRosa", duration: 146.102857 }
+];
+let current = 0, changeId = 0;
+audio.loop = false;
 audio.muted = false;
 audio.volume = 0.7;
 
@@ -130,7 +177,7 @@ function format(seconds) {
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 function duration() {
-  return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : FALLBACK_DURATION;
+  return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tracks[current].duration;
 }
 function renderState() {
   const playing = !audio.paused && !audio.ended && !blocked;
@@ -156,9 +203,11 @@ function renderTime() {
 }
 function play() {
   userPaused = false;
+  const attempt = changeId;
   try {
     const promise = audio.play();
     if (promise && promise.catch) promise.catch(error => {
+      if (attempt !== changeId) return;
       if (userPaused) { renderState(); return; }
       if (error.name === "NotAllowedError") {
         blocked = true;
@@ -179,13 +228,48 @@ function pause() {
   audio.pause();
   renderState();
 }
+function updateMediaSession() {
+  if ("mediaSession" in navigator) {
+    try {
+      if ("MediaMetadata" in window) {
+        const track = tracks[current];
+        navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist });
+      }
+    } catch (_) {}
+  }
+}
+function selectTrack(index, shouldPlay = true) {
+  current = (index + tracks.length) % tracks.length;
+  changeId++;
+  const track = tracks[current];
+  seeking = false;
+  audio.src = track.src;
+  audio.load();
+  $("title").textContent = track.title;
+  $("artist").textContent = track.artist;
+  $("counter").textContent = (current + 1) + " / " + tracks.length;
+  seek.value = "0";
+  $("elapsed").textContent = "0:00";
+  $("duration").textContent = format(Math.round(track.duration));
+  seek.style.setProperty("--fill", "0%");
+  seek.setAttribute("aria-valuetext", "0:00 of " + $("duration").textContent);
+  updateMediaSession();
+  if (shouldPlay) play();
+  renderState();
+}
+function next() { selectTrack(current + 1); }
+function previous() { selectTrack(current - 1); }
+$("next").addEventListener("click", next);
+$("prev").addEventListener("click", previous);
+audio.addEventListener("ended", next);
+
 button.addEventListener("click", () => {
   if (blocked || audio.paused) play();
   else pause();
 });
 function unlock(event) {
   if (!blocked || userPaused) return;
-  if (event.target && event.target.closest && event.target.closest("#play")) return;
+  if (event.target && event.target.closest && event.target.closest("#play, #prev, #next")) return;
   if (event.type === "keydown" && (event.key === "Escape" || event.ctrlKey || event.metaKey || event.altKey)) return;
   play();
 }
@@ -222,12 +306,14 @@ seek.addEventListener("change", () => {
 });
 if ("mediaSession" in navigator) {
   try {
-    if ("MediaMetadata" in window) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: "No Fair", artist: "Ari Abdul & Ella Boh" });
-    }
     navigator.mediaSession.setActionHandler("play", play);
     navigator.mediaSession.setActionHandler("pause", pause);
   } catch (_) {}
+}
+updateMediaSession();
+if ("mediaSession" in navigator) {
+  try { navigator.mediaSession.setActionHandler("nexttrack", next); } catch (_) {}
+  try { navigator.mediaSession.setActionHandler("previoustrack", previous); } catch (_) {}
 }
 renderTime();
 renderState();
