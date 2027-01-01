@@ -135,9 +135,11 @@
 
         <div class="panel">
           <div class="panel-head">
-            <div><p class="eyebrow">THE FIRST STEPS</p><h3>Your awakening</h3></div>
+            <div><p class="eyebrow" id="stepsEyebrow">THE FIRST STEPS</p><h3 id="stepsTitle">Your awakening</h3></div>
             <span class="pill" id="stepsCount">2 / 7 COMPLETE</span>
           </div>
+          <div class="chapters" id="chapters" role="tablist" aria-label="Chapters"></div>
+          <p class="chapternote hidden" id="chapterNote"></p>
           <ul class="steps" id="steps"></ul>
         </div>
 
@@ -170,6 +172,24 @@
             <h3>Stalk the old quarter</h3>
             <p class="muted">A longer, riskier hunt for richer prey. Better rewards, and now and then a cut for your trouble.</p>
             <button class="btn btn-red wide" id="bStalk">Stalk <small>4 energy · level 2</small></button>
+          </div>
+          <div class="panel action ground" id="g-docks">
+            <p class="eyebrow">CHAPTER 2 · THE DROWNED DOCKS</p>
+            <h3>Hunt the drowned docks</h3>
+            <p class="muted">Black water, rotting piers and prey that fights back. Rich blood and gold, and sometimes a draught from the deep.</p>
+            <button class="btn btn-red wide" id="b-docks" data-ground="docks">Hunt the docks <small>5 energy</small></button>
+          </div>
+          <div class="panel action ground" id="g-ruins">
+            <p class="eyebrow">CHAPTER 2 · THE CATHEDRAL RUINS</p>
+            <h3>Hunt the cathedral ruins</h3>
+            <p class="muted">Broken spires where the Ashen Court keeps its flock. Dangerous, and generous to those who walk out.</p>
+            <button class="btn btn-red wide" id="b-ruins" data-ground="ruins">Hunt the ruins <small>6 energy · level 22</small></button>
+          </div>
+          <div class="panel action ground" id="g-crypt">
+            <p class="eyebrow">CHAPTER 3 · THE SUNKEN CRYPT</p>
+            <h3>Hunt the sunken crypt</h3>
+            <p class="muted">Below the throne, where the old ones sleep. The richest hunting beyond the Veil.</p>
+            <button class="btn btn-red wide" id="b-crypt" data-ground="crypt">Hunt the crypt <small>7 energy · Chapter 3</small></button>
           </div>
         </div>
 
