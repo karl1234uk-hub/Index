@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110d0e">
+<title>Beyond the Veil</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======== CHARACTER CREATION ======== -->
+<section id="create" class="create hidden" aria-labelledby="createTitle">
+  <div class="create-inner">
+    <div class="brand center"><span class="hourglass" aria-hidden="true"></span><span class="brand-text">BEYOND <span class="brand-the">THE</span> VEIL</span></div>
+    <p class="eyebrow center">CHAPTER 01 / THE AWAKENING</p>
+    <h1 id="createTitle" class="create-title">Your awakening begins.</h1>
+    <p class="muted center">The Veil has opened for you. Choose who you are on the other side.</p>
+
+    <label class="lbl" for="cName">Your name</label>
+    <input id="cName" class="input" maxlength="20" value="Karlos" autocomplete="off" spellcheck="false">
+
+    <p class="lbl">Your lineage</p>
+    <div class="lineages" id="cLineages" role="radiogroup" aria-label="Lineage"></div>
+
+    <label class="lbl" for="cTitle">Your title</label>
+    <select id="cTitle" class="input"></select>
+
+    <button id="cStart" class="btn btn-gold wide">Cross the Veil ↗</button>
+    <p class="fine center">A single-player game. Your progress is saved in this browser.</p>
+  </div>
+</section>
+
+<!-- ======== GAME ======== -->
+<div id="game" class="hidden">
+  <header class="topbar">
+    <div class="brand"><span class="hourglass" aria-hidden="true"></span><span class="brand-text">BEYOND <span class="brand-the">THE</span> VEIL</span></div>
+    <nav class="nav" aria-label="Main">
+      <button class="navbtn" data-view="sanctuary">Sanctuary</button>
+      <button class="navbtn" data-view="night">The Night</button>
+      <button class="navbtn" data-view="character">Character</button>
+      <button class="navbtn" data-view="rankings">Rankings</button>
+      <span class="alpha"><i></i>PRIVATE ALPHA</span>
+      <button class="navbtn logout" id="btnLogout">Log out ↗</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- character card -->
+    <aside class="card pcard" id="pcard">
+      <div class="portrait" id="portrait">
+        <span class="badge" id="pLineage">Vampire</span>
+        <span class="plevel" id="pLevelTag">LEVEL 1</span>
+      </div>
+      <div class="pinfo">
+        <h2 class="pname" id="pName">Karlos</h2>
+        <p class="ptitle" id="pTitle">The Newly Awakened</p>
+        <button class="rowlink" data-view="character">Edit character <span>↗</span></button>
+
+        <p class="eyebrow">STANDARD RECOVERY</p>
+        <div class="statline"><span>Health <button class="q" data-help="health" aria-label="About health recovery">?</button></span><b id="hpText">100 / 100</b></div>
+        <div class="bar hp"><i id="hpBar"></i></div>
+        <div class="statline small"><span class="chip" id="hpChip">Health full</span><span class="muted" id="hpState">At maximum</span></div>
+        <p class="fine" id="hpTimer"></p>
+
+        <div class="statline"><span>Energy <button class="q" data-help="energy" aria-label="About energy recovery">?</button></span><b id="enText">20 / 20</b></div>
+        <div class="bar en"><i id="enBar"></i></div>
+        <div class="statline small"><span class="chip" id="enChip">Energy full</span><span class="muted" id="enState">At maximum</span></div>
+        <p class="fine" id="enTimer"></p>
+
+        <div class="statline"><span>Experience</span><b id="xpText">0 XP</b></div>
+        <div class="bar xp"><i id="xpBar"></i></div>
+        <p class="fine" id="xpNext"></p>
+        <p class="fine hint" id="recoverHint">Tap ? to learn about recovery.</p>
+        <p class="fine help hidden" id="helpBox"></p>
+      </div>
+    </aside>
+
+    <div class="content">
+      <!-- SANCTUARY -->
+      <section class="view" id="view-sanctuary">
+        <div class="viewhead"><span class="eyebrow">YOUR SANCTUARY</span><span class="fine" id="today"></span></div>
+        <div class="banner">
+          <div class="banner-art" aria-hidden="true">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="xMaxYMid slice">
+              <defs>
+                <radialGradient id="bg1" cx="80%" cy="40%" r="70%"><stop offset="0" stop-color="#6e2230" stop-opacity=".75"/><stop offset="1" stop-color="#1c1016" stop-opacity="0"/></radialGradient>
+                <linearGradient id="fig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a22"/><stop offset="1" stop-color="#0d0809"/></linearGradient>
+              </defs>
+              <rect width="400" height="200" fill="url(#bg1)"/>
+              <circle cx="330" cy="55" r="34" fill="#c9a36a" opacity=".12"/>
+              <circle cx="330" cy="55" r="30" fill="none" stroke="#c9a36a" stroke-opacity=".25"/>
+              <!-- distant figure -->
+              <g opacity=".55" fill="url(#fig)">
+                <ellipse cx="215" cy="80" rx="20" ry="25"/>
+                <path d="M180 200 C182 140 195 112 215 110 C236 112 250 140 252 200 Z"/>
+              </g>
+              <path d="M196 70 Q215 50 236 70 Q232 58 215 56 Q200 58 196 70Z" fill="#0a0607" opacity=".7"/>
+              <!-- foreground figure -->
+              <g fill="url(#fig)">
+                <path d="M262 200 C262 150 275 118 300 108 L318 100 L330 108 C360 116 378 150 380 200 Z"/>
+                <ellipse cx="318" cy="78" rx="22" ry="27"/>
+                <path d="M296 70 Q300 44 320 44 Q342 46 342 72 Q334 58 318 58 Q304 60 296 70Z" fill="#080506"/>
+                <path d="M296 112 L262 128 L250 200 L280 200 Z" opacity=".9"/>
+                <path d="M342 112 L392 130 L400 200 L366 200 Z" opacity=".9"/>
+              </g>
+              <path d="M304 150 L318 128 L334 150" fill="none" stroke="#8a6a45" stroke-opacity=".35"/>
+            </svg>
+          </div>
+          <div class="banner-text">
+            <p class="eyebrow" id="chapterTag">CHAPTER 01 / THE AWAKENING</p>
+            <h2 class="banner-title" id="chapterTitle">The night is yours.</h2>
+            <p class="banner-sub" id="welcome">Welcome home, Karlos. Your vampire story begins here.</p>
+            <button class="linkbtn" data-view="night">Step into the night ↗</button>
+          </div>
+          <div class="seal" aria-hidden="true"><span id="sealNum">01</span><small id="sealText">THE FIRST CHAPTER</small></div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile"><span class="eyebrow">Strength</span><div class="tval"><span class="ticon">⚔</span><b id="tStr">0</b></div><small>Your combat power</small></div>
+          <div class="tile"><span class="eyebrow">Level</span><div class="tval"><span class="ticon">✦</span><b id="tLvl">1</b></div><small id="tLvlSub">The beginning</small></div>
+          <div class="tile"><span class="eyebrow">Gold</span><div class="tval"><span class="ticon coin">◉</span><b id="tGold">0</b></div><small>Your treasury</small></div>
+          <div class="tile"><span class="eyebrow">World rank</span><div class="tval"><span class="ticon">♛</span><b id="tRank">—</b></div><small id="tRankSub">Earn strength to rank</small></div>
+        </div>
+
+        <div class="mini">
+          <span>Blood <b id="mBlood">0</b></span>
+          <span>Defence <b id="mDef">0</b></span>
+          <span>Wins / Losses <b id="mWL">0 / 0</b></span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">THE FIRST STEPS</p><h3>Your awakening</h3></div>
+            <span class="pill" id="stepsCount">2 / 7 COMPLETE</span>
+          </div>
+          <ul class="steps" id="steps"></ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><p class="eyebrow">WHAT HAPPENED</p><h3>Night chronicle</h3></div></div>
+          <div class="log" id="log1" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- THE NIGHT -->
+      <section class="view hidden" id="view-night">
+        <div class="viewhead"><span class="eyebrow">BEYOND THE SANCTUARY</span><span class="fine" id="nightEnergy"></span></div>
+        <h2 class="viewtitle">The Night</h2>
+        <div class="subtabs" role="tablist">
+          <button class="subtab" data-night="hunt">Hunt</button>
+          <button class="subtab" data-night="rivals">Rivals</button>
+          <button class="subtab" data-night="feed">Feed</button>
+          <button class="subtab" data-night="market">Market</button>
+        </div>
+
+        <div class="night" id="night-hunt">
+          <div class="panel action">
+            <p class="eyebrow">THE STREETS</p>
+            <h3>Hunt</h3>
+            <p class="muted">Slip into the alleys and take what the night offers. Blood, gold and whispers of experience. Sometimes something more.</p>
+            <button class="btn btn-red wide" id="bHunt">Hunt <small>2 energy</small></button>
+          </div>
+          <div class="panel action">
+            <p class="eyebrow">THE OLD QUARTER</p>
+            <h3>Stalk the old quarter</h3>
+            <p class="muted">A longer, riskier hunt for richer prey. Better rewards, and now and then a cut for your trouble.</p>
+            <button class="btn btn-red wide" id="bStalk">Stalk <small>4 energy · level 2</small></button>
+          </div>
+        </div>
+
+        <div class="night hidden" id="night-rivals">
+          <p class="muted pad">Choose your rival. Each challenge costs 5 energy. Win to take their blood and gold.</p>
+          <div id="rivals" class="rivals"></div>
+        </div>
+
+        <div class="night hidden" id="night-feed">
+          <div class="panel action">
+            <p class="eyebrow">RESTORE YOURSELF</p>
+            <h3>Feed</h3>
+            <p class="muted">Drink from your stores of blood to close your wounds. Costs no energy. Health also returns slowly on its own.</p>
+            <div class="mini"><span>Blood <b id="fBlood">0</b></span><span>Health <b id="fHp">0</b></span></div>
+            <button class="btn btn-red wide" id="bFeed">Feed <small>25 blood · +35 health</small></button>
+            <button class="btn wide" id="bFeedAll">Drink deeply <small>all the blood you need</small></button>
+          </div>
+          <div class="panel action">
+            <p class="eyebrow">YOUR SATCHEL</p>
+            <h3>Use an item</h3>
+            <div id="satchel" class="shop"></div>
+          </div>
+        </div>
+
+        <div class="night hidden" id="night-market">
+          <p class="muted pad">The Veil Market trades in gold. You have <b id="mkGold" class="gold">0</b> gold.</p>
+          <div id="market" class="shop"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><p class="eyebrow">WHAT HAPPENED</p><h3>Night chronicle</h3></div></div>
+          <div class="log" id="log2" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- CHARACTER -->
+      <section class="view hidden" id="view-character">
+        <div class="viewhead"><span class="eyebrow">YOUR CHARACTER</span></div>
+        <h2 class="viewtitle" id="chName">Karlos</h2>
+        <div class="panel">
+          <p class="eyebrow">IDENTITY</p>
+          <label class="lbl" for="eName">Name</label>
+          <input id="eName" class="input" maxlength="20" autocomplete="off" spellcheck="false">
+          <label class="lbl" for="eTitle">Title</label>
+          <select id="eTitle" class="input"></select>
+          <p class="fine" id="eLineage"></p>
+          <button class="btn btn-gold" id="bSaveChar">Save changes</button>
+        </div>
+
+        <div class="panel">
+          <p class="eyebrow">ATTRIBUTES</p>
+          <div class="attrs" id="attrs"></div>
+        </div>
+
+        <div class="panel">
+          <p class="eyebrow">TRAINING</p>
+          <h3>Train your gifts</h3>
+          <p class="muted">Spend energy and gold to grow stronger. Training also earns experience.</p>
+          <div class="train">
+            <button class="btn" id="bTrainStr">Train Strength <small id="cTrainStr"></small></button>
+            <button class="btn" id="bTrainDef">Train Defence <small id="cTrainDef"></small></button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="eyebrow">RECORD</p>
+          <div class="attrs" id="record"></div>
+        </div>
+
+        <div class="panel">
+          <p class="eyebrow">DANGEROUS</p>
+          <p class="muted">Start again from the beginning. Everything saved in this browser will be lost.</p>
+          <button class="btn btn-danger" id="bReset">Reset game</button>
+        </div>
+      </section>
+
+      <!-- RANKINGS -->
+      <section class="view hidden" id="view-rankings">
+        <div class="viewhead"><span class="eyebrow">THE VEIL</span></div>
+        <h2 class="viewtitle">Rankings</h2>
+        <p class="muted pad">The strongest souls beyond the Veil, ranked by strength. Your place rises as you grow.</p>
+        <ol class="ranks" id="ranks"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">Beyond the Veil · a single-player game · progress saved in this browser</footer>
+</div>
+
+<!-- modal -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <p class="eyebrow" id="mEyebrow"></p>
+    <h3 id="mTitle"></h3>
+    <p class="muted" id="mText"></p>
+    <div class="modal-actions">
+      <button class="btn" id="mCancel">Cancel</button>
+      <button class="btn btn-gold" id="mOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
