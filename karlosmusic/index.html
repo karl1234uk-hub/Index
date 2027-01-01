@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f2b">
+<title>Karlos — The Winterbound</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080f2b;--blue:#315fbc;--frost:#a7bde9;--ice:#6daaff;--white:#eef6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:"Cormorant SC",Georgia,"Times New Roman",serif}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+.card{position:relative;isolation:isolate;width:100%;max-width:100%;height:100%;margin:auto;padding:10px 18px 9px;display:flex;flex-direction:column;justify-content:center;gap:7px;overflow:hidden;border:1px solid var(--frost);border-radius:6px;background:radial-gradient(ellipse at 0% 0%,rgba(49,95,188,.55),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(109,170,255,.24),transparent 55%),linear-gradient(135deg,#0c1b46,#080f2b 65%);box-shadow:inset 0 0 0 3px #080f2b,inset 0 0 24px rgba(109,170,255,.32);animation:frost 5s ease-in-out infinite alternate}
+.card:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 12% 18%,#eef6ff 50%,transparent 100%),radial-gradient(1px 1px at 28% 82%,#a7bde9 50%,transparent 100%),radial-gradient(1px 1px at 46% 12%,#eef6ff 50%,transparent 100%),radial-gradient(1px 1px at 67% 88%,#eef6ff 50%,transparent 100%),radial-gradient(1px 1px at 83% 25%,#a7bde9 50%,transparent 100%),radial-gradient(1px 1px at 94% 65%,#eef6ff 50%,transparent 100%);animation:twinkle 3s ease-in-out infinite alternate}
+.flake{position:absolute;z-index:-1;right:8px;top:-22px;font:150px/1 Georgia,serif;color:var(--frost);opacity:.09;pointer-events:none;user-select:none}
+header{height:32px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(167,189,233,.3);padding-bottom:5px}
+.heading{display:flex;align-items:baseline;gap:9px;min-width:0;white-space:nowrap}
+.heading .snow{color:var(--white);font-size:18px;text-shadow:0 0 9px var(--ice)}
+h1{font-size:25px;line-height:1;font-weight:700;letter-spacing:5px;color:var(--white);text-shadow:0 0 12px var(--ice),0 0 25px var(--blue)}
+.persona{font-size:15px;font-weight:500;letter-spacing:1.3px;color:var(--frost);border-left:1px solid rgba(167,189,233,.4);padding-left:9px}
+.header-right{display:flex;align-items:center;gap:10px;flex:none}
+.eq{display:flex;align-items:center;gap:3px;height:18px}
+.eq i{display:block;width:3px;height:4px;border-radius:2px;background:linear-gradient(to top,var(--blue),var(--ice),var(--white));box-shadow:0 0 5px rgba(109,170,255,.6)}
+.playing .eq i{animation:equalize .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}
+.eq i:nth-child(3){animation-delay:-.6s}
+.eq i:nth-child(4){animation-delay:-.15s}
+.eq i:nth-child(5){animation-delay:-.45s}
+.eq i:nth-child(6){animation-delay:-.7s}
+.eq i:nth-child(7){animation-delay:-.25s}
+.status{font-size:14px;font-weight:600;letter-spacing:1px;color:var(--frost);white-space:nowrap}
+.status.blocked{padding:2px 10px;border:1px solid var(--ice);border-radius:20px;background:rgba(49,95,188,.65);color:var(--white);letter-spacing:.5px;animation:pulse 1.6s ease-in-out infinite;cursor:pointer}
+.content{display:flex;align-items:center;gap:15px;min-width:0;flex:1}
+.play{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:50%;border:1px solid #dff0ff;background:radial-gradient(circle at 32% 25%,#a7bde9 0,#6daaff 12%,#315fbc 48%,#142d70 100%);box-shadow:0 0 14px rgba(109,170,255,.55),inset 0 0 10px rgba(238,246,255,.3);transition:transform .15s,box-shadow .2s}
+.play:hover{box-shadow:0 0 21px rgba(109,170,255,.9),inset 0 0 10px rgba(238,246,255,.4)}
+.play:active{transform:scale(.95)}
+svg{width:22px;height:22px;fill:var(--white);pointer-events:none}
+.details{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.names{display:flex;align-items:baseline;gap:11px;min-width:0}
+#title{font-size:28px;line-height:1.05;font-weight:700;letter-spacing:1px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artist{font-size:17px;font-weight:500;color:var(--frost);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timeline{display:flex;align-items:center;gap:8px}
+.time{font:11px Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--frost);min-width:29px}
+#duration{text-align:right}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;--fill:0%;min-width:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--blue),var(--ice) var(--fill),rgba(167,189,233,.22) var(--fill),rgba(167,189,233,.22))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-4px;border-radius:50%;background:var(--white);border:1px solid var(--ice);box-shadow:0 0 8px var(--ice)}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--blue),var(--ice) var(--fill),rgba(167,189,233,.22) var(--fill),rgba(167,189,233,.22))}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--white);border:1px solid var(--ice);box-shadow:0 0 8px var(--ice)}
+.footer{display:flex;justify-content:flex-end;height:16px;flex:none;font-size:13px;line-height:16px;letter-spacing:1px;color:var(--frost)}
+@keyframes equalize{from{height:4px}to{height:18px}}
+@keyframes frost{from{box-shadow:inset 0 0 0 3px #080f2b,inset 0 0 20px rgba(109,170,255,.23)}to{box-shadow:inset 0 0 0 3px #080f2b,inset 0 0 32px rgba(109,170,255,.46)}}
+@keyframes twinkle{from{opacity:.25}to{opacity:.9}}
+@keyframes pulse{0%,100%{box-shadow:0 0 3px rgba(109,170,255,.4)}50%{box-shadow:0 0 12px rgba(109,170,255,.85)}}
+@media(max-width:420px){
+.card{padding:10px 12px;gap:7px}
+header{height:33px}
+.heading{gap:6px}
+.heading .snow{font-size:15px}
+h1{font-size:22px;letter-spacing:3px}
+.persona{display:none}
+.header-right{gap:7px}
+.eq{gap:2px}.eq i{width:2px}
+.eq i:nth-child(n+6){display:none}
+.status{font-size:13px;letter-spacing:.5px}
+.status.blocked{padding:2px 8px}
+.content{gap:12px}
+.play{width:50px;height:50px}
+.details{gap:10px}
+.names{flex-direction:column;gap:0;justify-content:center}
+#title,.artist{max-width:100%}
+#title{font-size:25px}
+.artist{font-size:15px}
+.timeline{gap:6px}
+.time{min-width:25px;font-size:10px}
+.flake{right:-20px;font-size:120px}
+}
+@media(max-width:340px){
+.card{padding-left:9px;padding-right:9px}
+header{gap:3px}
+.eq{display:none}
+.play{width:44px;height:44px}
+.content{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card" id="card" aria-label="Karlos music player">
+<span class="flake" aria-hidden="true">❄</span>
+<header>
+  <div class="heading"><span class="snow" aria-hidden="true">❄</span><h1>Karlos</h1><span class="persona">The Winterbound</span></div>
+  <div class="header-right">
+    <span class="status" id="status" role="status">Loading</span>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+</header>
+<section class="content">
+  <button id="play" class="play" type="button" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></button>
+  <div class="details">
+    <div class="names"><h2 id="title">No Fair</h2><span class="artist">Ari Abdul &amp; Ella Boh</span></div>
+    <div class="timeline">
+      <span class="time" id="elapsed">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Seek">
+      <span class="time" id="duration">3:12</span>
+    </div>
+  </div>
+</section>
+<div class="footer">↻ &nbsp;On repeat</div>
+<audio id="audio" src="no-fair.mp3" autoplay loop preload="auto" playsinline></audio>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const audio = $("audio"), card = $("card"), seek = $("seek"), button = $("play");
+let blocked = false, seeking = false, userPaused = false, shown = null;
+const FALLBACK_DURATION = 191.947755;
+audio.loop = true;
+audio.muted = false;
+audio.volume = 0.7;
+
+function format(seconds) {
+  const s = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+function duration() {
+  return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : FALLBACK_DURATION;
+}
+function renderState() {
+  const playing = !audio.paused && !audio.ended && !blocked;
+  card.classList.toggle("playing", playing);
+  if (shown !== playing) {
+    button.innerHTML = playing
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>';
+    button.setAttribute("aria-label", playing ? "Pause" : "Play");
+    button.title = playing ? "Pause" : "Play";
+    shown = playing;
+  }
+  $("status").textContent = blocked ? "Tap to play" : playing ? "Playing" : userPaused ? "Paused" : "Loading";
+  $("status").classList.toggle("blocked", blocked);
+}
+function renderTime() {
+  const d = duration();
+  if (!seeking) seek.value = String(Math.round(Math.min(1, audio.currentTime / d) * 1000));
+  $("elapsed").textContent = format(seeking ? Number(seek.value) / 1000 * d : audio.currentTime);
+  $("duration").textContent = format(Math.round(d));
+  seek.style.setProperty("--fill", (Number(seek.value) / 10) + "%");
+  seek.setAttribute("aria-valuetext", $("elapsed").textContent + " of " + $("duration").textContent);
+}
+function play() {
+  userPaused = false;
+  try {
+    const promise = audio.play();
+    if (promise && promise.catch) promise.catch(error => {
+      if (userPaused) { renderState(); return; }
+      if (error.name === "NotAllowedError") {
+        blocked = true;
+        renderState();
+      } else if (error.name !== "AbortError") {
+        renderState();
+        $("status").textContent = "Unable to play";
+      }
+    });
+  } catch (_) {
+    blocked = true;
+    renderState();
+  }
+}
+function pause() {
+  userPaused = true;
+  blocked = false;
+  audio.pause();
+  renderState();
+}
+button.addEventListener("click", () => {
+  if (blocked || audio.paused) play();
+  else pause();
+});
+function unlock(event) {
+  if (!blocked || userPaused) return;
+  if (event.target && event.target.closest && event.target.closest("#play")) return;
+  if (event.type === "keydown" && (event.key === "Escape" || event.ctrlKey || event.metaKey || event.altKey)) return;
+  play();
+}
+for (const type of ["click", "touchend", "keydown"]) {
+  document.addEventListener(type, unlock, { capture: true, passive: true });
+}
+// Same-origin parent pages can also start the music. Cross-origin profiles
+// (such as the game itself) cannot be read, so a tap on the player is needed.
+try {
+  if (window.parent !== window && window.parent.document) {
+    for (const type of ["click", "touchend", "keydown"]) {
+      window.parent.document.addEventListener(type, unlock, { capture: true, passive: true });
+    }
+  }
+} catch (_) {}
+
+audio.addEventListener("play", renderState);
+audio.addEventListener("pause", renderState);
+audio.addEventListener("playing", () => {
+  if (userPaused) { audio.pause(); return; }
+  blocked = false;
+  renderState();
+});
+["timeupdate", "loadedmetadata", "durationchange", "emptied", "seeked"].forEach(name => audio.addEventListener(name, renderTime));
+audio.addEventListener("error", () => {
+  renderState();
+  $("status").textContent = "Unable to play";
+});
+seek.addEventListener("input", () => { seeking = true; renderTime(); });
+seek.addEventListener("change", () => {
+  try { audio.currentTime = Number(seek.value) / 1000 * duration(); } catch (_) {}
+  seeking = false;
+  renderTime();
+});
+if ("mediaSession" in navigator) {
+  try {
+    if ("MediaMetadata" in window) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: "No Fair", artist: "Ari Abdul & Ella Boh" });
+    }
+    navigator.mediaSession.setActionHandler("play", play);
+    navigator.mediaSession.setActionHandler("pause", pause);
+  } catch (_) {}
+}
+renderTime();
+renderState();
+play();
+})();
+</script>
+</body>
+</html>
