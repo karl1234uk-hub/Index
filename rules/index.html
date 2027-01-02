@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Rules</title>
+<style>
+html,body{margin:0;background:transparent;height:100%}
+body{font-family:Georgia,serif;display:flex;justify-content:center;align-items:flex-start;padding:6px;box-sizing:border-box}
+.box{width:100%;max-width:560px;border:1px solid #4aa8ff;background:#050b16;box-shadow:0 0 18px #1e6fd9;border-radius:4px;overflow:hidden}
+button{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:14px 18px;text-align:center;font-size:17px;letter-spacing:2px;color:#8fd0ff;text-shadow:0 0 10px #2f8cff;-webkit-tap-highlight-color:transparent}
+button .s{display:inline-block;transition:transform .5s}
+.open button{border-bottom:1px solid #1d4f8f}.open button .s{transform:rotate(180deg)}
+.body{max-height:0;overflow:hidden;transition:max-height .8s ease}
+.open .body{max-height:1200px}
+.in{overflow-y:auto;max-height:calc(100vh - 70px)}
+h2{margin:14px 0 6px;text-align:center;font-weight:normal;font-size:22px;letter-spacing:6px;color:#8fd0ff;text-shadow:0 0 10px #2f8cff}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 18px;color:#cfe6ff;font-size:14px;line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.open td{opacity:1;transform:none}
+td.n{color:#6fc3ff;font-weight:bold;font-size:16px;width:30px;vertical-align:top;text-shadow:0 0 6px #2f8cff;padding-right:0}
+.sig{text-align:center;color:#6f9fd6;font-style:italic;font-size:12px;border-top:1px solid #1d4f8f;padding:10px}
+</style></head><body>
+<div class="box" id="b">
+<button id="t" aria-expanded="false"><span class="s">❄</span> You're here... well, here are the rules <span class="s">❄</span></button>
+<div class="body"><div class="in">
+<h2>THE RULES</h2>
+<table>
+<tr><td class="n">I.</td><td>Never mistake politeness for kindness. That's your first mistake.</td></tr>
+<tr><td class="n">II.</td><td>You've come looking for me. That makes me wonder why. If it's me you're seeking, perhaps you're the one who's wanting.</td></tr>
+<tr><td class="n">III.</td><td>If you're here, leave a smile. I always do.</td></tr>
+<tr><td class="n">IV.</td><td>Don't bring your attitude here. I have plenty of my own, should I choose to use it.</td></tr>
+<tr><td class="n">V.</td><td>If somehow, somewhere, I've offended you... well, that's your first mistake: letting me get to you.</td></tr>
+<tr><td class="n">VI.</td><td>Remember, I'm loudest when I'm surrounded by silence.</td></tr>
+</table>
+<div class="sig">— Karlos, The Winterbound</div>
+</div></div></div>
+<script>
+const b=document.getElementById('b'),t=document.getElementById('t');
+document.querySelectorAll('td').forEach((c,i)=>c.style.transitionDelay=(0.15+Math.floor(i/2)*0.12)+'s');
+t.onclick=()=>{const o=b.classList.toggle('open');t.setAttribute('aria-expanded',o);};
+</script>
+</body></html>
